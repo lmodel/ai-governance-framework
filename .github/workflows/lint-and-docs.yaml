@@ -35,12 +35,34 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # Runs the runner image's shellcheck on tracked shell scripts and on
+      # executables with no extension whose first line names a shell. FINOS's
+      # own scripts stay as FINOS writes them: scripts/, scripts_docs/, docs/
+      # and diagrams/ are left out.
       - name: ShellCheck
-        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
-        with:
-          scandir: '.'
-          # FINOS's own scripts stay as FINOS writes them.
-          ignore_paths: ./scripts ./scripts_docs ./docs ./diagrams
+        run: |
+          if ! command -v shellcheck >/dev/null; then
+            echo "::error::This runner has no shellcheck. GitHub's Ubuntu images carry it; on another runner, install it first."
+            exit 1
+          fi
+          shellcheck --version
+          files=()
+          while IFS= read -r -d '' f; do
+            [[ -f $f && ! -L $f ]] || continue
+            case ${f##*/} in
+              *.sh | *.bash | *.ksh | *.shlib) files+=("$f") ;;
+              *.*) ;;
+              *)
+                if [[ -x $f ]] && head -n1 "$f" | grep -Eq '^#! */[^ ]*/(env *)?[abk]*sh'; then
+                  files+=("$f")
+                fi
+                ;;
+            esac
+          done < <(git ls-files -z -- . ':(exclude)scripts' ':(exclude)scripts_docs' ':(exclude)docs' ':(exclude)diagrams')
+          if ((${#files[@]})); then
+            printf 'Checking %s\n' "${files[@]}"
+            shellcheck --format=gcc "${files[@]}"
+          fi
 
   lint-workflows:
     name: Lint GitHub Actions workflows
