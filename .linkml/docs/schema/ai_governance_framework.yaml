@@ -2,7 +2,7 @@ name: ai_governance_framework
 annotations:
   upstream_commit:
     tag: upstream_commit
-    value: 67b8c3257695d5ede09d262798bf28a0e58d4740
+    value: 55234c4c9f438cd1a4f0119670ebefc19a73003f
   upstream_release_date:
     tag: upstream_release_date
     value: '2026-10-26'
@@ -23,7 +23,7 @@ comments:
   key under aliases. scripts/build_catalogue.py renames by that list and adds item_id
   and source_file, which FINOS's file name states, and tests/test_upstream_tree.py
   shows that the renaming is one to one. A reference file needs no renaming.
-source: https://github.com/finos/ai-governance-framework/tree/67b8c3257695d5ede09d262798bf28a0e58d4740
+source: https://github.com/finos/ai-governance-framework/tree/55234c4c9f438cd1a4f0119670ebefc19a73003f
 see_also:
 - https://lmodel.github.io/ai-governance-framework
 - https://air-governance-framework.finos.org/
@@ -2335,6 +2335,6 @@ classes:
     class_uri: ai_governance_framework:AigfDeploymentOption
 metamodel_version: 1.12.0
 source_file: ai_governance_framework.yaml
-source_file_date: '2026-11-05T14:11:41'
+source_file_date: '2026-12-14T23:07:20'
 source_file_size: 22172
 

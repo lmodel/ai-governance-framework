@@ -11,7 +11,7 @@ ded1c7a0ff067f2984a56c48637d58c8ce1d27b0	CONVENTIONS.md
 07d8d22a71ec502b491e50d5f40113b16fa7363b	GOVERNANCE.md
 2f244ac814036ecd9ba9f69782e89ce6b1dca9eb	LICENSE
 91e71e46719b17d27fc52890830cf474cd2a7b9b	LICENSE.spdx
-c60bc77a4e7a1bd20d8480321d40b7a4127e9b29	MAINTAINERS.md
+de7a426054dc28291209c3f7959a02c1702b7099	MAINTAINERS.md
 547bbfd559821ae108b9e1b64a63f1379c997acd	NOTICE
 c10165c1035e5d1bac3f6124cd4ba86c3c8e170c	README.md
 500d719320216e36a8d597350fe9a42d9d25c332	diagrams/agentic-skill-system_v1-with-risks.png
@@ -74,7 +74,7 @@ fc8579773b7e2c8af06c97f2a95d72fe01de4325	docs/_mitigations/mi-20_mcp-server-secu
 55b5deacbe7cc7277fb9e859080dd63d941e593d	docs/_mitigations/mi-21_agent-decision-audit-and-explainability.md
 58029bddfbdb10a1520ae84259f93718c2c149ee	docs/_mitigations/mi-22_multi-agent-isolation-and-segmentation.md
 2715cda2f9cf5436c51d29d2fbb06eea5a8136da	docs/_mitigations/mi-23_agentic-system-credential-protection-framework.md
-8fcc934f5d7ad0f9fe7f2a34bc77635514ec9c65	docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md
+a71edeeaee537da783b5e31d9aee6e7a1e11c25d	docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md
 c2628ac48dac64a97df5e8d553ac53e105768bc8	docs/_mitigations/mi-25_skill-plugin-integrity-and-governance.md
 a18846015e3b523bf93409413d85426772a55aab	docs/_mitigations/mi-2_data-filtering-from-external-knowledge-bases.md
 1c5581a51ea60c95b31c66df8f222a297575afae	docs/_mitigations/mi-3_user-app-model-firewalling-filtering.md

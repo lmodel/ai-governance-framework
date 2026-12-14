@@ -7,7 +7,7 @@ description: 'A LinkML model of the FINOS AI Governance Framework: its risks, mi
   the reference files they cite, and the data files beside them. Each class keeps FINOS''s keys and values,
   so FINOS''s files are the test data.'
 version: v3
-source: https://github.com/finos/ai-governance-framework/tree/67b8c3257695d5ede09d262798bf28a0e58d4740
+source: https://github.com/finos/ai-governance-framework/tree/55234c4c9f438cd1a4f0119670ebefc19a73003f
 license: Apache-2.0
 keywords:
 - AI governance
@@ -19,7 +19,7 @@ see_also:
 - https://air-governance-framework.finos.org/
 - https://github.com/finos/ai-governance-framework
 annotations:
-  upstream_commit: 67b8c3257695d5ede09d262798bf28a0e58d4740
+  upstream_commit: 55234c4c9f438cd1a4f0119670ebefc19a73003f
   upstream_release_date: '2026-10-26'
   upstream_license: CC-BY-4.0
 comments:
