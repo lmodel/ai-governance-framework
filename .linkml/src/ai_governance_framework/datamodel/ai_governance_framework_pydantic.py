@@ -67,7 +67,7 @@ class LinkMLMeta(RootModel):
 
 
 linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_commit',
-                                         'value': '67b8c3257695d5ede09d262798bf28a0e58d4740'},
+                                         'value': '55234c4c9f438cd1a4f0119670ebefc19a73003f'},
                      'upstream_license': {'tag': 'upstream_license',
                                           'value': 'CC-BY-4.0'},
                      'upstream_release_date': {'tag': 'upstream_release_date',
@@ -112,7 +112,7 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
      'see_also': ['https://lmodel.github.io/ai-governance-framework',
                   'https://air-governance-framework.finos.org/',
                   'https://github.com/finos/ai-governance-framework'],
-     'source': 'https://github.com/finos/ai-governance-framework/tree/67b8c3257695d5ede09d262798bf28a0e58d4740',
+     'source': 'https://github.com/finos/ai-governance-framework/tree/55234c4c9f438cd1a4f0119670ebefc19a73003f',
      'source_file': 'src/ai_governance_framework/schema/ai_governance_framework.yaml',
      'title': 'FINOS AI Governance Framework'} )
 

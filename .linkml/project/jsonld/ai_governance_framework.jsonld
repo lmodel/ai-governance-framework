@@ -3,7 +3,7 @@
   "annotations": [
     {
       "tag": "upstream_commit",
-      "value": "67b8c3257695d5ede09d262798bf28a0e58d4740"
+      "value": "55234c4c9f438cd1a4f0119670ebefc19a73003f"
     },
     {
       "tag": "upstream_release_date",
@@ -20,7 +20,7 @@
     "FINOS tags no v3 release, so the version is the one docs/_config.yml states and the source is the commit that merged it. scripts/check_upstream_release.py reports a new tag, or main changing a path this schema reads.",
     "JSON Schema generation turns a hyphen in a slot name or an alias into an underscore, so doc-status cannot be a key of the generated schema, and a key named type would project as a false rdf:type. Each slot that differs from FINOS's key lists that key under aliases. scripts/build_catalogue.py renames by that list and adds item_id and source_file, which FINOS's file name states, and tests/test_upstream_tree.py shows that the renaming is one to one. A reference file needs no renaming."
   ],
-  "source": "https://github.com/finos/ai-governance-framework/tree/67b8c3257695d5ede09d262798bf28a0e58d4740",
+  "source": "https://github.com/finos/ai-governance-framework/tree/55234c4c9f438cd1a4f0119670ebefc19a73003f",
   "see_also": [
     "https://lmodel.github.io/ai-governance-framework",
     "https://air-governance-framework.finos.org/",
@@ -2730,7 +2730,7 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "ai_governance_framework.yaml",
-  "source_file_date": "2026-11-05T14:11:41",
+  "source_file_date": "2026-12-14T23:07:20",
   "source_file_size": 22172,
   "@type": "SchemaDefinition",
   "@context": [

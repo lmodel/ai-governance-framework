@@ -52,7 +52,7 @@ MAX_BYTES = 5 * 1024 * 1024
 # The edition docs/_config.yml states and the commit that merged it. The schema
 # header carries the same values, and tests/test_upstream_tree.py holds them equal.
 PINNED_EDITION = "v3"
-PINNED_COMMIT = "67b8c3257695d5ede09d262798bf28a0e58d4740"
+PINNED_COMMIT = "55234c4c9f438cd1a4f0119670ebefc19a73003f"
 BRANCH = "main"
 KNOWN_TAGS = {"v1", "v2"}
 
