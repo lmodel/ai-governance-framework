@@ -10,7 +10,7 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 - **FINOS's tree is merged at commit [`55234c4`](https://github.com/finos/ai-governance-framework/compare/67b8c3257695d5ede09d262798bf28a0e58d4740...55234c4c9f438cd1a4f0119670ebefc19a73003f)**, which adds body text to mi-24 and changes no front matter, so the catalogue's records and the mappings stay the same.
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.73.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.71.0...v0.73.0), which mends the failing daily sync and brings the new website style.**
-- **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.78.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.73.0...v0.78.0).**
+- **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.79.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.73.0...v0.79.0).**
 
 ## [0.3.2] - 2026-11-30
 
