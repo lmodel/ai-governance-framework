@@ -66,6 +66,28 @@ linkml:Sparqlpath xsd:string
     } OR @<AigfLinkedCatalogue>
 )
 
+<AigfCategoryDeparture> CLOSED {
+    (  $<AigfCategoryDeparture_tes> (  <departing_page> @<AigfUseCase> ;
+          <category> [ <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Customer_Experience_and_Engagement>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Risk_Management_and_Compliance>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Operations_and_Process_Optimization>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Trading_and_Investment>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Data_Intelligence_and_Analytics>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Fraud_Detection_and_Security>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Risk_and_Compliance> ]
+       ) ;
+       rdf:type [ <AigfCategoryDeparture> ] ?
+    )
+}
+
+<AigfCitationDeparture> CLOSED {
+    (  $<AigfCitationDeparture_tes> (  <departing_page> @<AigfItem> ;
+          <cites> @<AigfLinkedEntry> +
+       ) ;
+       rdf:type [ <AigfCitationDeparture> ] ?
+    )
+}
+
 <AigfDataClassification> CLOSED {
     (  $<AigfDataClassification_tes> (  <name> @linkml:String ;
           <sensitivity> [ <https://w3id.org/lmodel/ai-governance-framework/AigfSensitivity#Low>
@@ -87,6 +109,14 @@ linkml:Sparqlpath xsd:string
           <data_types> @linkml:String *
        ) ;
        rdf:type [ <AigfDataClassificationUse> ] ?
+    )
+}
+
+<AigfDepartureList> CLOSED {
+    (  $<AigfDepartureList_tes> (  <category_not_listed> @<AigfCategoryDeparture> * ;
+          <superseded_citations> @<AigfCitationDeparture> *
+       ) ;
+       rdf:type [ <AigfDepartureList> ] ?
     )
 }
 

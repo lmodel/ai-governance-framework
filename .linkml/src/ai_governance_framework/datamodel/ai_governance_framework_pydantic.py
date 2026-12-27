@@ -380,6 +380,43 @@ class AigfLinkedEntry(ConfiguredBaseModel):
     successor: Optional[str] = Field(default=None, description="""The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry']} })
 
 
+class AigfDepartureList(ConfiguredBaseModel):
+    """
+    The places where FINOS's files break a statement of FINOS's own, at one commit.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['tests/departures.yaml is the one record of this class. A person '
+                      "keeps it, and tests/test_upstream_tree.py holds it to FINOS's "
+                      'files, so a new departure fails and a mended one must leave the '
+                      'list.'],
+         'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+
+    category_not_listed: Optional[list[AigfCategoryDeparture]] = Field(default=None, description="""The use cases whose category FINOS's configuration does not list.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDepartureList']} })
+    superseded_citations: Optional[list[AigfCitationDeparture]] = Field(default=None, description="""The pages that cite a superseded entry.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDepartureList']} })
+
+
+class AigfCategoryDeparture(ConfiguredBaseModel):
+    """
+    A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'departing_page': {'name': 'departing_page',
+                                           'range': 'AigfUseCase'}}})
+
+    departing_page: str = Field(default=..., description="""The page that departs from FINOS's statement.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCategoryDeparture', 'AigfCitationDeparture']} })
+    category: AigfUseCaseCategory = Field(default=..., description="""The category a use case is listed under.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCategoryDeparture', 'AigfUseCase']} })
+
+
+class AigfCitationDeparture(ConfiguredBaseModel):
+    """
+    A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'cites': {'name': 'cites', 'required': True}}})
+
+    departing_page: str = Field(default=..., description="""The page that departs from FINOS's statement.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCategoryDeparture', 'AigfCitationDeparture']} })
+    cites: list[str] = Field(default=..., description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCitationDeparture', 'AigfItem']} })
+
+
 class AigfItem(ConfiguredBaseModel):
     """
     A page of the framework that its front matter describes and that others cite by identifier.
@@ -398,7 +435,7 @@ class AigfItem(ConfiguredBaseModel):
     layout: str = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
-    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCitationDeparture', 'AigfItem']} })
 
 
 class AigfReferenceCitations(ConfiguredBaseModel):
@@ -488,7 +525,7 @@ class AigfRisk(AigfReferenceCitations, AigfItem):
     layout: Literal["risk"] = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem'], 'equals_string': 'risk'} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
-    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCitationDeparture', 'AigfItem']} })
 
     @field_validator('item_id')
     def pattern_item_id(cls, v):
@@ -575,7 +612,7 @@ class AigfMitigation(AigfReferenceCitations, AigfItem):
     layout: Literal["mitigation"] = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem'], 'equals_string': 'mitigation'} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
-    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCitationDeparture', 'AigfItem']} })
 
     @field_validator('item_id')
     def pattern_item_id(cls, v):
@@ -616,7 +653,7 @@ class AigfUseCase(AigfReferenceCitations, AigfItem):
                         'source_file': {'name': 'source_file',
                                         'pattern': '^docs/_usecases/uc-[1-9][0-9]*_[a-z0-9-]+[.]md$'}}})
 
-    category: AigfUseCaseCategory = Field(default=..., description="""The category a use case is listed under.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase']} })
+    category: AigfUseCaseCategory = Field(default=..., description="""The category a use case is listed under.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCategoryDeparture', 'AigfUseCase']} })
     description: str = Field(default=..., description="""FINOS's description of the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase',
                        'AigfDataClassification',
                        'AigfReferenceFile',
@@ -672,7 +709,7 @@ class AigfUseCase(AigfReferenceCitations, AigfItem):
     layout: Literal["usecase"] = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem'], 'equals_string': 'usecase'} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
-    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCitationDeparture', 'AigfItem']} })
 
     @field_validator('item_id')
     def pattern_item_id(cls, v):
@@ -1010,6 +1047,9 @@ class AigfDeploymentOption(ConfiguredBaseModel):
 AigfCatalogue.model_rebuild()
 AigfLinkedCatalogue.model_rebuild()
 AigfLinkedEntry.model_rebuild()
+AigfDepartureList.model_rebuild()
+AigfCategoryDeparture.model_rebuild()
+AigfCitationDeparture.model_rebuild()
 AigfItem.model_rebuild()
 AigfReferenceCitations.model_rebuild()
 AigfRisk.model_rebuild()

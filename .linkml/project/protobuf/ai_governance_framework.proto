@@ -31,6 +31,20 @@ message AigfCatalogue {
   // The axes docs/_data/ai_deployment_model.yml lists.
   repeated AigfDeploymentAxis ai_deployment_model_taxonomy = 13;
 }
+// A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+message AigfCategoryDeparture {
+  // The page that departs from FINOS's statement.
+  AigfUseCase departing_page = 1;
+  // The category a use case is listed under.
+  AigfUseCaseCategory category = 2;
+}
+// A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+message AigfCitationDeparture {
+  // The page that departs from FINOS's statement.
+  AigfItem departing_page = 1;
+  // The reference entries a page cites, in the linked form of the catalogue.
+  repeated AigfLinkedEntry cites = 2;
+}
 // A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.
 message AigfDataClassification {
   // The name FINOS gives the element.
@@ -54,6 +68,13 @@ message AigfDataClassificationUse {
   string name = 1;
   // The kinds of data a use case holds under one classification.
   repeated string data_types = 2;
+}
+// The places where FINOS's files break a statement of FINOS's own, at one commit.
+message AigfDepartureList {
+  // The use cases whose category FINOS's configuration does not list.
+  repeated AigfCategoryDeparture category_not_listed = 1;
+  // The pages that cite a superseded entry.
+  repeated AigfCitationDeparture superseded_citations = 2;
 }
 // One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.
 message AigfDeploymentAxis {

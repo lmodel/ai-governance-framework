@@ -148,3 +148,19 @@ def linked_faults(linked: dict) -> list[str]:
             if target not in known:
                 faults.append(f"{item['item_id']}: cites {target}")
     return faults
+
+
+def superseded_citations(linked: dict) -> dict[str, list[str]]:
+    """Each page of the linked form that cites an entry with a successor, with
+    those entries."""
+    retired = {
+        entry["entry_id"]
+        for entry in linked.get("reference_entries") or []
+        if "successor" in entry
+    }
+    found = {}
+    for item in items(linked):
+        cited = [target for target in item.get("cites") or [] if target in retired]
+        if cited:
+            found[item["item_id"]] = cited
+    return found

@@ -95,6 +95,18 @@ type AigfCatalogue
     aiDeploymentModelTaxonomy: [AigfDeploymentAxis]
   }
 
+type AigfCategoryDeparture
+  {
+    departingPage: AigfUseCase!
+    category: AigfUseCaseCategory!
+  }
+
+type AigfCitationDeparture
+  {
+    departingPage: AigfItem!
+    cites: [AigfLinkedEntry]!
+  }
+
 type AigfDataClassification
   {
     name: String!
@@ -110,6 +122,12 @@ type AigfDataClassificationUse
   {
     name: String!
     dataTypes: [String]
+  }
+
+type AigfDepartureList
+  {
+    categoryNotListed: [AigfCategoryDeparture]
+    supersededCitations: [AigfCitationDeparture]
   }
 
 type AigfDeploymentAxis

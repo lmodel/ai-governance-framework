@@ -1104,6 +1104,7 @@
       "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/category",
       "owner": "AigfUseCase",
       "domain_of": [
+        "AigfCategoryDeparture",
         "AigfUseCase"
       ],
       "range": "AigfUseCaseCategory",
@@ -1494,10 +1495,58 @@
       "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/cites",
       "owner": "AigfItem",
       "domain_of": [
+        "AigfCitationDeparture",
         "AigfItem"
       ],
       "range": "AigfLinkedEntry",
       "multivalued": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "category_not_listed",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/category_not_listed",
+      "description": "The use cases whose category FINOS's configuration does not list.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/category_not_listed",
+      "owner": "AigfDepartureList",
+      "domain_of": [
+        "AigfDepartureList"
+      ],
+      "range": "AigfCategoryDeparture",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "superseded_citations",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/superseded_citations",
+      "description": "The pages that cite a superseded entry.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/superseded_citations",
+      "owner": "AigfDepartureList",
+      "domain_of": [
+        "AigfDepartureList"
+      ],
+      "range": "AigfCitationDeparture",
+      "multivalued": true,
+      "inlined": true,
+      "inlined_as_list": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "departing_page",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/departing_page",
+      "description": "The page that departs from FINOS's statement.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/departing_page",
+      "owner": "AigfCitationDeparture",
+      "domain_of": [
+        "AigfCategoryDeparture",
+        "AigfCitationDeparture"
+      ],
+      "range": "AigfItem",
+      "required": true,
       "@type": "SlotDefinition"
     },
     {
@@ -2022,6 +2071,45 @@
       "usage_slot_name": "lens",
       "range": "AigfLens",
       "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfCategoryDeparture_departing_page",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/departing_page",
+      "description": "The page that departs from FINOS's statement.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "departing_page",
+      "domain": "AigfCategoryDeparture",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/departing_page",
+      "alias": "departing_page",
+      "owner": "AigfCategoryDeparture",
+      "domain_of": [
+        "AigfCategoryDeparture"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "departing_page",
+      "range": "AigfUseCase",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfCitationDeparture_cites",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/cites",
+      "description": "The reference entries a page cites, in the linked form of the catalogue.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "cites",
+      "domain": "AigfCitationDeparture",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/cites",
+      "alias": "cites",
+      "owner": "AigfCitationDeparture",
+      "domain_of": [
+        "AigfCitationDeparture"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "cites",
+      "range": "AigfLinkedEntry",
+      "required": true,
+      "multivalued": true,
       "@type": "SlotDefinition"
     },
     {
@@ -2721,6 +2809,48 @@
       "@type": "ClassDefinition"
     },
     {
+      "name": "AigfDepartureList",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfDepartureList",
+      "description": "The places where FINOS's files break a statement of FINOS's own, at one commit.",
+      "comments": [
+        "tests/departures.yaml is the one record of this class. A person keeps it, and tests/test_upstream_tree.py holds it to FINOS's files, so a new departure fails and a mended one must leave the list."
+      ],
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "slots": [
+        "category_not_listed",
+        "superseded_citations"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfDepartureList",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "AigfCategoryDeparture",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfCategoryDeparture",
+      "description": "A use case whose category is one that usecase_categories in docs/_config.yml does not list.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "slots": [
+        "AigfCategoryDeparture_departing_page",
+        "category"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfCategoryDeparture",
+      "@type": "ClassDefinition"
+    },
+    {
+      "name": "AigfCitationDeparture",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfCitationDeparture",
+      "description": "A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "slots": [
+        "departing_page",
+        "AigfCitationDeparture_cites"
+      ],
+      "slot_usage": {},
+      "class_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfCitationDeparture",
+      "@type": "ClassDefinition"
+    },
+    {
       "name": "AigfItem",
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/AigfItem",
       "description": "A page of the framework that its front matter describes and that others cite by identifier.",
@@ -3079,8 +3209,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "ai_governance_framework.yaml",
-  "source_file_date": "2026-12-27T20:01:55",
-  "source_file_size": 26395,
+  "source_file_date": "2026-12-27T20:11:06",
+  "source_file_size": 27835,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/ai_governance_framework.context.jsonld",

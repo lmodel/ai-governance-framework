@@ -16,6 +16,7 @@ from pathlib import Path
 import jsonschema
 import pytest
 import yaml
+from linkml.validator import validate
 from aigf_rules import (
     citation_faults,
     citation_slot,
@@ -221,18 +222,28 @@ def test_the_departures_are_listed():
         for item in _catalogue()["use_cases"]
         if item["category"] not in listed
     }
-    assert categories == departures["category_not_listed"]
+    assert categories == {
+        d["departing_page"]: d["category"] for d in departures["category_not_listed"]
+    }
     superseded = {}
     for stem, reference in _builder().reference_files().items():
+        prefix = "aigf_" + stem.replace("-", "_")
         for item in items(_catalogue()):
-            cited = [
-                key
+            superseded.setdefault(item["item_id"], []).extend(
+                f"{prefix}:{key}"
                 for key in item.get(citation_slot(stem)) or []
                 if "superseded_by" in reference["entries"][key]
-            ]
-            if cited:
-                superseded.setdefault(item["item_id"], {})[stem] = cited
-    assert superseded == departures["superseded_citations"]
+            )
+    assert {page: cited for page, cited in superseded.items() if cited} == {
+        d["departing_page"]: d["cites"] for d in departures["superseded_citations"]
+    }
+
+
+def test_the_departures_validate():
+    """The list is a record of the schema's AigfDepartureList."""
+    departures = yaml.safe_load(DEPARTURES.read_text(encoding="utf-8"))
+    report = validate(departures, str(SCHEMA), "AigfDepartureList")
+    assert not report.results, [r.message for r in report.results]
 
 
 def _labels(enum):
@@ -266,7 +277,7 @@ def test_the_category_enum_is_the_config_and_the_listed_departures():
     departures = yaml.safe_load(DEPARTURES.read_text(encoding="utf-8"))
     assert set(_labels("AigfUseCaseCategory")) == set(
         _config()["usecase_categories"]
-    ) | set(departures["category_not_listed"].values())
+    ) | set((d["category"] for d in departures["category_not_listed"]))
 
 
 def test_the_lens_enum_is_the_config():

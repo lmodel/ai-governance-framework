@@ -168,6 +168,39 @@ export interface AigfLinkedEntry {
 
 
 /**
+ * The places where FINOS's files break a statement of FINOS's own, at one commit.
+ */
+export interface AigfDepartureList {
+    /** The use cases whose category FINOS's configuration does not list. */
+    category_not_listed?: AigfCategoryDeparture[],
+    /** The pages that cite a superseded entry. */
+    superseded_citations?: AigfCitationDeparture[],
+}
+
+
+/**
+ * A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+ */
+export interface AigfCategoryDeparture {
+    /** The page that departs from FINOS's statement. */
+    departing_page: AigfUseCaseItemId,
+    /** The category a use case is listed under. */
+    category: string,
+}
+
+
+/**
+ * A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+ */
+export interface AigfCitationDeparture {
+    /** The page that departs from FINOS's statement. */
+    departing_page: AigfItemItemId,
+    /** The reference entries a page cites, in the linked form of the catalogue. */
+    cites: AigfLinkedEntryEntryId[],
+}
+
+
+/**
  * A page of the framework that its front matter describes and that others cite by identifier.
  */
 export interface AigfItem {

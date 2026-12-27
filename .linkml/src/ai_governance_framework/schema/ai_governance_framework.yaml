@@ -136,6 +136,37 @@ classes:
       lens:
         required: true
 
+  AigfDepartureList:
+    description: The places where FINOS's files break a statement of FINOS's own, at one commit.
+    comments:
+      - >-
+        tests/departures.yaml is the one record of this class. A person keeps it, and
+        tests/test_upstream_tree.py holds it to FINOS's files, so a new departure
+        fails and a mended one must leave the list.
+    slots:
+      - category_not_listed
+      - superseded_citations
+
+  AigfCategoryDeparture:
+    description: A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+    slots:
+      - departing_page
+      - category
+    slot_usage:
+      departing_page:
+        range: AigfUseCase
+
+  AigfCitationDeparture:
+    description: >-
+      A page that cites entries marked superseded_by, which
+      docs/_data/references/README.md says a page moves off.
+    slots:
+      - departing_page
+      - cites
+    slot_usage:
+      cites:
+        required: true
+
   AigfItem:
     abstract: true
     description: A page of the framework that its front matter describes and that others cite by identifier.
@@ -655,6 +686,22 @@ slots:
     multivalued: true
     range: AigfLinkedEntry
     description: The reference entries a page cites, in the linked form of the catalogue.
+
+  # The departures.
+  category_not_listed:
+    multivalued: true
+    inlined_as_list: true
+    range: AigfCategoryDeparture
+    description: The use cases whose category FINOS's configuration does not list.
+  superseded_citations:
+    multivalued: true
+    inlined_as_list: true
+    range: AigfCitationDeparture
+    description: The pages that cite a superseded entry.
+  departing_page:
+    required: true
+    range: AigfItem
+    description: The page that departs from FINOS's statement.
 
   # The other keys of FINOS's data files.
   name:

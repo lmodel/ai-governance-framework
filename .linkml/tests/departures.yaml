@@ -1,15 +1,19 @@
 # Where FINOS's files break a statement of FINOS's own at the pinned commit. A test
 # holds this list to the tree, so a new departure fails and a fixed one must go.
+# The file is one AigfDepartureList record, and a test validates it.
 
 # A use case's category that usecase_categories in docs/_config.yml does not list.
 category_not_listed:
-  uc-3: Risk_and_Compliance
-  uc-4: Risk_and_Compliance
+  - departing_page: uc-3
+    category: Risk_and_Compliance
+  - departing_page: uc-4
+    category: Risk_and_Compliance
 
 # A citation of an entry marked superseded_by, which docs/_data/references/README.md
-# says a page moves off.
+# says a page moves off. Each entry is named as the linked form of the catalogue
+# names it.
 superseded_citations:
-  ri-30:
-    owasp-llm:
-      - llm03-2025
-      - llm06-2025
+  - departing_page: ri-30
+    cites:
+      - aigf_owasp_llm:llm03-2025
+      - aigf_owasp_llm:llm06-2025

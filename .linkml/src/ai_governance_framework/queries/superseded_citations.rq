@@ -1,0 +1,11 @@
+# Each page that cites a reference entry with a successor, with that entry and
+# the entry that replaced it. Run it over the linked form of the catalogue,
+# which `just catalogue-rdf --linked` prints as Turtle.
+PREFIX aigf: <https://w3id.org/lmodel/ai-governance-framework/>
+
+SELECT ?page ?entry ?successor
+WHERE {
+  ?page aigf:cites ?entry .
+  ?entry aigf:successor ?successor .
+}
+ORDER BY ?page ?entry

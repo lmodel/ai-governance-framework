@@ -54,7 +54,9 @@ def linked_page(page: dict, stems: list[str]) -> dict:
     slots = {stem.replace("-", "_") + "_references": stem for stem in stems}
     record = {key: value for key, value in page.items() if key not in slots}
     cites = [
-        entry_id(stem, key) for slot, stem in slots.items() for key in page.get(slot) or []
+        entry_id(stem, key)
+        for slot, stem in slots.items()
+        for key in page.get(slot) or []
     ]
     if cites:
         record["cites"] = cites

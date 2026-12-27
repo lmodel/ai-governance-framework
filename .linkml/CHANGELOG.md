@@ -9,6 +9,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 ### Added
 
 - **The catalogue has a linked form, `aigf-v3.linked.yaml`, where each reference entry has an identifier such as `aigf_owasp_llm:llm01-2026` and a page names them in one list, `cites`.** `just build-linked-catalogue` writes it, and the generated SHACL shapes resolve every citation in its RDF graph.
+- **`AigfDepartureList` models `tests/departures.yaml`, which a test now validates.**
+- **`queries/superseded_citations.rq` finds each page that cites a superseded entry in the linked form's graph**, and a test holds its answer to the listed departures.
 - **`AigfLinkedEntry` is a new class a knowledge concept may use as its type.** Add it to the *Known LOKF types* setting of the KTL plugins.
 - **`just catalogue-rdf` prints the catalogue as RDF Turtle, with each page under the schema's namespace**, and `just catalogue-rdf --linked` its linked form. Tests hold both conversions.
 - **`mitigates` maps closely to `airo:mitigatesRiskConcept`.**
@@ -19,6 +21,7 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.73.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.71.0...v0.73.0), which mends the failing daily sync and brings the new website style.**
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.80.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.73.0...v0.80.0).**
 - **The adapt copy names `superseded_by` as `aigf_superseded_by`, with its IRI unchanged, because LOKF's schema now has a slot of that name.**
+- **`tests/departures.yaml` is a list of records, and names each superseded entry by its identifier in the linked form.**
 - **Each class that uses `name` requires it in its own `slot_usage`**, so the slot no longer requires it for every class. No record changes.
 - **`related_risks` and `related_mitigations` say that a link holds one way, as FINOS writes it.**
 

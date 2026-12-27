@@ -255,6 +255,90 @@ class AigfLinkedEntry(YAMLRoot):
 
 
 @dataclass(repr=False)
+class AigfDepartureList(YAMLRoot):
+    """
+    The places where FINOS's files break a statement of FINOS's own, at one commit.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfDepartureList"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfDepartureList"
+    class_name: ClassVar[str] = "AigfDepartureList"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfDepartureList
+
+    category_not_listed: Optional[Union[Union[dict, "AigfCategoryDeparture"], list[Union[dict, "AigfCategoryDeparture"]]]] = empty_list()
+    superseded_citations: Optional[Union[Union[dict, "AigfCitationDeparture"], list[Union[dict, "AigfCitationDeparture"]]]] = empty_list()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        self._normalize_inlined_as_list(slot_name="category_not_listed", slot_type=AigfCategoryDeparture, key_name="category", keyed=False)
+
+        if not isinstance(self.superseded_citations, list):
+            self.superseded_citations = [self.superseded_citations] if self.superseded_citations is not None else []
+        self.superseded_citations = [v if isinstance(v, AigfCitationDeparture) else AigfCitationDeparture(**as_dict(v)) for v in self.superseded_citations]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AigfCategoryDeparture(YAMLRoot):
+    """
+    A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfCategoryDeparture"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfCategoryDeparture"
+    class_name: ClassVar[str] = "AigfCategoryDeparture"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfCategoryDeparture
+
+    departing_page: Union[str, AigfUseCaseItemId] = None
+    category: Union[str, "AigfUseCaseCategory"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.departing_page):
+            self.MissingRequiredField("departing_page")
+        if not isinstance(self.departing_page, AigfUseCaseItemId):
+            self.departing_page = AigfUseCaseItemId(self.departing_page)
+
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, AigfUseCaseCategory):
+            self.category = AigfUseCaseCategory(self.category)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AigfCitationDeparture(YAMLRoot):
+    """
+    A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfCitationDeparture"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfCitationDeparture"
+    class_name: ClassVar[str] = "AigfCitationDeparture"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfCitationDeparture
+
+    departing_page: Union[str, AigfItemItemId] = None
+    cites: Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.departing_page):
+            self.MissingRequiredField("departing_page")
+        if not isinstance(self.departing_page, AigfItemItemId):
+            self.departing_page = AigfItemItemId(self.departing_page)
+
+        if self._is_empty(self.cites):
+            self.MissingRequiredField("cites")
+        if not isinstance(self.cites, list):
+            self.cites = [self.cites] if self.cites is not None else []
+        self.cites = [v if isinstance(v, AigfLinkedEntryEntryId) else AigfLinkedEntryEntryId(v) for v in self.cites]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class AigfItem(YAMLRoot):
     """
     A page of the framework that its front matter describes and that others cite by identifier.
@@ -1574,6 +1658,15 @@ slots.successor = Slot(uri=AI_GOVERNANCE_FRAMEWORK.successor, name="successor", 
 slots.cites = Slot(uri=AI_GOVERNANCE_FRAMEWORK.cites, name="cites", curie=AI_GOVERNANCE_FRAMEWORK.curie('cites'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.cites, domain=None, range=Optional[Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]]])
 
+slots.category_not_listed = Slot(uri=AI_GOVERNANCE_FRAMEWORK.category_not_listed, name="category_not_listed", curie=AI_GOVERNANCE_FRAMEWORK.curie('category_not_listed'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.category_not_listed, domain=None, range=Optional[Union[Union[dict, AigfCategoryDeparture], list[Union[dict, AigfCategoryDeparture]]]])
+
+slots.superseded_citations = Slot(uri=AI_GOVERNANCE_FRAMEWORK.superseded_citations, name="superseded_citations", curie=AI_GOVERNANCE_FRAMEWORK.curie('superseded_citations'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.superseded_citations, domain=None, range=Optional[Union[Union[dict, AigfCitationDeparture], list[Union[dict, AigfCitationDeparture]]]])
+
+slots.departing_page = Slot(uri=AI_GOVERNANCE_FRAMEWORK.departing_page, name="departing_page", curie=AI_GOVERNANCE_FRAMEWORK.curie('departing_page'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.departing_page, domain=None, range=Union[str, AigfItemItemId])
+
 slots.name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.name, domain=None, range=Optional[str])
 
@@ -1674,6 +1767,12 @@ slots.AigfLinkedCatalogue_reference_entries = Slot(uri=AI_GOVERNANCE_FRAMEWORK.r
 
 slots.AigfLinkedEntry_lens = Slot(uri=AI_GOVERNANCE_FRAMEWORK.lens, name="AigfLinkedEntry_lens", curie=AI_GOVERNANCE_FRAMEWORK.curie('lens'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfLinkedEntry_lens, domain=AigfLinkedEntry, range=Union[str, "AigfLens"])
+
+slots.AigfCategoryDeparture_departing_page = Slot(uri=AI_GOVERNANCE_FRAMEWORK.departing_page, name="AigfCategoryDeparture_departing_page", curie=AI_GOVERNANCE_FRAMEWORK.curie('departing_page'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfCategoryDeparture_departing_page, domain=AigfCategoryDeparture, range=Union[str, AigfUseCaseItemId])
+
+slots.AigfCitationDeparture_cites = Slot(uri=AI_GOVERNANCE_FRAMEWORK.cites, name="AigfCitationDeparture_cites", curie=AI_GOVERNANCE_FRAMEWORK.curie('cites'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfCitationDeparture_cites, domain=AigfCitationDeparture, range=Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]])
 
 slots.AigfItem_title = Slot(uri=SCHEMA.name, name="AigfItem_title", curie=SCHEMA.curie('name'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfItem_title, domain=AigfItem, range=str)

@@ -9,7 +9,7 @@ from pathlib import Path
 import pyshacl
 import pytest
 import yaml
-from aigf_rules import citation_slot, items, linked_faults
+from aigf_rules import citation_slot, items, linked_faults, superseded_citations
 from linkml.validator import validate
 from rdflib import RDF, Graph, URIRef
 
@@ -19,6 +19,8 @@ CATALOGUE = PACKAGE / "data" / "aigf-v3.yaml"
 LINKED = PACKAGE / "data" / "aigf-v3.linked.yaml"
 SCHEMA = PACKAGE / "schema" / "ai_governance_framework.yaml"
 SHAPES = ROOT / "project" / "shacl" / "ai_governance_framework.shacl.ttl"
+QUERY = PACKAGE / "queries" / "superseded_citations.rq"
+DEPARTURES = ROOT / "tests" / "departures.yaml"
 NAMESPACE = "https://w3id.org/lmodel/ai-governance-framework/"
 
 
@@ -91,7 +93,9 @@ def test_the_linked_form_gives_back_the_catalogue():
         assert back == page, page["item_id"]
     for index in catalogue["reference_indexes"]:
         stem = index["reference_file"]
-        entries = [e for e in linked["reference_entries"] if e["reference_file"] == stem]
+        entries = [
+            e for e in linked["reference_entries"] if e["reference_file"] == stem
+        ]
         assert [e["entry_id"].split(":", 1)[1] for e in entries] == index["entry_keys"]
         assert {e["lens"] for e in entries} == {index["lens"]}
     rest = set(catalogue) - {"reference_indexes", "risks", "mitigations", "use_cases"}
@@ -155,14 +159,47 @@ def test_the_generated_shapes_refuse_a_link_to_nothing(subject, slot, target):
     for triple in _graph():
         graph.add(triple)
     graph.add(
-        (URIRef(NAMESPACE + subject), URIRef(NAMESPACE + slot), URIRef(NAMESPACE + target))
+        (
+            URIRef(NAMESPACE + subject),
+            URIRef(NAMESPACE + slot),
+            URIRef(NAMESPACE + target),
+        )
     )
     assert not _conforms(graph)
 
 
+def _listed_departures():
+    departures = yaml.safe_load(DEPARTURES.read_text(encoding="utf-8"))
+    return {d["departing_page"]: d["cites"] for d in departures["superseded_citations"]}
+
+
+def test_the_linked_form_finds_the_superseded_citations():
+    """A page that cites a retired entry is found from the linked form alone, and
+    the pages found are the listed departures."""
+    assert superseded_citations(_linked()) == _listed_departures()
+
+
+def test_the_query_finds_the_superseded_citations():
+    """The SPARQL query beside the data gives the same answer over the graph."""
+    found = {}
+    for page, entry, successor in _graph().query(QUERY.read_text(encoding="utf-8")):
+        assert (entry, URIRef(NAMESPACE + "successor"), successor) in _graph()
+        found.setdefault(str(page).removeprefix(NAMESPACE), set()).add(str(entry))
+    prefixes = yaml.safe_load(SCHEMA.read_text(encoding="utf-8"))["prefixes"]
+    listed = {
+        page: {prefixes[c.split(":", 1)[0]] + c.split(":", 1)[1] for c in cited}
+        for page, cited in _listed_departures().items()
+    }
+    assert found == listed
+
+
 BASE = {
     "reference_entries": [
-        {"entry_id": "aigf_owasp_llm:a", "reference_file": "owasp-llm", "lens": "threat"},
+        {
+            "entry_id": "aigf_owasp_llm:a",
+            "reference_file": "owasp-llm",
+            "lens": "threat",
+        },
         {
             "entry_id": "aigf_owasp_llm:b",
             "reference_file": "owasp-llm",

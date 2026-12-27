@@ -52,6 +52,10 @@
          },
          "@id": "category"
       },
+      "category_not_listed": {
+         "@type": "@id",
+         "@id": "category_not_listed"
+      },
       "cites": {
          "@type": "@id",
          "@id": "cites"
@@ -76,6 +80,10 @@
       },
       "data_types": {
          "@id": "data_types"
+      },
+      "departing_page": {
+         "@type": "@id",
+         "@id": "departing_page"
       },
       "description": {
          "@id": "schema:description"
@@ -292,6 +300,10 @@
       "superseded_by": {
          "@id": "superseded_by"
       },
+      "superseded_citations": {
+         "@type": "@id",
+         "@id": "superseded_citations"
+      },
       "title": {
          "@id": "schema:name"
       },
@@ -318,11 +330,20 @@
       "AigfCatalogue": {
          "@id": "AigfCatalogue"
       },
+      "AigfCategoryDeparture": {
+         "@id": "AigfCategoryDeparture"
+      },
+      "AigfCitationDeparture": {
+         "@id": "AigfCitationDeparture"
+      },
       "AigfDataClassification": {
          "@id": "AigfDataClassification"
       },
       "AigfDataClassificationUse": {
          "@id": "AigfDataClassificationUse"
+      },
+      "AigfDepartureList": {
+         "@id": "AigfDepartureList"
       },
       "AigfDeploymentAxis": {
          "@id": "AigfDeploymentAxis"

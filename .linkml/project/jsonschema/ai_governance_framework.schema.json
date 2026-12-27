@@ -118,6 +118,49 @@
             "title": "AigfCatalogue",
             "type": "object"
         },
+        "AigfCategoryDeparture": {
+            "additionalProperties": false,
+            "description": "A use case whose category is one that usecase_categories in docs/_config.yml does not list.",
+            "properties": {
+                "category": {
+                    "$ref": "#/$defs/AigfUseCaseCategory",
+                    "description": "The category a use case is listed under."
+                },
+                "departing_page": {
+                    "description": "The page that departs from FINOS's statement.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "departing_page",
+                "category"
+            ],
+            "title": "AigfCategoryDeparture",
+            "type": "object"
+        },
+        "AigfCitationDeparture": {
+            "additionalProperties": false,
+            "description": "A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.",
+            "properties": {
+                "cites": {
+                    "description": "The reference entries a page cites, in the linked form of the catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "departing_page": {
+                    "description": "The page that departs from FINOS's statement.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "departing_page",
+                "cites"
+            ],
+            "title": "AigfCitationDeparture",
+            "type": "object"
+        },
         "AigfDataClassification": {
             "additionalProperties": false,
             "description": "A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.",
@@ -212,6 +255,34 @@
             ],
             "title": "AigfDataHandling",
             "type": "string"
+        },
+        "AigfDepartureList": {
+            "additionalProperties": false,
+            "description": "The places where FINOS's files break a statement of FINOS's own, at one commit.",
+            "properties": {
+                "category_not_listed": {
+                    "description": "The use cases whose category FINOS's configuration does not list.",
+                    "items": {
+                        "$ref": "#/$defs/AigfCategoryDeparture"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "superseded_citations": {
+                    "description": "The pages that cite a superseded entry.",
+                    "items": {
+                        "$ref": "#/$defs/AigfCitationDeparture"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "AigfDepartureList",
+            "type": "object"
         },
         "AigfDeploymentAxis": {
             "additionalProperties": false,
