@@ -1473,7 +1473,7 @@ slots.uk_regulations_references = Slot(uri=AI_GOVERNANCE_FRAMEWORK.uk_regulation
                    model_uri=AI_GOVERNANCE_FRAMEWORK.uk_regulations_references, domain=None, range=Optional[Union[str, list[str]]])
 
 slots.name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
-                   model_uri=AI_GOVERNANCE_FRAMEWORK.name, domain=None, range=str)
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.name, domain=None, range=Optional[str])
 
 slots.url = Slot(uri=AI_GOVERNANCE_FRAMEWORK.url, name="url", curie=AI_GOVERNANCE_FRAMEWORK.curie('url'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.url, domain=None, range=Optional[str],
@@ -1609,6 +1609,15 @@ slots.AigfUseCase_description = Slot(uri=SCHEMA.description, name="AigfUseCase_d
 slots.AigfDataClassificationUse_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDataClassificationUse_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDataClassificationUse_name, domain=AigfDataClassificationUse, range=str)
 
+slots.AigfRegulatoryReference_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfRegulatoryReference_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfRegulatoryReference_name, domain=AigfRegulatoryReference, range=str)
+
+slots.AigfFurtherReading_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfFurtherReading_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfFurtherReading_name, domain=AigfFurtherReading, range=str)
+
+slots.AigfDataClassification_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDataClassification_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDataClassification_name, domain=AigfDataClassification, range=str)
+
 slots.AigfDataClassification_sensitivity = Slot(uri=AI_GOVERNANCE_FRAMEWORK.sensitivity, name="AigfDataClassification_sensitivity", curie=AI_GOVERNANCE_FRAMEWORK.curie('sensitivity'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDataClassification_sensitivity, domain=AigfDataClassification, range=Union[str, "AigfSensitivity"])
 
@@ -1645,3 +1654,15 @@ slots.AigfReferenceEntry_url = Slot(uri=AI_GOVERNANCE_FRAMEWORK.url, name="AigfR
 
 slots.AigfReferenceIndex_lens = Slot(uri=AI_GOVERNANCE_FRAMEWORK.lens, name="AigfReferenceIndex_lens", curie=AI_GOVERNANCE_FRAMEWORK.curie('lens'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfReferenceIndex_lens, domain=AigfReferenceIndex, range=Union[str, "AigfLens"])
+
+slots.AigfUseCaseDomain_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfUseCaseDomain_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfUseCaseDomain_name, domain=AigfUseCaseDomain, range=str)
+
+slots.AigfUseCaseArea_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfUseCaseArea_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfUseCaseArea_name, domain=AigfUseCaseArea, range=str)
+
+slots.AigfDeploymentAxis_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDeploymentAxis_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDeploymentAxis_name, domain=AigfDeploymentAxis, range=str)
+
+slots.AigfDeploymentOption_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDeploymentOption_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDeploymentOption_name, domain=AigfDeploymentOption, range=str)

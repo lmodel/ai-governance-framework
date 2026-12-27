@@ -323,9 +323,13 @@ class AigfReferenceCitations(ConfiguredBaseModel):
          'domain_of': ['AigfReferenceCitations']} })
     iso_42001_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/iso-42001.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['iso-42001_references'], 'domain_of': ['AigfReferenceCitations']} })
     nist_ai_600_1_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-ai-600-1.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-ai-600-1_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_ai_600_1:Risk']} })
     nist_sp_800_53r5_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-sp-800-53r5.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-sp-800-53r5_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_sp_800_53:Control']} })
     owasp_asi_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/owasp-asi.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['owasp-asi_references'], 'domain_of': ['AigfReferenceCitations']} })
@@ -350,7 +354,10 @@ class AigfRisk(AigfReferenceCitations, AigfItem):
 
     risk_type: AigfRiskType = Field(default=..., description="""The group a risk appears in.""", json_schema_extra = { "linkml_meta": {'aliases': ['type'], 'domain_of': ['AigfRisk']} })
     risk_domain: AigfRiskDomain = Field(default=..., description="""The domain a risk belongs to.""", json_schema_extra = { "linkml_meta": {'aliases': ['domain'], 'domain_of': ['AigfRisk']} })
-    related_risks: Optional[list[str]] = Field(default=None, description="""The risks a page relates to.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfRisk', 'AigfUseCase']} })
+    related_risks: Optional[list[str]] = Field(default=None, description="""The risks a page relates to.""", json_schema_extra = { "linkml_meta": {'comments': ['The link holds in the direction FINOS writes it. CONVENTIONS.md '
+                      'does not ask the other page to name this one back, and some do '
+                      'not.'],
+         'domain_of': ['AigfRisk', 'AigfUseCase']} })
     atr_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/atr.yml.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceCitations']} })
     canada_regulations_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/canada-regulations.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['canada-regulations_references'],
          'domain_of': ['AigfReferenceCitations']} })
@@ -361,9 +368,13 @@ class AigfRisk(AigfReferenceCitations, AigfItem):
          'domain_of': ['AigfReferenceCitations']} })
     iso_42001_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/iso-42001.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['iso-42001_references'], 'domain_of': ['AigfReferenceCitations']} })
     nist_ai_600_1_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-ai-600-1.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-ai-600-1_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_ai_600_1:Risk']} })
     nist_sp_800_53r5_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-sp-800-53r5.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-sp-800-53r5_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_sp_800_53:Control']} })
     owasp_asi_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/owasp-asi.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['owasp-asi_references'], 'domain_of': ['AigfReferenceCitations']} })
@@ -427,8 +438,12 @@ class AigfMitigation(AigfReferenceCitations, AigfItem):
 
     mitigation_type: AigfMitigationType = Field(default=..., description="""The group a mitigation appears in.""", json_schema_extra = { "linkml_meta": {'aliases': ['type'], 'domain_of': ['AigfMitigation']} })
     mitigation_domain: AigfMitigationDomain = Field(default=..., description="""The domain a mitigation belongs to.""", json_schema_extra = { "linkml_meta": {'aliases': ['domain'], 'domain_of': ['AigfMitigation']} })
-    mitigates: list[str] = Field(default=..., description="""The risks a mitigation addresses.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfMitigation']} })
-    related_mitigations: Optional[list[str]] = Field(default=None, description="""The mitigations a page relates to.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfMitigation', 'AigfUseCase']} })
+    mitigates: list[str] = Field(default=..., description="""The risks a mitigation addresses.""", json_schema_extra = { "linkml_meta": {'close_mappings': ['airo:mitigatesRiskConcept'],
+         'domain_of': ['AigfMitigation']} })
+    related_mitigations: Optional[list[str]] = Field(default=None, description="""The mitigations a page relates to.""", json_schema_extra = { "linkml_meta": {'comments': ['The link holds in the direction FINOS writes it. CONVENTIONS.md '
+                      'does not ask the other page to name this one back, and some do '
+                      'not.'],
+         'domain_of': ['AigfMitigation', 'AigfUseCase']} })
     atr_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/atr.yml.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceCitations']} })
     canada_regulations_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/canada-regulations.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['canada-regulations_references'],
          'domain_of': ['AigfReferenceCitations']} })
@@ -439,9 +454,13 @@ class AigfMitigation(AigfReferenceCitations, AigfItem):
          'domain_of': ['AigfReferenceCitations']} })
     iso_42001_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/iso-42001.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['iso-42001_references'], 'domain_of': ['AigfReferenceCitations']} })
     nist_ai_600_1_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-ai-600-1.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-ai-600-1_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_ai_600_1:Risk']} })
     nist_sp_800_53r5_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-sp-800-53r5.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-sp-800-53r5_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_sp_800_53:Control']} })
     owasp_asi_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/owasp-asi.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['owasp-asi_references'], 'domain_of': ['AigfReferenceCitations']} })
@@ -509,8 +528,14 @@ class AigfUseCase(AigfReferenceCitations, AigfItem):
          'slot_uri': 'schema:description'} })
     end_user: Optional[str] = Field(default=None, description="""Who uses the system the use case describes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase']} })
     business_value: Optional[str] = Field(default=None, description="""What the use case is worth to the business.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase']} })
-    related_risks: Optional[list[str]] = Field(default=None, description="""The risks a page relates to.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfRisk', 'AigfUseCase']} })
-    related_mitigations: Optional[list[str]] = Field(default=None, description="""The mitigations a page relates to.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfMitigation', 'AigfUseCase']} })
+    related_risks: Optional[list[str]] = Field(default=None, description="""The risks a page relates to.""", json_schema_extra = { "linkml_meta": {'comments': ['The link holds in the direction FINOS writes it. CONVENTIONS.md '
+                      'does not ask the other page to name this one back, and some do '
+                      'not.'],
+         'domain_of': ['AigfRisk', 'AigfUseCase']} })
+    related_mitigations: Optional[list[str]] = Field(default=None, description="""The mitigations a page relates to.""", json_schema_extra = { "linkml_meta": {'comments': ['The link holds in the direction FINOS writes it. CONVENTIONS.md '
+                      'does not ask the other page to name this one back, and some do '
+                      'not.'],
+         'domain_of': ['AigfMitigation', 'AigfUseCase']} })
     data_classifications: Optional[list[AigfDataClassificationUse]] = Field(default=None, description="""The data classifications a use case handles.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase']} })
     data_handling_aspects: Optional[list[AigfDataHandling]] = Field(default=None, description="""The options of the deployment model's data_handling axis a use case takes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase']} })
     regulatory_concerns: Optional[list[AigfRegulatoryReference]] = Field(default=None, description="""The regulations a use case raises.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfUseCase']} })
@@ -525,9 +550,13 @@ class AigfUseCase(AigfReferenceCitations, AigfItem):
          'domain_of': ['AigfReferenceCitations']} })
     iso_42001_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/iso-42001.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['iso-42001_references'], 'domain_of': ['AigfReferenceCitations']} })
     nist_ai_600_1_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-ai-600-1.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-ai-600-1_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_ai_600_1:Risk']} })
     nist_sp_800_53r5_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/nist-sp-800-53r5.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['nist-sp-800-53r5_references'],
+         'comments': ['The mapping names the class of the things the keys stand for. '
+                      'It does not say that this slot is that class.'],
          'domain_of': ['AigfReferenceCitations'],
          'related_mappings': ['nist_sp_800_53:Control']} })
     owasp_asi_references: Optional[list[str]] = Field(default=None, description="""Keys of docs/_data/references/owasp-asi.yml.""", json_schema_extra = { "linkml_meta": {'aliases': ['owasp-asi_references'], 'domain_of': ['AigfReferenceCitations']} })
@@ -581,7 +610,8 @@ class AigfDataClassificationUse(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
          'slot_usage': {'name': {'description': 'The name of a classification in '
                                                 'docs/_data/data_classification.yml.',
-                                 'name': 'name'}}})
+                                 'name': 'name',
+                                 'required': True}}})
 
     name: str = Field(default=..., description="""The name of a classification in docs/_data/data_classification.yml.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',
@@ -598,7 +628,8 @@ class AigfRegulatoryReference(ConfiguredBaseModel):
     """
     A regulation or guideline named by its title and address, with where it applies.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'name': {'name': 'name', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',
@@ -631,7 +662,8 @@ class AigfFurtherReading(ConfiguredBaseModel):
     """
     A paper or article a use case points to.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'name': {'name': 'name', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',
@@ -666,6 +698,7 @@ class AigfDataClassification(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
          'slot_usage': {'description': {'name': 'description', 'required': True},
+                        'name': {'name': 'name', 'required': True},
                         'sensitivity': {'name': 'sensitivity', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
@@ -792,7 +825,8 @@ class AigfUseCaseDomain(ConfiguredBaseModel):
     """
     A top level of the use case taxonomy in docs/_data/ai_use_cases.yml.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'name': {'name': 'name', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',
@@ -809,7 +843,8 @@ class AigfUseCaseArea(ConfiguredBaseModel):
     """
     A second level of the use case taxonomy, with the use cases under it.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'name': {'name': 'name', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',
@@ -826,7 +861,8 @@ class AigfDeploymentAxis(ConfiguredBaseModel):
     """
     One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'name': {'name': 'name', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',
@@ -843,7 +879,8 @@ class AigfDeploymentOption(ConfiguredBaseModel):
     """
     One option on an axis of the deployment model taxonomy.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework'})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'name': {'name': 'name', 'required': True}}})
 
     name: str = Field(default=..., description="""The name FINOS gives the element.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfDataClassificationUse',
                        'AigfRegulatoryReference',

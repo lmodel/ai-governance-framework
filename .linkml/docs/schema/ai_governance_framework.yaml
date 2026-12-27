@@ -814,6 +814,9 @@ slots:
     name: related_risks
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/related_risks
     description: The risks a page relates to.
+    comments:
+    - The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask
+      the other page to name this one back, and some do not.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slot_uri: ai_governance_framework:related_risks
     owner: AigfUseCase
@@ -826,6 +829,9 @@ slots:
     name: related_mitigations
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/related_mitigations
     description: The mitigations a page relates to.
+    comments:
+    - The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask
+      the other page to name this one back, and some do not.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slot_uri: ai_governance_framework:related_mitigations
     owner: AigfUseCase
@@ -839,6 +845,8 @@ slots:
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/mitigates
     description: The risks a mitigation addresses.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
+    close_mappings:
+    - airo:mitigatesRiskConcept
     slot_uri: ai_governance_framework:mitigates
     owner: AigfMitigation
     domain_of:
@@ -1019,6 +1027,9 @@ slots:
     name: nist_ai_600_1_references
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/nist_ai_600_1_references
     description: Keys of docs/_data/references/nist-ai-600-1.yml.
+    comments:
+    - The mapping names the class of the things the keys stand for. It does not say
+      that this slot is that class.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     aliases:
     - nist-ai-600-1_references
@@ -1034,6 +1045,9 @@ slots:
     name: nist_sp_800_53r5_references
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/nist_sp_800_53r5_references
     description: Keys of docs/_data/references/nist-sp-800-53r5.yml.
+    comments:
+    - The mapping names the class of the things the keys stand for. It does not say
+      that this slot is that class.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     aliases:
     - nist-sp-800-53r5_references
@@ -1127,7 +1141,6 @@ slots:
     - AigfDeploymentAxis
     - AigfDeploymentOption
     range: string
-    required: true
   url:
     name: url
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/url
@@ -1711,6 +1724,54 @@ slots:
     usage_slot_name: name
     range: string
     required: true
+  AigfRegulatoryReference_name:
+    name: AigfRegulatoryReference_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfRegulatoryReference
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfRegulatoryReference
+    domain_of:
+    - AigfRegulatoryReference
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  AigfFurtherReading_name:
+    name: AigfFurtherReading_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfFurtherReading
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfFurtherReading
+    domain_of:
+    - AigfFurtherReading
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  AigfDataClassification_name:
+    name: AigfDataClassification_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfDataClassification
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfDataClassification
+    domain_of:
+    - AigfDataClassification
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
   AigfDataClassification_sensitivity:
     name: AigfDataClassification_sensitivity
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/sensitivity
@@ -1914,6 +1975,70 @@ slots:
     is_usage_slot: true
     usage_slot_name: lens
     range: AigfLens
+    required: true
+  AigfUseCaseDomain_name:
+    name: AigfUseCaseDomain_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfUseCaseDomain
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfUseCaseDomain
+    domain_of:
+    - AigfUseCaseDomain
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  AigfUseCaseArea_name:
+    name: AigfUseCaseArea_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfUseCaseArea
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfUseCaseArea
+    domain_of:
+    - AigfUseCaseArea
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  AigfDeploymentAxis_name:
+    name: AigfDeploymentAxis_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfDeploymentAxis
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfDeploymentAxis
+    domain_of:
+    - AigfDeploymentAxis
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
+    required: true
+  AigfDeploymentOption_name:
+    name: AigfDeploymentOption_name
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
+    description: The name FINOS gives the element.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: name
+    domain: AigfDeploymentOption
+    slot_uri: ai_governance_framework:name
+    alias: name
+    owner: AigfDeploymentOption
+    domain_of:
+    - AigfDeploymentOption
+    is_usage_slot: true
+    usage_slot_name: name
+    range: string
     required: true
 classes:
   AigfCatalogue:
@@ -2162,6 +2287,7 @@ classes:
       name:
         name: name
         description: The name of a classification in docs/_data/data_classification.yml.
+        required: true
     class_uri: ai_governance_framework:AigfDataClassificationUse
   AigfRegulatoryReference:
     name: AigfRegulatoryReference
@@ -2170,9 +2296,13 @@ classes:
       it applies.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfRegulatoryReference_name
     - url
     - jurisdiction
+    slot_usage:
+      name:
+        name: name
+        required: true
     class_uri: ai_governance_framework:AigfRegulatoryReference
   AigfFurtherReading:
     name: AigfFurtherReading
@@ -2180,9 +2310,13 @@ classes:
     description: A paper or article a use case points to.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfFurtherReading_name
     - url
     - source
+    slot_usage:
+      name:
+        name: name
+        required: true
     class_uri: ai_governance_framework:AigfFurtherReading
   AigfDataClassification:
     name: AigfDataClassification
@@ -2191,7 +2325,7 @@ classes:
       from docs/_data/data_classification.yml.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfDataClassification_name
     - AigfDataClassification_sensitivity
     - AigfDataClassification_description
     - examples
@@ -2199,6 +2333,9 @@ classes:
     - regulations
     - references
     slot_usage:
+      name:
+        name: name
+        required: true
       sensitivity:
         name: sensitivity
         required: true
@@ -2302,8 +2439,12 @@ classes:
     description: A top level of the use case taxonomy in docs/_data/ai_use_cases.yml.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfUseCaseDomain_name
     - use_case_areas
+    slot_usage:
+      name:
+        name: name
+        required: true
     class_uri: ai_governance_framework:AigfUseCaseDomain
   AigfUseCaseArea:
     name: AigfUseCaseArea
@@ -2312,8 +2453,12 @@ classes:
       it.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfUseCaseArea_name
     - use_case_names
+    slot_usage:
+      name:
+        name: name
+        required: true
     class_uri: ai_governance_framework:AigfUseCaseArea
   AigfDeploymentAxis:
     name: AigfDeploymentAxis
@@ -2321,8 +2466,12 @@ classes:
     description: One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfDeploymentAxis_name
     - options
+    slot_usage:
+      name:
+        name: name
+        required: true
     class_uri: ai_governance_framework:AigfDeploymentAxis
   AigfDeploymentOption:
     name: AigfDeploymentOption
@@ -2330,11 +2479,15 @@ classes:
     description: One option on an axis of the deployment model taxonomy.
     from_schema: https://w3id.org/lmodel/ai-governance-framework
     slots:
-    - name
+    - AigfDeploymentOption_name
     - description
+    slot_usage:
+      name:
+        name: name
+        required: true
     class_uri: ai_governance_framework:AigfDeploymentOption
 metamodel_version: 1.12.0
 source_file: ai_governance_framework.yaml
-source_file_date: '2026-12-14T23:07:20'
-source_file_size: 22172
+source_file_date: '2026-12-27T19:53:53'
+source_file_size: 23215
 

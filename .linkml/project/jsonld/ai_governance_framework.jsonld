@@ -993,6 +993,9 @@
       "name": "related_risks",
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/related_risks",
       "description": "The risks a page relates to.",
+      "comments": [
+        "The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask the other page to name this one back, and some do not."
+      ],
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/related_risks",
       "owner": "AigfUseCase",
@@ -1008,6 +1011,9 @@
       "name": "related_mitigations",
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/related_mitigations",
       "description": "The mitigations a page relates to.",
+      "comments": [
+        "The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask the other page to name this one back, and some do not."
+      ],
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/related_mitigations",
       "owner": "AigfUseCase",
@@ -1024,6 +1030,9 @@
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/mitigates",
       "description": "The risks a mitigation addresses.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "close_mappings": [
+        "https://w3id.org/airo#mitigatesRiskConcept"
+      ],
       "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/mitigates",
       "owner": "AigfMitigation",
       "domain_of": [
@@ -1253,6 +1262,9 @@
       "name": "nist_ai_600_1_references",
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/nist_ai_600_1_references",
       "description": "Keys of docs/_data/references/nist-ai-600-1.yml.",
+      "comments": [
+        "The mapping names the class of the things the keys stand for. It does not say that this slot is that class."
+      ],
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "aliases": [
         "nist-ai-600-1_references"
@@ -1273,6 +1285,9 @@
       "name": "nist_sp_800_53r5_references",
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/nist_sp_800_53r5_references",
       "description": "Keys of docs/_data/references/nist-sp-800-53r5.yml.",
+      "comments": [
+        "The mapping names the class of the things the keys stand for. It does not say that this slot is that class."
+      ],
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "aliases": [
         "nist-sp-800-53r5_references"
@@ -1392,7 +1407,6 @@
         "AigfDeploymentOption"
       ],
       "range": "string",
-      "required": true,
       "@type": "SlotDefinition"
     },
     {
@@ -2103,6 +2117,63 @@
       "@type": "SlotDefinition"
     },
     {
+      "name": "AigfRegulatoryReference_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfRegulatoryReference",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfRegulatoryReference",
+      "domain_of": [
+        "AigfRegulatoryReference"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfFurtherReading_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfFurtherReading",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfFurtherReading",
+      "domain_of": [
+        "AigfFurtherReading"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfDataClassification_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfDataClassification",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfDataClassification",
+      "domain_of": [
+        "AigfDataClassification"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
       "name": "AigfDataClassification_sensitivity",
       "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/sensitivity",
       "description": "How sensitive a class of data is.",
@@ -2344,6 +2415,82 @@
       "range": "AigfLens",
       "required": true,
       "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfUseCaseDomain_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfUseCaseDomain",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfUseCaseDomain",
+      "domain_of": [
+        "AigfUseCaseDomain"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfUseCaseArea_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfUseCaseArea",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfUseCaseArea",
+      "domain_of": [
+        "AigfUseCaseArea"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfDeploymentAxis_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfDeploymentAxis",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfDeploymentAxis",
+      "domain_of": [
+        "AigfDeploymentAxis"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
+    },
+    {
+      "name": "AigfDeploymentOption_name",
+      "definition_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "description": "The name FINOS gives the element.",
+      "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
+      "is_a": "name",
+      "domain": "AigfDeploymentOption",
+      "slot_uri": "https://w3id.org/lmodel/ai-governance-framework/name",
+      "alias": "name",
+      "owner": "AigfDeploymentOption",
+      "domain_of": [
+        "AigfDeploymentOption"
+      ],
+      "is_usage_slot": true,
+      "usage_slot_name": "name",
+      "range": "string",
+      "required": true,
+      "@type": "SlotDefinition"
     }
   ],
   "classes": [
@@ -2568,7 +2715,7 @@
       "description": "A regulation or guideline named by its title and address, with where it applies.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfRegulatoryReference_name",
         "url",
         "jurisdiction"
       ],
@@ -2582,7 +2729,7 @@
       "description": "A paper or article a use case points to.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfFurtherReading_name",
         "url",
         "source"
       ],
@@ -2596,7 +2743,7 @@
       "description": "A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfDataClassification_name",
         "AigfDataClassification_sensitivity",
         "AigfDataClassification_description",
         "examples",
@@ -2681,7 +2828,7 @@
       "description": "A top level of the use case taxonomy in docs/_data/ai_use_cases.yml.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfUseCaseDomain_name",
         "use_case_areas"
       ],
       "slot_usage": {},
@@ -2694,7 +2841,7 @@
       "description": "A second level of the use case taxonomy, with the use cases under it.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfUseCaseArea_name",
         "use_case_names"
       ],
       "slot_usage": {},
@@ -2707,7 +2854,7 @@
       "description": "One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfDeploymentAxis_name",
         "options"
       ],
       "slot_usage": {},
@@ -2720,7 +2867,7 @@
       "description": "One option on an axis of the deployment model taxonomy.",
       "from_schema": "https://w3id.org/lmodel/ai-governance-framework",
       "slots": [
-        "name",
+        "AigfDeploymentOption_name",
         "description"
       ],
       "slot_usage": {},
@@ -2730,8 +2877,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "ai_governance_framework.yaml",
-  "source_file_date": "2026-12-14T23:07:20",
-  "source_file_size": 22172,
+  "source_file_date": "2026-12-27T19:53:53",
+  "source_file_size": 23215,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/ai_governance_framework.context.jsonld",

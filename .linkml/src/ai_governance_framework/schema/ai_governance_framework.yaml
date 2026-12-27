@@ -199,6 +199,7 @@ classes:
       - data_types
     slot_usage:
       name:
+        required: true
         description: The name of a classification in docs/_data/data_classification.yml.
 
   AigfRegulatoryReference:
@@ -207,6 +208,9 @@ classes:
       - name
       - url
       - jurisdiction
+    slot_usage:
+      name:
+        required: true
 
   AigfFurtherReading:
     description: A paper or article a use case points to.
@@ -214,6 +218,9 @@ classes:
       - name
       - url
       - source
+    slot_usage:
+      name:
+        required: true
 
   AigfDataClassification:
     description: A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.
@@ -226,6 +233,8 @@ classes:
       - regulations
       - references
     slot_usage:
+      name:
+        required: true
       sensitivity:
         required: true
       description:
@@ -303,24 +312,36 @@ classes:
     slots:
       - name
       - use_case_areas
+    slot_usage:
+      name:
+        required: true
 
   AigfUseCaseArea:
     description: A second level of the use case taxonomy, with the use cases under it.
     slots:
       - name
       - use_case_names
+    slot_usage:
+      name:
+        required: true
 
   AigfDeploymentAxis:
     description: One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.
     slots:
       - name
       - options
+    slot_usage:
+      name:
+        required: true
 
   AigfDeploymentOption:
     description: One option on an axis of the deployment model taxonomy.
     slots:
       - name
       - description
+    slot_usage:
+      name:
+        required: true
 
 slots:
 
@@ -436,15 +457,25 @@ slots:
     multivalued: true
     range: AigfRisk
     description: The risks a page relates to.
+    comments:
+      - >-
+        The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask
+        the other page to name this one back, and some do not.
   related_mitigations:
     multivalued: true
     range: AigfMitigation
     description: The mitigations a page relates to.
+    comments:
+      - >-
+        The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask
+        the other page to name this one back, and some do not.
   mitigates:
     required: true
     multivalued: true
     range: AigfRisk
     description: The risks a mitigation addresses.
+    close_mappings:
+      - airo:mitigatesRiskConcept
 
   # A use case's front matter.
   category:
@@ -516,6 +547,10 @@ slots:
     description: Keys of docs/_data/references/nist-ai-600-1.yml.
     related_mappings:
       - nist_ai_600_1:Risk
+    comments:
+      - >-
+        The mapping names the class of the things the keys stand for. It does not
+        say that this slot is that class.
   nist_sp_800_53r5_references:
     aliases:
       - nist-sp-800-53r5_references
@@ -523,6 +558,10 @@ slots:
     description: Keys of docs/_data/references/nist-sp-800-53r5.yml.
     related_mappings:
       - nist_sp_800_53:Control
+    comments:
+      - >-
+        The mapping names the class of the things the keys stand for. It does not
+        say that this slot is that class.
   owasp_asi_references:
     aliases:
       - owasp-asi_references
@@ -551,7 +590,6 @@ slots:
 
   # The other keys of FINOS's data files.
   name:
-    required: true
     description: The name FINOS gives the element.
   url:
     pattern: "^http"

@@ -481,6 +481,7 @@ ai_governance_framework:lens a owl:ObjectProperty ;
 ai_governance_framework:mitigates a owl:ObjectProperty ;
 	rdfs:label "mitigates" ;
 	rdfs:range ai_governance_framework:AigfRisk ;
+	skos:closeMatch airo:mitigatesRiskConcept ;
 	skos:definition "The risks a mitigation addresses." ;
 	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> .
 ai_governance_framework:mitigation_domain a owl:ObjectProperty ;
@@ -509,12 +510,14 @@ ai_governance_framework:nist_ai_600_1_references a owl:DatatypeProperty ;
 	skos:altLabel "nist-ai-600-1_references" ;
 	skos:definition "Keys of docs/_data/references/nist-ai-600-1.yml." ;
 	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> ;
+	skos:note "The mapping names the class of the things the keys stand for. It does not say that this slot is that class." ;
 	skos:relatedMatch nist_ai_600_1:Risk .
 ai_governance_framework:nist_sp_800_53r5_references a owl:DatatypeProperty ;
 	rdfs:label "nist_sp_800_53r5_references" ;
 	skos:altLabel "nist-sp-800-53r5_references" ;
 	skos:definition "Keys of docs/_data/references/nist-sp-800-53r5.yml." ;
 	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> ;
+	skos:note "The mapping names the class of the things the keys stand for. It does not say that this slot is that class." ;
 	skos:relatedMatch nist_sp_800_53:Control .
 ai_governance_framework:options a owl:ObjectProperty ;
 	rdfs:label "options" ;
@@ -576,12 +579,14 @@ ai_governance_framework:related_mitigations a owl:ObjectProperty ;
 	rdfs:label "related_mitigations" ;
 	rdfs:range ai_governance_framework:AigfMitigation ;
 	skos:definition "The mitigations a page relates to." ;
-	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> .
+	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> ;
+	skos:note "The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask the other page to name this one back, and some do not." .
 ai_governance_framework:related_risks a owl:ObjectProperty ;
 	rdfs:label "related_risks" ;
 	rdfs:range ai_governance_framework:AigfRisk ;
 	skos:definition "The risks a page relates to." ;
-	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> .
+	skos:inScheme <https://w3id.org/lmodel/ai-governance-framework> ;
+	skos:note "The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask the other page to name this one back, and some do not." .
 ai_governance_framework:release_date a owl:DatatypeProperty ;
 	rdfs:label "release_date" ;
 	rdfs:range xsd:date ;

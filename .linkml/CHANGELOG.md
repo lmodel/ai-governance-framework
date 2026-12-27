@@ -6,12 +6,19 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+### Added
+
+- **`just catalogue-rdf` prints the catalogue as RDF Turtle, with each page under the schema's namespace**, and a test holds the conversion.
+- **`mitigates` maps closely to `airo:mitigatesRiskConcept`.**
+
 ### Changed
 
 - **FINOS's tree is merged at commit [`55234c4`](https://github.com/finos/ai-governance-framework/compare/67b8c3257695d5ede09d262798bf28a0e58d4740...55234c4c9f438cd1a4f0119670ebefc19a73003f)**, which adds body text to mi-24 and changes no front matter, so the catalogue's records and the mappings stay the same.
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.73.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.71.0...v0.73.0), which mends the failing daily sync and brings the new website style.**
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.80.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.73.0...v0.80.0).**
 - **The adapt copy names `superseded_by` as `aigf_superseded_by`, with its IRI unchanged, because LOKF's schema now has a slot of that name.**
+- **Each class that uses `name` requires it in its own `slot_usage`**, so the slot no longer requires it for every class. No record changes.
+- **`related_risks` and `related_mitigations` say that a link holds one way, as FINOS writes it.**
 
 ## [0.3.2] - 2026-11-30
 
