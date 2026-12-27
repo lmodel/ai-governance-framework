@@ -6,6 +6,8 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-27
+
 ### Added
 
 - **The catalogue has a linked form, `aigf-v3.linked.yaml`, where each reference entry has an identifier such as `aigf_owasp_llm:llm01-2026` and a page names them in one list, `cites`.** `just build-linked-catalogue` writes it, and the generated SHACL shapes resolve every citation in its RDF graph.
