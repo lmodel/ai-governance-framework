@@ -55,14 +55,27 @@ from rdflib import (
     URIRef
 )
 
-from linkml_runtime.linkml_model.types import Date, Integer, String
-from linkml_runtime.utils.metamodelcore import XSDDate
+from linkml_runtime.linkml_model.types import Date, Integer, String, Uriorcurie
+from linkml_runtime.utils.metamodelcore import URIorCURIE, XSDDate
 
 metamodel_version = "1.12.0"
 version = "v3"
 
 # Namespaces
 AI_GOVERNANCE_FRAMEWORK = CurieNamespace('ai_governance_framework', 'https://w3id.org/lmodel/ai-governance-framework/')
+AIGF_ATR = CurieNamespace('aigf_atr', 'https://w3id.org/lmodel/ai-governance-framework/references/atr/')
+AIGF_CANADA_REGULATIONS = CurieNamespace('aigf_canada_regulations', 'https://w3id.org/lmodel/ai-governance-framework/references/canada-regulations/')
+AIGF_EU_AI_ACT = CurieNamespace('aigf_eu_ai_act', 'https://w3id.org/lmodel/ai-governance-framework/references/eu-ai-act/')
+AIGF_FFIEC_ITBOOKLETS = CurieNamespace('aigf_ffiec_itbooklets', 'https://w3id.org/lmodel/ai-governance-framework/references/ffiec-itbooklets/')
+AIGF_IOSCO_SUPERVISORY_TOOLKIT = CurieNamespace('aigf_iosco_supervisory_toolkit', 'https://w3id.org/lmodel/ai-governance-framework/references/iosco-supervisory-toolkit/')
+AIGF_ISO_42001 = CurieNamespace('aigf_iso_42001', 'https://w3id.org/lmodel/ai-governance-framework/references/iso-42001/')
+AIGF_NIST_AI_600_1 = CurieNamespace('aigf_nist_ai_600_1', 'https://w3id.org/lmodel/ai-governance-framework/references/nist-ai-600-1/')
+AIGF_NIST_SP_800_53R5 = CurieNamespace('aigf_nist_sp_800_53r5', 'https://w3id.org/lmodel/ai-governance-framework/references/nist-sp-800-53r5/')
+AIGF_OWASP_ASI = CurieNamespace('aigf_owasp_asi', 'https://w3id.org/lmodel/ai-governance-framework/references/owasp-asi/')
+AIGF_OWASP_LLM = CurieNamespace('aigf_owasp_llm', 'https://w3id.org/lmodel/ai-governance-framework/references/owasp-llm/')
+AIGF_OWASP_ML = CurieNamespace('aigf_owasp_ml', 'https://w3id.org/lmodel/ai-governance-framework/references/owasp-ml/')
+AIGF_SR11_7 = CurieNamespace('aigf_sr11_7', 'https://w3id.org/lmodel/ai-governance-framework/references/sr11-7/')
+AIGF_UK_REGULATIONS = CurieNamespace('aigf_uk_regulations', 'https://w3id.org/lmodel/ai-governance-framework/references/uk-regulations/')
 AIRO = CurieNamespace('airo', 'https://w3id.org/airo#')
 LINKML = CurieNamespace('linkml', 'https://w3id.org/linkml/')
 NEXUS = CurieNamespace('nexus', 'https://w3id.org/ai-atlas-nexus/')
@@ -75,6 +88,10 @@ DEFAULT_ = AI_GOVERNANCE_FRAMEWORK
 # Types
 
 # Class references
+class AigfLinkedEntryEntryId(URIorCURIE):
+    pass
+
+
 class AigfItemItemId(extended_str):
     pass
 
@@ -170,6 +187,158 @@ class AigfCatalogue(YAMLRoot):
 
 
 @dataclass(repr=False)
+class AigfLinkedCatalogue(AigfCatalogue):
+    """
+    One edition of the framework in its linked form, where each page names the reference entries it cites by
+    identifier.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfLinkedCatalogue"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfLinkedCatalogue"
+    class_name: ClassVar[str] = "AigfLinkedCatalogue"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfLinkedCatalogue
+
+    title: str = None
+    version: str = None
+    release_date: Union[str, XSDDate] = None
+    source_commit: str = None
+    risks: Union[dict[Union[str, AigfRiskItemId], Union[dict, "AigfRisk"]], list[Union[dict, "AigfRisk"]]] = empty_dict()
+    mitigations: Union[dict[Union[str, AigfMitigationItemId], Union[dict, "AigfMitigation"]], list[Union[dict, "AigfMitigation"]]] = empty_dict()
+    reference_entries: Union[dict[Union[str, AigfLinkedEntryEntryId], Union[dict, "AigfLinkedEntry"]], list[Union[dict, "AigfLinkedEntry"]]] = empty_dict()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.reference_entries):
+            self.MissingRequiredField("reference_entries")
+        self._normalize_inlined_as_list(slot_name="reference_entries", slot_type=AigfLinkedEntry, key_name="entry_id", keyed=True)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AigfLinkedEntry(YAMLRoot):
+    """
+    A citable item of a reference file, under an identifier that holds across the files.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfLinkedEntry"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfLinkedEntry"
+    class_name: ClassVar[str] = "AigfLinkedEntry"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfLinkedEntry
+
+    entry_id: Union[str, AigfLinkedEntryEntryId] = None
+    reference_file: str = None
+    lens: Union[str, "AigfLens"] = None
+    successor: Optional[Union[str, AigfLinkedEntryEntryId]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.entry_id):
+            self.MissingRequiredField("entry_id")
+        if not isinstance(self.entry_id, AigfLinkedEntryEntryId):
+            self.entry_id = AigfLinkedEntryEntryId(self.entry_id)
+
+        if self._is_empty(self.reference_file):
+            self.MissingRequiredField("reference_file")
+        if not isinstance(self.reference_file, str):
+            self.reference_file = str(self.reference_file)
+
+        if self._is_empty(self.lens):
+            self.MissingRequiredField("lens")
+        if not isinstance(self.lens, AigfLens):
+            self.lens = AigfLens(self.lens)
+
+        if self.successor is not None and not isinstance(self.successor, AigfLinkedEntryEntryId):
+            self.successor = AigfLinkedEntryEntryId(self.successor)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AigfDepartureList(YAMLRoot):
+    """
+    The places where FINOS's files break a statement of FINOS's own, at one commit.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfDepartureList"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfDepartureList"
+    class_name: ClassVar[str] = "AigfDepartureList"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfDepartureList
+
+    category_not_listed: Optional[Union[Union[dict, "AigfCategoryDeparture"], list[Union[dict, "AigfCategoryDeparture"]]]] = empty_list()
+    superseded_citations: Optional[Union[Union[dict, "AigfCitationDeparture"], list[Union[dict, "AigfCitationDeparture"]]]] = empty_list()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        self._normalize_inlined_as_list(slot_name="category_not_listed", slot_type=AigfCategoryDeparture, key_name="category", keyed=False)
+
+        if not isinstance(self.superseded_citations, list):
+            self.superseded_citations = [self.superseded_citations] if self.superseded_citations is not None else []
+        self.superseded_citations = [v if isinstance(v, AigfCitationDeparture) else AigfCitationDeparture(**as_dict(v)) for v in self.superseded_citations]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AigfCategoryDeparture(YAMLRoot):
+    """
+    A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfCategoryDeparture"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfCategoryDeparture"
+    class_name: ClassVar[str] = "AigfCategoryDeparture"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfCategoryDeparture
+
+    departing_page: Union[str, AigfUseCaseItemId] = None
+    category: Union[str, "AigfUseCaseCategory"] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.departing_page):
+            self.MissingRequiredField("departing_page")
+        if not isinstance(self.departing_page, AigfUseCaseItemId):
+            self.departing_page = AigfUseCaseItemId(self.departing_page)
+
+        if self._is_empty(self.category):
+            self.MissingRequiredField("category")
+        if not isinstance(self.category, AigfUseCaseCategory):
+            self.category = AigfUseCaseCategory(self.category)
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
+class AigfCitationDeparture(YAMLRoot):
+    """
+    A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK["AigfCitationDeparture"]
+    class_class_curie: ClassVar[str] = "ai_governance_framework:AigfCitationDeparture"
+    class_name: ClassVar[str] = "AigfCitationDeparture"
+    class_model_uri: ClassVar[URIRef] = AI_GOVERNANCE_FRAMEWORK.AigfCitationDeparture
+
+    departing_page: Union[str, AigfItemItemId] = None
+    cites: Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]] = None
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.departing_page):
+            self.MissingRequiredField("departing_page")
+        if not isinstance(self.departing_page, AigfItemItemId):
+            self.departing_page = AigfItemItemId(self.departing_page)
+
+        if self._is_empty(self.cites):
+            self.MissingRequiredField("cites")
+        if not isinstance(self.cites, list):
+            self.cites = [self.cites] if self.cites is not None else []
+        self.cites = [v if isinstance(v, AigfLinkedEntryEntryId) else AigfLinkedEntryEntryId(v) for v in self.cites]
+
+        super().__post_init__(**kwargs)
+
+
+@dataclass(repr=False)
 class AigfItem(YAMLRoot):
     """
     A page of the framework that its front matter describes and that others cite by identifier.
@@ -187,6 +356,7 @@ class AigfItem(YAMLRoot):
     layout: str = None
     doc_status: Union[str, "AigfDocumentStatus"] = None
     source_file: str = None
+    cites: Optional[Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.item_id):
@@ -218,6 +388,10 @@ class AigfItem(YAMLRoot):
             self.MissingRequiredField("source_file")
         if not isinstance(self.source_file, str):
             self.source_file = str(self.source_file)
+
+        if not isinstance(self.cites, list):
+            self.cites = [self.cites] if self.cites is not None else []
+        self.cites = [v if isinstance(v, AigfLinkedEntryEntryId) else AigfLinkedEntryEntryId(v) for v in self.cites]
 
         super().__post_init__(**kwargs)
 
@@ -1472,8 +1646,29 @@ slots.sr11_7_references = Slot(uri=AI_GOVERNANCE_FRAMEWORK.sr11_7_references, na
 slots.uk_regulations_references = Slot(uri=AI_GOVERNANCE_FRAMEWORK.uk_regulations_references, name="uk_regulations_references", curie=AI_GOVERNANCE_FRAMEWORK.curie('uk_regulations_references'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.uk_regulations_references, domain=None, range=Optional[Union[str, list[str]]])
 
+slots.reference_entries = Slot(uri=AI_GOVERNANCE_FRAMEWORK.reference_entries, name="reference_entries", curie=AI_GOVERNANCE_FRAMEWORK.curie('reference_entries'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.reference_entries, domain=None, range=Optional[Union[dict[Union[str, AigfLinkedEntryEntryId], Union[dict, AigfLinkedEntry]], list[Union[dict, AigfLinkedEntry]]]])
+
+slots.entry_id = Slot(uri=AI_GOVERNANCE_FRAMEWORK.entry_id, name="entry_id", curie=AI_GOVERNANCE_FRAMEWORK.curie('entry_id'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.entry_id, domain=None, range=URIRef)
+
+slots.successor = Slot(uri=AI_GOVERNANCE_FRAMEWORK.successor, name="successor", curie=AI_GOVERNANCE_FRAMEWORK.curie('successor'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.successor, domain=None, range=Optional[Union[str, AigfLinkedEntryEntryId]])
+
+slots.cites = Slot(uri=AI_GOVERNANCE_FRAMEWORK.cites, name="cites", curie=AI_GOVERNANCE_FRAMEWORK.curie('cites'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.cites, domain=None, range=Optional[Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]]])
+
+slots.category_not_listed = Slot(uri=AI_GOVERNANCE_FRAMEWORK.category_not_listed, name="category_not_listed", curie=AI_GOVERNANCE_FRAMEWORK.curie('category_not_listed'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.category_not_listed, domain=None, range=Optional[Union[Union[dict, AigfCategoryDeparture], list[Union[dict, AigfCategoryDeparture]]]])
+
+slots.superseded_citations = Slot(uri=AI_GOVERNANCE_FRAMEWORK.superseded_citations, name="superseded_citations", curie=AI_GOVERNANCE_FRAMEWORK.curie('superseded_citations'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.superseded_citations, domain=None, range=Optional[Union[Union[dict, AigfCitationDeparture], list[Union[dict, AigfCitationDeparture]]]])
+
+slots.departing_page = Slot(uri=AI_GOVERNANCE_FRAMEWORK.departing_page, name="departing_page", curie=AI_GOVERNANCE_FRAMEWORK.curie('departing_page'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.departing_page, domain=None, range=Union[str, AigfItemItemId])
+
 slots.name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
-                   model_uri=AI_GOVERNANCE_FRAMEWORK.name, domain=None, range=str)
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.name, domain=None, range=Optional[str])
 
 slots.url = Slot(uri=AI_GOVERNANCE_FRAMEWORK.url, name="url", curie=AI_GOVERNANCE_FRAMEWORK.curie('url'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.url, domain=None, range=Optional[str],
@@ -1567,6 +1762,18 @@ slots.AigfCatalogue_risks = Slot(uri=AI_GOVERNANCE_FRAMEWORK.risks, name="AigfCa
 slots.AigfCatalogue_mitigations = Slot(uri=AI_GOVERNANCE_FRAMEWORK.mitigations, name="AigfCatalogue_mitigations", curie=AI_GOVERNANCE_FRAMEWORK.curie('mitigations'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfCatalogue_mitigations, domain=AigfCatalogue, range=Union[dict[Union[str, AigfMitigationItemId], Union[dict, "AigfMitigation"]], list[Union[dict, "AigfMitigation"]]])
 
+slots.AigfLinkedCatalogue_reference_entries = Slot(uri=AI_GOVERNANCE_FRAMEWORK.reference_entries, name="AigfLinkedCatalogue_reference_entries", curie=AI_GOVERNANCE_FRAMEWORK.curie('reference_entries'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfLinkedCatalogue_reference_entries, domain=AigfLinkedCatalogue, range=Union[dict[Union[str, AigfLinkedEntryEntryId], Union[dict, "AigfLinkedEntry"]], list[Union[dict, "AigfLinkedEntry"]]])
+
+slots.AigfLinkedEntry_lens = Slot(uri=AI_GOVERNANCE_FRAMEWORK.lens, name="AigfLinkedEntry_lens", curie=AI_GOVERNANCE_FRAMEWORK.curie('lens'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfLinkedEntry_lens, domain=AigfLinkedEntry, range=Union[str, "AigfLens"])
+
+slots.AigfCategoryDeparture_departing_page = Slot(uri=AI_GOVERNANCE_FRAMEWORK.departing_page, name="AigfCategoryDeparture_departing_page", curie=AI_GOVERNANCE_FRAMEWORK.curie('departing_page'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfCategoryDeparture_departing_page, domain=AigfCategoryDeparture, range=Union[str, AigfUseCaseItemId])
+
+slots.AigfCitationDeparture_cites = Slot(uri=AI_GOVERNANCE_FRAMEWORK.cites, name="AigfCitationDeparture_cites", curie=AI_GOVERNANCE_FRAMEWORK.curie('cites'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfCitationDeparture_cites, domain=AigfCitationDeparture, range=Union[Union[str, AigfLinkedEntryEntryId], list[Union[str, AigfLinkedEntryEntryId]]])
+
 slots.AigfItem_title = Slot(uri=SCHEMA.name, name="AigfItem_title", curie=SCHEMA.curie('name'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfItem_title, domain=AigfItem, range=str)
 
@@ -1609,6 +1816,15 @@ slots.AigfUseCase_description = Slot(uri=SCHEMA.description, name="AigfUseCase_d
 slots.AigfDataClassificationUse_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDataClassificationUse_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDataClassificationUse_name, domain=AigfDataClassificationUse, range=str)
 
+slots.AigfRegulatoryReference_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfRegulatoryReference_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfRegulatoryReference_name, domain=AigfRegulatoryReference, range=str)
+
+slots.AigfFurtherReading_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfFurtherReading_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfFurtherReading_name, domain=AigfFurtherReading, range=str)
+
+slots.AigfDataClassification_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDataClassification_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDataClassification_name, domain=AigfDataClassification, range=str)
+
 slots.AigfDataClassification_sensitivity = Slot(uri=AI_GOVERNANCE_FRAMEWORK.sensitivity, name="AigfDataClassification_sensitivity", curie=AI_GOVERNANCE_FRAMEWORK.curie('sensitivity'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDataClassification_sensitivity, domain=AigfDataClassification, range=Union[str, "AigfSensitivity"])
 
@@ -1645,3 +1861,15 @@ slots.AigfReferenceEntry_url = Slot(uri=AI_GOVERNANCE_FRAMEWORK.url, name="AigfR
 
 slots.AigfReferenceIndex_lens = Slot(uri=AI_GOVERNANCE_FRAMEWORK.lens, name="AigfReferenceIndex_lens", curie=AI_GOVERNANCE_FRAMEWORK.curie('lens'),
                    model_uri=AI_GOVERNANCE_FRAMEWORK.AigfReferenceIndex_lens, domain=AigfReferenceIndex, range=Union[str, "AigfLens"])
+
+slots.AigfUseCaseDomain_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfUseCaseDomain_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfUseCaseDomain_name, domain=AigfUseCaseDomain, range=str)
+
+slots.AigfUseCaseArea_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfUseCaseArea_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfUseCaseArea_name, domain=AigfUseCaseArea, range=str)
+
+slots.AigfDeploymentAxis_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDeploymentAxis_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDeploymentAxis_name, domain=AigfDeploymentAxis, range=str)
+
+slots.AigfDeploymentOption_name = Slot(uri=AI_GOVERNANCE_FRAMEWORK.name, name="AigfDeploymentOption_name", curie=AI_GOVERNANCE_FRAMEWORK.curie('name'),
+                   model_uri=AI_GOVERNANCE_FRAMEWORK.AigfDeploymentOption_name, domain=AigfDeploymentOption, range=str)

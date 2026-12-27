@@ -23,6 +23,8 @@ A reference file validates unchanged. A page's front matter validates once its k
 ## Mappings
 
 * **FINOS's citations**: [src/ai_governance_framework/mappings/](src/ai_governance_framework/mappings) holds one SSSOM set per reference file, with `skos:relatedMatch`. A row says that a page of the framework cites an entry, as the page's front matter states: a citation, not an equivalence. A row carries the entry's title only where the cited work's terms allow it, as [NOTICE](NOTICE) lists. `tests/test_mappings.py` holds each set to the front matter both ways.
+* **The linked form**: [aigf-v3.linked.yaml](src/ai_governance_framework/data/aigf-v3.linked.yaml) gives each entry of a reference file an identifier under the prefix its SSSOM set binds, such as `aigf_owasp_llm:llm01-2026`, and a page names those in one list, `cites`. `just catalogue-rdf --linked` prints it as RDF Turtle, and the SHACL shapes the schema generates resolve every citation in that graph. `tests/test_linked_catalogue.py` holds it to the catalogue.
+* **Departures**: [tests/departures.yaml](tests/departures.yaml) is one `AigfDepartureList` record of the places where FINOS's files break a statement of FINOS's own. [superseded_citations.rq](src/ai_governance_framework/queries/superseded_citations.rq) is a SPARQL query that finds one kind, a page that cites a superseded entry, in the linked form's graph.
 * **[lmodel/nist-sp-800-53](https://github.com/lmodel/nist-sp-800-53)**: `related_mappings` on `nist_sp_800_53r5_references`. `tests/test_schema_rules.py` checks it against the released copy.
 * **[lmodel/nist-ai-600-1](https://github.com/lmodel/nist-ai-600-1)**: `related_mappings` on `nist_ai_600_1_references`. `tests/test_schema_rules.py` checks it against the released copy.
 * **[AIRO](https://w3id.org/airo) and [AI Atlas Nexus](https://github.com/IBM/ai-atlas-nexus)**: `close_mappings` on the risk and the mitigation, and `related_mappings` on the mitigation.
@@ -31,9 +33,10 @@ A reference file validates unchanged. A page's front matter validates once its k
 
 * [docs/](docs/): the website's own pages
 * [project/](project/): generated project files (do not edit them)
-* [scripts/](scripts/): the builders of the catalogue and the SSSOM sets, and the upstream watch
+* [scripts/](scripts/): the builders of the catalogue, its linked form and the SSSOM sets, the RDF writer, and the upstream watch
 * [src/ai_governance_framework/schema/](src/ai_governance_framework/schema): the LinkML schema (edit it)
-* [src/ai_governance_framework/data/](src/ai_governance_framework/data): the catalogue, which the builder writes
+* [src/ai_governance_framework/data/](src/ai_governance_framework/data): the catalogue and its linked form, which the builders write
+* [src/ai_governance_framework/queries/](src/ai_governance_framework/queries): SPARQL queries over the linked form's graph
 * [src/ai_governance_framework/mappings/](src/ai_governance_framework/mappings): the SSSOM sets, which the builder writes
 * [src/ai_governance_framework/datamodel/](src/ai_governance_framework/datamodel): the generated Python datamodel
 * [tests/](tests/): Python tests, with example data in [data/](tests/data) and the neighbours' adapt copies in [neighbours/](tests/neighbours)
@@ -51,10 +54,10 @@ Run `just` from this folder to list the project's [just](https://github.com/case
 In Obsidian, add these to the *Known LOKF types* setting of the KTL Registrar and KTL Curator plugins:
 
 ```text
-AigfDataClassification, AigfMitigation, AigfRisk, AigfUseCase
+AigfDataClassification, AigfLinkedEntry, AigfMitigation, AigfRisk, AigfUseCase
 ```
 
-The copy drops `item_id` for LOKF's `id`, folds `title` and `description` into LOKF's, and renames `version`, `name`, `url`, `source` and `references` with an `aigf_` prefix, keeping their IRIs. A concept keeps FINOS's identifier in its own path, and names a risk or mitigation by the concept's `id`. Every class and enum carries the `Aigf` prefix, so none is a neighbour's. FINOS's keys are ordinary words, so the copy shares a few with attack, d3fend, gist, nist-nvd, ocsf, oscal, stix, uco and void, which `tests/test_schema_rules.py` lists.
+The copy drops `item_id` and `entry_id` for LOKF's `id`, folds `title` and `description` into LOKF's, and renames `version`, `name`, `url`, `source`, `references` and `superseded_by` with an `aigf_` prefix, keeping their IRIs. A concept keeps FINOS's identifier in its own path, and names a risk or mitigation by the concept's `id`. Every class and enum carries the `Aigf` prefix, so none is a neighbour's. FINOS's keys are ordinary words, so the copy shares a few with attack, d3fend, gist, nist-nvd, ocsf, oscal, stix, uco and void, which `tests/test_schema_rules.py` lists.
 
 ## Credits
 

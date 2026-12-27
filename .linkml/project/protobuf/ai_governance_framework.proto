@@ -31,6 +31,20 @@ message AigfCatalogue {
   // The axes docs/_data/ai_deployment_model.yml lists.
   repeated AigfDeploymentAxis ai_deployment_model_taxonomy = 13;
 }
+// A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+message AigfCategoryDeparture {
+  // The page that departs from FINOS's statement.
+  AigfUseCase departing_page = 1;
+  // The category a use case is listed under.
+  AigfUseCaseCategory category = 2;
+}
+// A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+message AigfCitationDeparture {
+  // The page that departs from FINOS's statement.
+  AigfItem departing_page = 1;
+  // The reference entries a page cites, in the linked form of the catalogue.
+  repeated AigfLinkedEntry cites = 2;
+}
 // A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.
 message AigfDataClassification {
   // The name FINOS gives the element.
@@ -54,6 +68,13 @@ message AigfDataClassificationUse {
   string name = 1;
   // The kinds of data a use case holds under one classification.
   repeated string data_types = 2;
+}
+// The places where FINOS's files break a statement of FINOS's own, at one commit.
+message AigfDepartureList {
+  // The use cases whose category FINOS's configuration does not list.
+  repeated AigfCategoryDeparture category_not_listed = 1;
+  // The pages that cite a superseded entry.
+  repeated AigfCitationDeparture superseded_citations = 2;
 }
 // One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.
 message AigfDeploymentAxis {
@@ -92,6 +113,50 @@ message AigfItem {
   AigfDocumentStatus doc_status = 5;
   // The path of the page in FINOS's repository.
   string source_file = 6;
+  // The reference entries a page cites, in the linked form of the catalogue.
+  repeated AigfLinkedEntry cites = 7;
+}
+// One edition of the framework in its linked form, where each page names the reference entries it cites by identifier.
+message AigfLinkedCatalogue {
+  // The name FINOS gives the page, file or framework.
+  string title = 1;
+  // The edition, as docs/_config.yml writes it.
+  string version = 2;
+  // The edition's date, as docs/_config.yml writes it.
+  string release_date = 3;
+  // The commit of FINOS's repository the catalogue was read from.
+  string source_commit = 4;
+  // The lenses docs/_config.yml configures.
+  repeated AigfReferenceLens reference_lenses = 5;
+  // The keys of each reference file.
+  repeated AigfReferenceIndex reference_indexes = 6;
+  // The risks of the edition.
+  repeated AigfRisk risks = 7;
+  // The mitigations of the edition.
+  repeated AigfMitigation mitigations = 8;
+  // The worked use cases of the edition.
+  repeated AigfUseCase use_cases = 9;
+  // The classes of financial data docs/_data/data_classification.yml lists.
+  repeated AigfDataClassification financial_data_classification = 10;
+  // The use case taxonomy docs/_data/ai_use_cases.yml lists.
+  repeated AigfUseCaseDomain ai_use_cases = 11;
+  // The capabilities docs/_data/ai_use_cases.yml lists apart from the taxonomy.
+  repeated string cross_cutting_capabilities = 12;
+  // The axes docs/_data/ai_deployment_model.yml lists.
+  repeated AigfDeploymentAxis ai_deployment_model_taxonomy = 13;
+  // Every citable item of every reference file.
+  repeated AigfLinkedEntry reference_entries = 14;
+}
+// A citable item of a reference file, under an identifier that holds across the files.
+message AigfLinkedEntry {
+  // The entry's identifier: the prefix of its reference file, a colon, and the key a page cites it by.
+  string entry_id = 1;
+  // The reference file's stem.
+  string reference_file = 2;
+  // Which question a reference file answers for a page.
+  AigfLens lens = 3;
+  // The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.
+  AigfLinkedEntry successor = 4;
 }
 // A mitigation the framework names, from a file under docs/_mitigations/.
 message AigfMitigation {
@@ -101,46 +166,48 @@ message AigfMitigation {
   string title = 2;
   // How far the page has been approved.
   AigfDocumentStatus doc_status = 3;
+  // The reference entries a page cites, in the linked form of the catalogue.
+  repeated AigfLinkedEntry cites = 4;
   // The group a mitigation appears in.
-  AigfMitigationType mitigation_type = 4;
+  AigfMitigationType mitigation_type = 5;
   // The domain a mitigation belongs to.
-  AigfMitigationDomain mitigation_domain = 5;
+  AigfMitigationDomain mitigation_domain = 6;
   // The risks a mitigation addresses.
-  repeated AigfRisk mitigates = 6;
+  repeated AigfRisk mitigates = 7;
   // The mitigations a page relates to.
-  repeated AigfMitigation related_mitigations = 7;
+  repeated AigfMitigation related_mitigations = 8;
   // The page's identifier, which FINOS's file name starts with and other pages cite.
-  string item_id = 8;
+  string item_id = 9;
   // The Jekyll layout that renders the page.
-  string layout = 9;
+  string layout = 10;
   // The path of the page in FINOS's repository.
-  string source_file = 10;
+  string source_file = 11;
   // Keys of docs/_data/references/atr.yml.
-  repeated string atr_references = 11;
+  repeated string atr_references = 12;
   // Keys of docs/_data/references/canada-regulations.yml.
-  repeated string canada_regulations_references = 12;
+  repeated string canada_regulations_references = 13;
   // Keys of docs/_data/references/eu-ai-act.yml.
-  repeated string eu_ai_act_references = 13;
+  repeated string eu_ai_act_references = 14;
   // Keys of docs/_data/references/ffiec-itbooklets.yml.
-  repeated string ffiec_itbooklets_references = 14;
+  repeated string ffiec_itbooklets_references = 15;
   // Keys of docs/_data/references/iosco-supervisory-toolkit.yml.
-  repeated string iosco_supervisory_toolkit_references = 15;
+  repeated string iosco_supervisory_toolkit_references = 16;
   // Keys of docs/_data/references/iso-42001.yml.
-  repeated string iso_N42001_references = 16;
+  repeated string iso_N42001_references = 17;
   // Keys of docs/_data/references/nist-ai-600-1.yml.
-  repeated string nist_ai_N600_N1_references = 17;
+  repeated string nist_ai_N600_N1_references = 18;
   // Keys of docs/_data/references/nist-sp-800-53r5.yml.
-  repeated string nist_sp_N800_N53r5_references = 18;
+  repeated string nist_sp_N800_N53r5_references = 19;
   // Keys of docs/_data/references/owasp-asi.yml.
-  repeated string owasp_asi_references = 19;
+  repeated string owasp_asi_references = 20;
   // Keys of docs/_data/references/owasp-llm.yml.
-  repeated string owasp_llm_references = 20;
+  repeated string owasp_llm_references = 21;
   // Keys of docs/_data/references/owasp-ml.yml.
-  repeated string owasp_ml_references = 21;
+  repeated string owasp_ml_references = 22;
   // Keys of docs/_data/references/sr11-7.yml.
-  repeated string sr11_N7_references = 22;
+  repeated string sr11_N7_references = 23;
   // Keys of docs/_data/references/uk-regulations.yml.
-  repeated string uk_regulations_references = 23;
+  repeated string uk_regulations_references = 24;
 }
 // The entries of FINOS's reference files that a page cites, one list for each file.
 message AigfReferenceCitations {
@@ -240,44 +307,46 @@ message AigfRisk {
   string title = 2;
   // How far the page has been approved.
   AigfDocumentStatus doc_status = 3;
+  // The reference entries a page cites, in the linked form of the catalogue.
+  repeated AigfLinkedEntry cites = 4;
   // The group a risk appears in.
-  AigfRiskType risk_type = 4;
+  AigfRiskType risk_type = 5;
   // The domain a risk belongs to.
-  AigfRiskDomain risk_domain = 5;
+  AigfRiskDomain risk_domain = 6;
   // The risks a page relates to.
-  repeated AigfRisk related_risks = 6;
+  repeated AigfRisk related_risks = 7;
   // The page's identifier, which FINOS's file name starts with and other pages cite.
-  string item_id = 7;
+  string item_id = 8;
   // The Jekyll layout that renders the page.
-  string layout = 8;
+  string layout = 9;
   // The path of the page in FINOS's repository.
-  string source_file = 9;
+  string source_file = 10;
   // Keys of docs/_data/references/atr.yml.
-  repeated string atr_references = 10;
+  repeated string atr_references = 11;
   // Keys of docs/_data/references/canada-regulations.yml.
-  repeated string canada_regulations_references = 11;
+  repeated string canada_regulations_references = 12;
   // Keys of docs/_data/references/eu-ai-act.yml.
-  repeated string eu_ai_act_references = 12;
+  repeated string eu_ai_act_references = 13;
   // Keys of docs/_data/references/ffiec-itbooklets.yml.
-  repeated string ffiec_itbooklets_references = 13;
+  repeated string ffiec_itbooklets_references = 14;
   // Keys of docs/_data/references/iosco-supervisory-toolkit.yml.
-  repeated string iosco_supervisory_toolkit_references = 14;
+  repeated string iosco_supervisory_toolkit_references = 15;
   // Keys of docs/_data/references/iso-42001.yml.
-  repeated string iso_N42001_references = 15;
+  repeated string iso_N42001_references = 16;
   // Keys of docs/_data/references/nist-ai-600-1.yml.
-  repeated string nist_ai_N600_N1_references = 16;
+  repeated string nist_ai_N600_N1_references = 17;
   // Keys of docs/_data/references/nist-sp-800-53r5.yml.
-  repeated string nist_sp_N800_N53r5_references = 17;
+  repeated string nist_sp_N800_N53r5_references = 18;
   // Keys of docs/_data/references/owasp-asi.yml.
-  repeated string owasp_asi_references = 18;
+  repeated string owasp_asi_references = 19;
   // Keys of docs/_data/references/owasp-llm.yml.
-  repeated string owasp_llm_references = 19;
+  repeated string owasp_llm_references = 20;
   // Keys of docs/_data/references/owasp-ml.yml.
-  repeated string owasp_ml_references = 20;
+  repeated string owasp_ml_references = 21;
   // Keys of docs/_data/references/sr11-7.yml.
-  repeated string sr11_N7_references = 21;
+  repeated string sr11_N7_references = 22;
   // Keys of docs/_data/references/uk-regulations.yml.
-  repeated string uk_regulations_references = 22;
+  repeated string uk_regulations_references = 23;
 }
 // A worked use case with its risks, mitigations and data, from a file under docs/_usecases/.
 message AigfUseCase {
@@ -287,58 +356,60 @@ message AigfUseCase {
   string title = 2;
   // How far the page has been approved.
   AigfDocumentStatus doc_status = 3;
+  // The reference entries a page cites, in the linked form of the catalogue.
+  repeated AigfLinkedEntry cites = 4;
   // The category a use case is listed under.
-  AigfUseCaseCategory category = 4;
+  AigfUseCaseCategory category = 5;
   // FINOS's description of the element.
-  string description = 5;
+  string description = 6;
   // Who uses the system the use case describes.
-  string end_user = 6;
+  string end_user = 7;
   // What the use case is worth to the business.
-  string business_value = 7;
+  string business_value = 8;
   // The risks a page relates to.
-  repeated AigfRisk related_risks = 8;
+  repeated AigfRisk related_risks = 9;
   // The mitigations a page relates to.
-  repeated AigfMitigation related_mitigations = 9;
+  repeated AigfMitigation related_mitigations = 10;
   // The data classifications a use case handles.
-  repeated AigfDataClassificationUse data_classifications = 10;
+  repeated AigfDataClassificationUse data_classifications = 11;
   // The options of the deployment model's data_handling axis a use case takes.
-  repeated AigfDataHandling data_handling_aspects = 11;
+  repeated AigfDataHandling data_handling_aspects = 12;
   // The regulations a use case raises.
-  repeated AigfRegulatoryReference regulatory_concerns = 12;
+  repeated AigfRegulatoryReference regulatory_concerns = 13;
   // The papers and articles a use case points to.
-  repeated AigfFurtherReading further_reading = 13;
+  repeated AigfFurtherReading further_reading = 14;
   // The page's identifier, which FINOS's file name starts with and other pages cite.
-  string item_id = 14;
+  string item_id = 15;
   // The Jekyll layout that renders the page.
-  string layout = 15;
+  string layout = 16;
   // The path of the page in FINOS's repository.
-  string source_file = 16;
+  string source_file = 17;
   // Keys of docs/_data/references/atr.yml.
-  repeated string atr_references = 17;
+  repeated string atr_references = 18;
   // Keys of docs/_data/references/canada-regulations.yml.
-  repeated string canada_regulations_references = 18;
+  repeated string canada_regulations_references = 19;
   // Keys of docs/_data/references/eu-ai-act.yml.
-  repeated string eu_ai_act_references = 19;
+  repeated string eu_ai_act_references = 20;
   // Keys of docs/_data/references/ffiec-itbooklets.yml.
-  repeated string ffiec_itbooklets_references = 20;
+  repeated string ffiec_itbooklets_references = 21;
   // Keys of docs/_data/references/iosco-supervisory-toolkit.yml.
-  repeated string iosco_supervisory_toolkit_references = 21;
+  repeated string iosco_supervisory_toolkit_references = 22;
   // Keys of docs/_data/references/iso-42001.yml.
-  repeated string iso_N42001_references = 22;
+  repeated string iso_N42001_references = 23;
   // Keys of docs/_data/references/nist-ai-600-1.yml.
-  repeated string nist_ai_N600_N1_references = 23;
+  repeated string nist_ai_N600_N1_references = 24;
   // Keys of docs/_data/references/nist-sp-800-53r5.yml.
-  repeated string nist_sp_N800_N53r5_references = 24;
+  repeated string nist_sp_N800_N53r5_references = 25;
   // Keys of docs/_data/references/owasp-asi.yml.
-  repeated string owasp_asi_references = 25;
+  repeated string owasp_asi_references = 26;
   // Keys of docs/_data/references/owasp-llm.yml.
-  repeated string owasp_llm_references = 26;
+  repeated string owasp_llm_references = 27;
   // Keys of docs/_data/references/owasp-ml.yml.
-  repeated string owasp_ml_references = 27;
+  repeated string owasp_ml_references = 28;
   // Keys of docs/_data/references/sr11-7.yml.
-  repeated string sr11_N7_references = 28;
+  repeated string sr11_N7_references = 29;
   // Keys of docs/_data/references/uk-regulations.yml.
-  repeated string uk_regulations_references = 29;
+  repeated string uk_regulations_references = 30;
 }
 // A second level of the use case taxonomy, with the use cases under it.
 message AigfUseCaseArea {

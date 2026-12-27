@@ -4,6 +4,29 @@
 --     * Slot: version Description: The edition, as docs/_config.yml writes it.
 --     * Slot: release_date Description: The edition's date, as docs/_config.yml writes it.
 --     * Slot: source_commit Description: The commit of FINOS's repository the catalogue was read from.
+-- # Class: AigfLinkedCatalogue Description: One edition of the framework in its linked form, where each page names the reference entries it cites by identifier.
+--     * Slot: id
+--     * Slot: title Description: The name FINOS gives the page, file or framework.
+--     * Slot: version Description: The edition, as docs/_config.yml writes it.
+--     * Slot: release_date Description: The edition's date, as docs/_config.yml writes it.
+--     * Slot: source_commit Description: The commit of FINOS's repository the catalogue was read from.
+-- # Class: AigfLinkedEntry Description: A citable item of a reference file, under an identifier that holds across the files.
+--     * Slot: entry_id Description: The entry's identifier: the prefix of its reference file, a colon, and the key a page cites it by.
+--     * Slot: reference_file Description: The reference file's stem.
+--     * Slot: lens Description: Which question a reference file answers for a page.
+--     * Slot: successor Description: The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
+-- # Class: AigfDepartureList Description: The places where FINOS's files break a statement of FINOS's own, at one commit.
+--     * Slot: id
+-- # Class: AigfCategoryDeparture Description: A use case whose category is one that usecase_categories in docs/_config.yml does not list.
+--     * Slot: id
+--     * Slot: departing_page Description: The page that departs from FINOS's statement.
+--     * Slot: category Description: The category a use case is listed under.
+--     * Slot: AigfDepartureList_id Description: Autocreated FK slot
+-- # Class: AigfCitationDeparture Description: A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.
+--     * Slot: id
+--     * Slot: departing_page Description: The page that departs from FINOS's statement.
+--     * Slot: AigfDepartureList_id Description: Autocreated FK slot
 -- # Abstract Class: AigfItem Description: A page of the framework that its front matter describes and that others cite by identifier.
 --     * Slot: item_id Description: The page's identifier, which FINOS's file name starts with and other pages cite.
 --     * Slot: sequence Description: The number in the page's identifier, which orders the pages.
@@ -23,6 +46,7 @@
 --     * Slot: doc_status Description: How far the page has been approved.
 --     * Slot: source_file Description: The path of the page in FINOS's repository.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfMitigation Description: A mitigation the framework names, from a file under docs/_mitigations/.
 --     * Slot: mitigation_type Description: The group a mitigation appears in.
 --     * Slot: mitigation_domain Description: The domain a mitigation belongs to.
@@ -33,6 +57,7 @@
 --     * Slot: doc_status Description: How far the page has been approved.
 --     * Slot: source_file Description: The path of the page in FINOS's repository.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfUseCase Description: A worked use case with its risks, mitigations and data, from a file under docs/_usecases/.
 --     * Slot: category Description: The category a use case is listed under.
 --     * Slot: description Description: FINOS's description of the element.
@@ -45,6 +70,7 @@
 --     * Slot: doc_status Description: How far the page has been approved.
 --     * Slot: source_file Description: The path of the page in FINOS's repository.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfDataClassificationUse Description: A data classification a use case handles, with the kinds of data it holds under it.
 --     * Slot: id
 --     * Slot: name Description: The name of a classification in docs/_data/data_classification.yml.
@@ -70,6 +96,7 @@
 --     * Slot: storage_location Description: Where a class of data is held.
 --     * Slot: regulations Description: The regulations that apply to a class of data, written as FINOS writes them.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfReferenceLens Description: How the site presents the reference files of one lens, from reference_lenses in docs/_config.yml.
 --     * Slot: id
 --     * Slot: lens Description: Which question a reference file answers for a page.
@@ -78,6 +105,7 @@
 --     * Slot: icon Description: The Bootstrap Icons class the site shows beside the lens.
 --     * Slot: color Description: The Bootstrap theme colour the site gives the lens.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfReferenceFile Description: One file under docs/_data/references/, which lists the citable entries of one regulation, framework or standard.
 --     * Slot: id
 --     * Slot: title Description: The name FINOS gives the page, file or framework.
@@ -98,10 +126,12 @@
 --     * Slot: reference_file Description: The reference file's stem.
 --     * Slot: lens Description: Which question a reference file answers for a page.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfUseCaseDomain Description: A top level of the use case taxonomy in docs/_data/ai_use_cases.yml.
 --     * Slot: id
 --     * Slot: name Description: The name FINOS gives the element.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfUseCaseArea Description: A second level of the use case taxonomy, with the use cases under it.
 --     * Slot: id
 --     * Slot: name Description: The name FINOS gives the element.
@@ -110,6 +140,7 @@
 --     * Slot: id
 --     * Slot: name Description: The name FINOS gives the element.
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
 -- # Class: AigfDeploymentOption Description: One option on an axis of the deployment model taxonomy.
 --     * Slot: id
 --     * Slot: name Description: The name FINOS gives the element.
@@ -118,6 +149,15 @@
 -- # Class: AigfCatalogue_cross_cutting_capabilities
 --     * Slot: AigfCatalogue_id Description: Autocreated FK slot
 --     * Slot: cross_cutting_capabilities Description: The capabilities docs/_data/ai_use_cases.yml lists apart from the taxonomy.
+-- # Class: AigfLinkedCatalogue_cross_cutting_capabilities
+--     * Slot: AigfLinkedCatalogue_id Description: Autocreated FK slot
+--     * Slot: cross_cutting_capabilities Description: The capabilities docs/_data/ai_use_cases.yml lists apart from the taxonomy.
+-- # Class: AigfCitationDeparture_cites
+--     * Slot: AigfCitationDeparture_id Description: Autocreated FK slot
+--     * Slot: cites_entry_id Description: The reference entries a page cites, in the linked form of the catalogue.
+-- # Class: AigfItem_cites
+--     * Slot: AigfItem_item_id Description: Autocreated FK slot
+--     * Slot: cites_entry_id Description: The reference entries a page cites, in the linked form of the catalogue.
 -- # Class: AigfReferenceCitations_atr_references
 --     * Slot: AigfReferenceCitations_id Description: Autocreated FK slot
 --     * Slot: atr_references Description: Keys of docs/_data/references/atr.yml.
@@ -199,6 +239,9 @@
 -- # Class: AigfRisk_uk_regulations_references
 --     * Slot: AigfRisk_item_id Description: Autocreated FK slot
 --     * Slot: uk_regulations_references Description: Keys of docs/_data/references/uk-regulations.yml.
+-- # Class: AigfRisk_cites
+--     * Slot: AigfRisk_item_id Description: Autocreated FK slot
+--     * Slot: cites_entry_id Description: The reference entries a page cites, in the linked form of the catalogue.
 -- # Class: AigfMitigation_mitigates
 --     * Slot: AigfMitigation_item_id Description: Autocreated FK slot
 --     * Slot: mitigates_item_id Description: The risks a mitigation addresses.
@@ -244,6 +287,9 @@
 -- # Class: AigfMitigation_uk_regulations_references
 --     * Slot: AigfMitigation_item_id Description: Autocreated FK slot
 --     * Slot: uk_regulations_references Description: Keys of docs/_data/references/uk-regulations.yml.
+-- # Class: AigfMitigation_cites
+--     * Slot: AigfMitigation_item_id Description: Autocreated FK slot
+--     * Slot: cites_entry_id Description: The reference entries a page cites, in the linked form of the catalogue.
 -- # Class: AigfUseCase_related_risks
 --     * Slot: AigfUseCase_item_id Description: Autocreated FK slot
 --     * Slot: related_risks_item_id Description: The risks a page relates to.
@@ -292,6 +338,9 @@
 -- # Class: AigfUseCase_uk_regulations_references
 --     * Slot: AigfUseCase_item_id Description: Autocreated FK slot
 --     * Slot: uk_regulations_references Description: Keys of docs/_data/references/uk-regulations.yml.
+-- # Class: AigfUseCase_cites
+--     * Slot: AigfUseCase_item_id Description: Autocreated FK slot
+--     * Slot: cites_entry_id Description: The reference entries a page cites, in the linked form of the catalogue.
 -- # Class: AigfDataClassificationUse_data_types
 --     * Slot: AigfDataClassificationUse_id Description: Autocreated FK slot
 --     * Slot: data_types Description: The kinds of data a use case holds under one classification.
@@ -314,6 +363,22 @@ CREATE TABLE "AigfCatalogue" (
 	PRIMARY KEY (id)
 );
 CREATE INDEX "ix_AigfCatalogue_id" ON "AigfCatalogue" (id);
+
+CREATE TABLE "AigfLinkedCatalogue" (
+	id INTEGER NOT NULL,
+	title TEXT NOT NULL,
+	version TEXT NOT NULL,
+	release_date DATE NOT NULL,
+	source_commit TEXT NOT NULL,
+	PRIMARY KEY (id)
+);
+CREATE INDEX "ix_AigfLinkedCatalogue_id" ON "AigfLinkedCatalogue" (id);
+
+CREATE TABLE "AigfDepartureList" (
+	id INTEGER NOT NULL,
+	PRIMARY KEY (id)
+);
+CREATE INDEX "ix_AigfDepartureList_id" ON "AigfDepartureList" (id);
 
 CREATE TABLE "AigfItem" (
 	item_id TEXT NOT NULL,
@@ -342,6 +407,28 @@ CREATE TABLE "AigfReferenceFile" (
 );
 CREATE INDEX "ix_AigfReferenceFile_id" ON "AigfReferenceFile" (id);
 
+CREATE TABLE "AigfLinkedEntry" (
+	entry_id TEXT NOT NULL,
+	reference_file TEXT NOT NULL,
+	lens VARCHAR(10) NOT NULL,
+	successor TEXT,
+	"AigfLinkedCatalogue_id" INTEGER,
+	PRIMARY KEY (entry_id),
+	FOREIGN KEY(successor) REFERENCES "AigfLinkedEntry" (entry_id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
+);
+CREATE INDEX "ix_AigfLinkedEntry_entry_id" ON "AigfLinkedEntry" (entry_id);
+
+CREATE TABLE "AigfCitationDeparture" (
+	id INTEGER NOT NULL,
+	departing_page TEXT NOT NULL,
+	"AigfDepartureList_id" INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(departing_page) REFERENCES "AigfItem" (item_id),
+	FOREIGN KEY("AigfDepartureList_id") REFERENCES "AigfDepartureList" (id)
+);
+CREATE INDEX "ix_AigfCitationDeparture_id" ON "AigfCitationDeparture" (id);
+
 CREATE TABLE "AigfRisk" (
 	risk_type VARCHAR(3) NOT NULL,
 	risk_domain VARCHAR(10) NOT NULL,
@@ -352,8 +439,10 @@ CREATE TABLE "AigfRisk" (
 	doc_status VARCHAR(22) NOT NULL,
 	source_file TEXT NOT NULL,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (item_id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfRisk_item_id" ON "AigfRisk" (item_id);
 
@@ -367,8 +456,10 @@ CREATE TABLE "AigfMitigation" (
 	doc_status VARCHAR(22) NOT NULL,
 	source_file TEXT NOT NULL,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (item_id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfMitigation_item_id" ON "AigfMitigation" (item_id);
 
@@ -384,8 +475,10 @@ CREATE TABLE "AigfUseCase" (
 	doc_status VARCHAR(22) NOT NULL,
 	source_file TEXT NOT NULL,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (item_id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfUseCase_item_id" ON "AigfUseCase" (item_id);
 
@@ -397,8 +490,10 @@ CREATE TABLE "AigfDataClassification" (
 	storage_location TEXT,
 	regulations TEXT,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfDataClassification_id" ON "AigfDataClassification" (id);
 
@@ -410,8 +505,10 @@ CREATE TABLE "AigfReferenceLens" (
 	icon TEXT,
 	color TEXT,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfReferenceLens_id" ON "AigfReferenceLens" (id);
 
@@ -428,23 +525,25 @@ CREATE TABLE "AigfReferenceEntry" (
 	UNIQUE ("AigfReferenceFile_id", reference_key),
 	FOREIGN KEY("AigfReferenceFile_id") REFERENCES "AigfReferenceFile" (id)
 );
+CREATE INDEX "ix_AigfReferenceEntry_reference_key" ON "AigfReferenceEntry" (reference_key);
+CREATE INDEX "ix_AigfReferenceEntry_AigfReferenceFile_id" ON "AigfReferenceEntry" ("AigfReferenceFile_id");
 CREATE INDEX "ix_AigfReferenceEntry_title" ON "AigfReferenceEntry" (title);
+CREATE INDEX "ix_AigfReferenceEntry_superseded_by" ON "AigfReferenceEntry" (superseded_by);
+CREATE INDEX "AigfReferenceEntry_AigfReferenceFile_id_reference_key_idx" ON "AigfReferenceEntry" ("AigfReferenceFile_id", reference_key);
 CREATE INDEX "ix_AigfReferenceEntry_issuer" ON "AigfReferenceEntry" (issuer);
 CREATE INDEX "ix_AigfReferenceEntry_booklet_abbrev" ON "AigfReferenceEntry" (booklet_abbrev);
 CREATE INDEX "ix_AigfReferenceEntry_description" ON "AigfReferenceEntry" (description);
-CREATE INDEX "ix_AigfReferenceEntry_superseded_by" ON "AigfReferenceEntry" (superseded_by);
-CREATE INDEX "AigfReferenceEntry_AigfReferenceFile_id_reference_key_idx" ON "AigfReferenceEntry" ("AigfReferenceFile_id", reference_key);
-CREATE INDEX "ix_AigfReferenceEntry_AigfReferenceFile_id" ON "AigfReferenceEntry" ("AigfReferenceFile_id");
 CREATE INDEX "ix_AigfReferenceEntry_url" ON "AigfReferenceEntry" (url);
-CREATE INDEX "ix_AigfReferenceEntry_reference_key" ON "AigfReferenceEntry" (reference_key);
 
 CREATE TABLE "AigfReferenceIndex" (
 	id INTEGER NOT NULL,
 	reference_file TEXT NOT NULL,
 	lens VARCHAR(10) NOT NULL,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfReferenceIndex_id" ON "AigfReferenceIndex" (id);
 
@@ -452,8 +551,10 @@ CREATE TABLE "AigfUseCaseDomain" (
 	id INTEGER NOT NULL,
 	name TEXT NOT NULL,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfUseCaseDomain_id" ON "AigfUseCaseDomain" (id);
 
@@ -461,8 +562,10 @@ CREATE TABLE "AigfDeploymentAxis" (
 	id INTEGER NOT NULL,
 	name TEXT NOT NULL,
 	"AigfCatalogue_id" INTEGER,
+	"AigfLinkedCatalogue_id" INTEGER,
 	PRIMARY KEY (id),
-	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id)
+	FOREIGN KEY("AigfCatalogue_id") REFERENCES "AigfCatalogue" (id),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
 );
 CREATE INDEX "ix_AigfDeploymentAxis_id" ON "AigfDeploymentAxis" (id);
 
@@ -474,6 +577,15 @@ CREATE TABLE "AigfCatalogue_cross_cutting_capabilities" (
 );
 CREATE INDEX "ix_AigfCatalogue_cross_cutting_capabilities_AigfCatalogue_id" ON "AigfCatalogue_cross_cutting_capabilities" ("AigfCatalogue_id");
 CREATE INDEX "ix_AigfCatalogue_cross_cutting_capabilities_cross_cutting_capabilities" ON "AigfCatalogue_cross_cutting_capabilities" (cross_cutting_capabilities);
+
+CREATE TABLE "AigfLinkedCatalogue_cross_cutting_capabilities" (
+	"AigfLinkedCatalogue_id" INTEGER,
+	cross_cutting_capabilities TEXT,
+	PRIMARY KEY ("AigfLinkedCatalogue_id", cross_cutting_capabilities),
+	FOREIGN KEY("AigfLinkedCatalogue_id") REFERENCES "AigfLinkedCatalogue" (id)
+);
+CREATE INDEX "ix_AigfLinkedCatalogue_cross_cutting_capabilities_AigfLinkedCatalogue_id" ON "AigfLinkedCatalogue_cross_cutting_capabilities" ("AigfLinkedCatalogue_id");
+CREATE INDEX "ix_AigfLinkedCatalogue_cross_cutting_capabilities_cross_cutting_capabilities" ON "AigfLinkedCatalogue_cross_cutting_capabilities" (cross_cutting_capabilities);
 
 CREATE TABLE "AigfReferenceCitations_atr_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -508,8 +620,8 @@ CREATE TABLE "AigfReferenceCitations_ffiec_itbooklets_references" (
 	PRIMARY KEY ("AigfReferenceCitations_id", ffiec_itbooklets_references),
 	FOREIGN KEY("AigfReferenceCitations_id") REFERENCES "AigfReferenceCitations" (id)
 );
-CREATE INDEX "ix_AigfReferenceCitations_ffiec_itbooklets_references_ffiec_itbooklets_references" ON "AigfReferenceCitations_ffiec_itbooklets_references" (ffiec_itbooklets_references);
 CREATE INDEX "ix_AigfReferenceCitations_ffiec_itbooklets_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_ffiec_itbooklets_references" ("AigfReferenceCitations_id");
+CREATE INDEX "ix_AigfReferenceCitations_ffiec_itbooklets_references_ffiec_itbooklets_references" ON "AigfReferenceCitations_ffiec_itbooklets_references" (ffiec_itbooklets_references);
 
 CREATE TABLE "AigfReferenceCitations_iosco_supervisory_toolkit_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -517,8 +629,8 @@ CREATE TABLE "AigfReferenceCitations_iosco_supervisory_toolkit_references" (
 	PRIMARY KEY ("AigfReferenceCitations_id", iosco_supervisory_toolkit_references),
 	FOREIGN KEY("AigfReferenceCitations_id") REFERENCES "AigfReferenceCitations" (id)
 );
-CREATE INDEX "ix_AigfReferenceCitations_iosco_supervisory_toolkit_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_iosco_supervisory_toolkit_references" ("AigfReferenceCitations_id");
 CREATE INDEX "ix_AigfReferenceCitations_iosco_supervisory_toolkit_references_iosco_supervisory_toolkit_references" ON "AigfReferenceCitations_iosco_supervisory_toolkit_references" (iosco_supervisory_toolkit_references);
+CREATE INDEX "ix_AigfReferenceCitations_iosco_supervisory_toolkit_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_iosco_supervisory_toolkit_references" ("AigfReferenceCitations_id");
 
 CREATE TABLE "AigfReferenceCitations_iso_42001_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -526,8 +638,8 @@ CREATE TABLE "AigfReferenceCitations_iso_42001_references" (
 	PRIMARY KEY ("AigfReferenceCitations_id", iso_42001_references),
 	FOREIGN KEY("AigfReferenceCitations_id") REFERENCES "AigfReferenceCitations" (id)
 );
-CREATE INDEX "ix_AigfReferenceCitations_iso_42001_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_iso_42001_references" ("AigfReferenceCitations_id");
 CREATE INDEX "ix_AigfReferenceCitations_iso_42001_references_iso_42001_references" ON "AigfReferenceCitations_iso_42001_references" (iso_42001_references);
+CREATE INDEX "ix_AigfReferenceCitations_iso_42001_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_iso_42001_references" ("AigfReferenceCitations_id");
 
 CREATE TABLE "AigfReferenceCitations_nist_ai_600_1_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -535,8 +647,8 @@ CREATE TABLE "AigfReferenceCitations_nist_ai_600_1_references" (
 	PRIMARY KEY ("AigfReferenceCitations_id", nist_ai_600_1_references),
 	FOREIGN KEY("AigfReferenceCitations_id") REFERENCES "AigfReferenceCitations" (id)
 );
-CREATE INDEX "ix_AigfReferenceCitations_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfReferenceCitations_nist_ai_600_1_references" (nist_ai_600_1_references);
 CREATE INDEX "ix_AigfReferenceCitations_nist_ai_600_1_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_nist_ai_600_1_references" ("AigfReferenceCitations_id");
+CREATE INDEX "ix_AigfReferenceCitations_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfReferenceCitations_nist_ai_600_1_references" (nist_ai_600_1_references);
 
 CREATE TABLE "AigfReferenceCitations_nist_sp_800_53r5_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -553,8 +665,8 @@ CREATE TABLE "AigfReferenceCitations_owasp_asi_references" (
 	PRIMARY KEY ("AigfReferenceCitations_id", owasp_asi_references),
 	FOREIGN KEY("AigfReferenceCitations_id") REFERENCES "AigfReferenceCitations" (id)
 );
-CREATE INDEX "ix_AigfReferenceCitations_owasp_asi_references_owasp_asi_references" ON "AigfReferenceCitations_owasp_asi_references" (owasp_asi_references);
 CREATE INDEX "ix_AigfReferenceCitations_owasp_asi_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_owasp_asi_references" ("AigfReferenceCitations_id");
+CREATE INDEX "ix_AigfReferenceCitations_owasp_asi_references_owasp_asi_references" ON "AigfReferenceCitations_owasp_asi_references" (owasp_asi_references);
 
 CREATE TABLE "AigfReferenceCitations_owasp_llm_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -580,8 +692,8 @@ CREATE TABLE "AigfReferenceCitations_sr11_7_references" (
 	PRIMARY KEY ("AigfReferenceCitations_id", sr11_7_references),
 	FOREIGN KEY("AigfReferenceCitations_id") REFERENCES "AigfReferenceCitations" (id)
 );
-CREATE INDEX "ix_AigfReferenceCitations_sr11_7_references_sr11_7_references" ON "AigfReferenceCitations_sr11_7_references" (sr11_7_references);
 CREATE INDEX "ix_AigfReferenceCitations_sr11_7_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_sr11_7_references" ("AigfReferenceCitations_id");
+CREATE INDEX "ix_AigfReferenceCitations_sr11_7_references_sr11_7_references" ON "AigfReferenceCitations_sr11_7_references" (sr11_7_references);
 
 CREATE TABLE "AigfReferenceCitations_uk_regulations_references" (
 	"AigfReferenceCitations_id" INTEGER,
@@ -591,6 +703,17 @@ CREATE TABLE "AigfReferenceCitations_uk_regulations_references" (
 );
 CREATE INDEX "ix_AigfReferenceCitations_uk_regulations_references_uk_regulations_references" ON "AigfReferenceCitations_uk_regulations_references" (uk_regulations_references);
 CREATE INDEX "ix_AigfReferenceCitations_uk_regulations_references_AigfReferenceCitations_id" ON "AigfReferenceCitations_uk_regulations_references" ("AigfReferenceCitations_id");
+
+CREATE TABLE "AigfCategoryDeparture" (
+	id INTEGER NOT NULL,
+	departing_page TEXT NOT NULL,
+	category VARCHAR(35) NOT NULL,
+	"AigfDepartureList_id" INTEGER,
+	PRIMARY KEY (id),
+	FOREIGN KEY(departing_page) REFERENCES "AigfUseCase" (item_id),
+	FOREIGN KEY("AigfDepartureList_id") REFERENCES "AigfDepartureList" (id)
+);
+CREATE INDEX "ix_AigfCategoryDeparture_id" ON "AigfCategoryDeparture" (id);
 
 CREATE TABLE "AigfDataClassificationUse" (
 	id INTEGER NOT NULL,
@@ -644,6 +767,26 @@ CREATE TABLE "AigfDeploymentOption" (
 );
 CREATE INDEX "ix_AigfDeploymentOption_id" ON "AigfDeploymentOption" (id);
 
+CREATE TABLE "AigfCitationDeparture_cites" (
+	"AigfCitationDeparture_id" INTEGER,
+	cites_entry_id TEXT NOT NULL,
+	PRIMARY KEY ("AigfCitationDeparture_id", cites_entry_id),
+	FOREIGN KEY("AigfCitationDeparture_id") REFERENCES "AigfCitationDeparture" (id),
+	FOREIGN KEY(cites_entry_id) REFERENCES "AigfLinkedEntry" (entry_id)
+);
+CREATE INDEX "ix_AigfCitationDeparture_cites_cites_entry_id" ON "AigfCitationDeparture_cites" (cites_entry_id);
+CREATE INDEX "ix_AigfCitationDeparture_cites_AigfCitationDeparture_id" ON "AigfCitationDeparture_cites" ("AigfCitationDeparture_id");
+
+CREATE TABLE "AigfItem_cites" (
+	"AigfItem_item_id" TEXT,
+	cites_entry_id TEXT,
+	PRIMARY KEY ("AigfItem_item_id", cites_entry_id),
+	FOREIGN KEY("AigfItem_item_id") REFERENCES "AigfItem" (item_id),
+	FOREIGN KEY(cites_entry_id) REFERENCES "AigfLinkedEntry" (entry_id)
+);
+CREATE INDEX "ix_AigfItem_cites_AigfItem_item_id" ON "AigfItem_cites" ("AigfItem_item_id");
+CREATE INDEX "ix_AigfItem_cites_cites_entry_id" ON "AigfItem_cites" (cites_entry_id);
+
 CREATE TABLE "AigfRisk_related_risks" (
 	"AigfRisk_item_id" TEXT,
 	related_risks_item_id TEXT,
@@ -660,8 +803,8 @@ CREATE TABLE "AigfRisk_atr_references" (
 	PRIMARY KEY ("AigfRisk_item_id", atr_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_atr_references_atr_references" ON "AigfRisk_atr_references" (atr_references);
 CREATE INDEX "ix_AigfRisk_atr_references_AigfRisk_item_id" ON "AigfRisk_atr_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_atr_references_atr_references" ON "AigfRisk_atr_references" (atr_references);
 
 CREATE TABLE "AigfRisk_canada_regulations_references" (
 	"AigfRisk_item_id" TEXT,
@@ -669,8 +812,8 @@ CREATE TABLE "AigfRisk_canada_regulations_references" (
 	PRIMARY KEY ("AigfRisk_item_id", canada_regulations_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_canada_regulations_references_canada_regulations_references" ON "AigfRisk_canada_regulations_references" (canada_regulations_references);
 CREATE INDEX "ix_AigfRisk_canada_regulations_references_AigfRisk_item_id" ON "AigfRisk_canada_regulations_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_canada_regulations_references_canada_regulations_references" ON "AigfRisk_canada_regulations_references" (canada_regulations_references);
 
 CREATE TABLE "AigfRisk_eu_ai_act_references" (
 	"AigfRisk_item_id" TEXT,
@@ -678,8 +821,8 @@ CREATE TABLE "AigfRisk_eu_ai_act_references" (
 	PRIMARY KEY ("AigfRisk_item_id", eu_ai_act_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_eu_ai_act_references_AigfRisk_item_id" ON "AigfRisk_eu_ai_act_references" ("AigfRisk_item_id");
 CREATE INDEX "ix_AigfRisk_eu_ai_act_references_eu_ai_act_references" ON "AigfRisk_eu_ai_act_references" (eu_ai_act_references);
+CREATE INDEX "ix_AigfRisk_eu_ai_act_references_AigfRisk_item_id" ON "AigfRisk_eu_ai_act_references" ("AigfRisk_item_id");
 
 CREATE TABLE "AigfRisk_ffiec_itbooklets_references" (
 	"AigfRisk_item_id" TEXT,
@@ -687,8 +830,8 @@ CREATE TABLE "AigfRisk_ffiec_itbooklets_references" (
 	PRIMARY KEY ("AigfRisk_item_id", ffiec_itbooklets_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_ffiec_itbooklets_references_AigfRisk_item_id" ON "AigfRisk_ffiec_itbooklets_references" ("AigfRisk_item_id");
 CREATE INDEX "ix_AigfRisk_ffiec_itbooklets_references_ffiec_itbooklets_references" ON "AigfRisk_ffiec_itbooklets_references" (ffiec_itbooklets_references);
+CREATE INDEX "ix_AigfRisk_ffiec_itbooklets_references_AigfRisk_item_id" ON "AigfRisk_ffiec_itbooklets_references" ("AigfRisk_item_id");
 
 CREATE TABLE "AigfRisk_iosco_supervisory_toolkit_references" (
 	"AigfRisk_item_id" TEXT,
@@ -696,8 +839,8 @@ CREATE TABLE "AigfRisk_iosco_supervisory_toolkit_references" (
 	PRIMARY KEY ("AigfRisk_item_id", iosco_supervisory_toolkit_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_iosco_supervisory_toolkit_references_AigfRisk_item_id" ON "AigfRisk_iosco_supervisory_toolkit_references" ("AigfRisk_item_id");
 CREATE INDEX "ix_AigfRisk_iosco_supervisory_toolkit_references_iosco_supervisory_toolkit_references" ON "AigfRisk_iosco_supervisory_toolkit_references" (iosco_supervisory_toolkit_references);
+CREATE INDEX "ix_AigfRisk_iosco_supervisory_toolkit_references_AigfRisk_item_id" ON "AigfRisk_iosco_supervisory_toolkit_references" ("AigfRisk_item_id");
 
 CREATE TABLE "AigfRisk_iso_42001_references" (
 	"AigfRisk_item_id" TEXT,
@@ -705,8 +848,8 @@ CREATE TABLE "AigfRisk_iso_42001_references" (
 	PRIMARY KEY ("AigfRisk_item_id", iso_42001_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_iso_42001_references_iso_42001_references" ON "AigfRisk_iso_42001_references" (iso_42001_references);
 CREATE INDEX "ix_AigfRisk_iso_42001_references_AigfRisk_item_id" ON "AigfRisk_iso_42001_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_iso_42001_references_iso_42001_references" ON "AigfRisk_iso_42001_references" (iso_42001_references);
 
 CREATE TABLE "AigfRisk_nist_ai_600_1_references" (
 	"AigfRisk_item_id" TEXT,
@@ -714,8 +857,8 @@ CREATE TABLE "AigfRisk_nist_ai_600_1_references" (
 	PRIMARY KEY ("AigfRisk_item_id", nist_ai_600_1_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfRisk_nist_ai_600_1_references" (nist_ai_600_1_references);
 CREATE INDEX "ix_AigfRisk_nist_ai_600_1_references_AigfRisk_item_id" ON "AigfRisk_nist_ai_600_1_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfRisk_nist_ai_600_1_references" (nist_ai_600_1_references);
 
 CREATE TABLE "AigfRisk_nist_sp_800_53r5_references" (
 	"AigfRisk_item_id" TEXT,
@@ -723,8 +866,8 @@ CREATE TABLE "AigfRisk_nist_sp_800_53r5_references" (
 	PRIMARY KEY ("AigfRisk_item_id", nist_sp_800_53r5_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_nist_sp_800_53r5_references_AigfRisk_item_id" ON "AigfRisk_nist_sp_800_53r5_references" ("AigfRisk_item_id");
 CREATE INDEX "ix_AigfRisk_nist_sp_800_53r5_references_nist_sp_800_53r5_references" ON "AigfRisk_nist_sp_800_53r5_references" (nist_sp_800_53r5_references);
+CREATE INDEX "ix_AigfRisk_nist_sp_800_53r5_references_AigfRisk_item_id" ON "AigfRisk_nist_sp_800_53r5_references" ("AigfRisk_item_id");
 
 CREATE TABLE "AigfRisk_owasp_asi_references" (
 	"AigfRisk_item_id" TEXT,
@@ -732,8 +875,8 @@ CREATE TABLE "AigfRisk_owasp_asi_references" (
 	PRIMARY KEY ("AigfRisk_item_id", owasp_asi_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_owasp_asi_references_AigfRisk_item_id" ON "AigfRisk_owasp_asi_references" ("AigfRisk_item_id");
 CREATE INDEX "ix_AigfRisk_owasp_asi_references_owasp_asi_references" ON "AigfRisk_owasp_asi_references" (owasp_asi_references);
+CREATE INDEX "ix_AigfRisk_owasp_asi_references_AigfRisk_item_id" ON "AigfRisk_owasp_asi_references" ("AigfRisk_item_id");
 
 CREATE TABLE "AigfRisk_owasp_llm_references" (
 	"AigfRisk_item_id" TEXT,
@@ -750,8 +893,8 @@ CREATE TABLE "AigfRisk_owasp_ml_references" (
 	PRIMARY KEY ("AigfRisk_item_id", owasp_ml_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_owasp_ml_references_owasp_ml_references" ON "AigfRisk_owasp_ml_references" (owasp_ml_references);
 CREATE INDEX "ix_AigfRisk_owasp_ml_references_AigfRisk_item_id" ON "AigfRisk_owasp_ml_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_owasp_ml_references_owasp_ml_references" ON "AigfRisk_owasp_ml_references" (owasp_ml_references);
 
 CREATE TABLE "AigfRisk_sr11_7_references" (
 	"AigfRisk_item_id" TEXT,
@@ -759,8 +902,8 @@ CREATE TABLE "AigfRisk_sr11_7_references" (
 	PRIMARY KEY ("AigfRisk_item_id", sr11_7_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_sr11_7_references_sr11_7_references" ON "AigfRisk_sr11_7_references" (sr11_7_references);
 CREATE INDEX "ix_AigfRisk_sr11_7_references_AigfRisk_item_id" ON "AigfRisk_sr11_7_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_sr11_7_references_sr11_7_references" ON "AigfRisk_sr11_7_references" (sr11_7_references);
 
 CREATE TABLE "AigfRisk_uk_regulations_references" (
 	"AigfRisk_item_id" TEXT,
@@ -768,8 +911,18 @@ CREATE TABLE "AigfRisk_uk_regulations_references" (
 	PRIMARY KEY ("AigfRisk_item_id", uk_regulations_references),
 	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfRisk_uk_regulations_references_uk_regulations_references" ON "AigfRisk_uk_regulations_references" (uk_regulations_references);
 CREATE INDEX "ix_AigfRisk_uk_regulations_references_AigfRisk_item_id" ON "AigfRisk_uk_regulations_references" ("AigfRisk_item_id");
+CREATE INDEX "ix_AigfRisk_uk_regulations_references_uk_regulations_references" ON "AigfRisk_uk_regulations_references" (uk_regulations_references);
+
+CREATE TABLE "AigfRisk_cites" (
+	"AigfRisk_item_id" TEXT,
+	cites_entry_id TEXT,
+	PRIMARY KEY ("AigfRisk_item_id", cites_entry_id),
+	FOREIGN KEY("AigfRisk_item_id") REFERENCES "AigfRisk" (item_id),
+	FOREIGN KEY(cites_entry_id) REFERENCES "AigfLinkedEntry" (entry_id)
+);
+CREATE INDEX "ix_AigfRisk_cites_cites_entry_id" ON "AigfRisk_cites" (cites_entry_id);
+CREATE INDEX "ix_AigfRisk_cites_AigfRisk_item_id" ON "AigfRisk_cites" ("AigfRisk_item_id");
 
 CREATE TABLE "AigfMitigation_mitigates" (
 	"AigfMitigation_item_id" TEXT,
@@ -778,8 +931,8 @@ CREATE TABLE "AigfMitigation_mitigates" (
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id),
 	FOREIGN KEY(mitigates_item_id) REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_mitigates_AigfMitigation_item_id" ON "AigfMitigation_mitigates" ("AigfMitigation_item_id");
 CREATE INDEX "ix_AigfMitigation_mitigates_mitigates_item_id" ON "AigfMitigation_mitigates" (mitigates_item_id);
+CREATE INDEX "ix_AigfMitigation_mitigates_AigfMitigation_item_id" ON "AigfMitigation_mitigates" ("AigfMitigation_item_id");
 
 CREATE TABLE "AigfMitigation_related_mitigations" (
 	"AigfMitigation_item_id" TEXT,
@@ -788,8 +941,8 @@ CREATE TABLE "AigfMitigation_related_mitigations" (
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id),
 	FOREIGN KEY(related_mitigations_item_id) REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_related_mitigations_related_mitigations_item_id" ON "AigfMitigation_related_mitigations" (related_mitigations_item_id);
 CREATE INDEX "ix_AigfMitigation_related_mitigations_AigfMitigation_item_id" ON "AigfMitigation_related_mitigations" ("AigfMitigation_item_id");
+CREATE INDEX "ix_AigfMitigation_related_mitigations_related_mitigations_item_id" ON "AigfMitigation_related_mitigations" (related_mitigations_item_id);
 
 CREATE TABLE "AigfMitigation_atr_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -833,8 +986,8 @@ CREATE TABLE "AigfMitigation_iosco_supervisory_toolkit_references" (
 	PRIMARY KEY ("AigfMitigation_item_id", iosco_supervisory_toolkit_references),
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_iosco_supervisory_toolkit_references_AigfMitigation_item_id" ON "AigfMitigation_iosco_supervisory_toolkit_references" ("AigfMitigation_item_id");
 CREATE INDEX "ix_AigfMitigation_iosco_supervisory_toolkit_references_iosco_supervisory_toolkit_references" ON "AigfMitigation_iosco_supervisory_toolkit_references" (iosco_supervisory_toolkit_references);
+CREATE INDEX "ix_AigfMitigation_iosco_supervisory_toolkit_references_AigfMitigation_item_id" ON "AigfMitigation_iosco_supervisory_toolkit_references" ("AigfMitigation_item_id");
 
 CREATE TABLE "AigfMitigation_iso_42001_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -842,8 +995,8 @@ CREATE TABLE "AigfMitigation_iso_42001_references" (
 	PRIMARY KEY ("AigfMitigation_item_id", iso_42001_references),
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_iso_42001_references_AigfMitigation_item_id" ON "AigfMitigation_iso_42001_references" ("AigfMitigation_item_id");
 CREATE INDEX "ix_AigfMitigation_iso_42001_references_iso_42001_references" ON "AigfMitigation_iso_42001_references" (iso_42001_references);
+CREATE INDEX "ix_AigfMitigation_iso_42001_references_AigfMitigation_item_id" ON "AigfMitigation_iso_42001_references" ("AigfMitigation_item_id");
 
 CREATE TABLE "AigfMitigation_nist_ai_600_1_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -851,8 +1004,8 @@ CREATE TABLE "AigfMitigation_nist_ai_600_1_references" (
 	PRIMARY KEY ("AigfMitigation_item_id", nist_ai_600_1_references),
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfMitigation_nist_ai_600_1_references" (nist_ai_600_1_references);
 CREATE INDEX "ix_AigfMitigation_nist_ai_600_1_references_AigfMitigation_item_id" ON "AigfMitigation_nist_ai_600_1_references" ("AigfMitigation_item_id");
+CREATE INDEX "ix_AigfMitigation_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfMitigation_nist_ai_600_1_references" (nist_ai_600_1_references);
 
 CREATE TABLE "AigfMitigation_nist_sp_800_53r5_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -869,8 +1022,8 @@ CREATE TABLE "AigfMitigation_owasp_asi_references" (
 	PRIMARY KEY ("AigfMitigation_item_id", owasp_asi_references),
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_owasp_asi_references_owasp_asi_references" ON "AigfMitigation_owasp_asi_references" (owasp_asi_references);
 CREATE INDEX "ix_AigfMitigation_owasp_asi_references_AigfMitigation_item_id" ON "AigfMitigation_owasp_asi_references" ("AigfMitigation_item_id");
+CREATE INDEX "ix_AigfMitigation_owasp_asi_references_owasp_asi_references" ON "AigfMitigation_owasp_asi_references" (owasp_asi_references);
 
 CREATE TABLE "AigfMitigation_owasp_llm_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -887,8 +1040,8 @@ CREATE TABLE "AigfMitigation_owasp_ml_references" (
 	PRIMARY KEY ("AigfMitigation_item_id", owasp_ml_references),
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_owasp_ml_references_AigfMitigation_item_id" ON "AigfMitigation_owasp_ml_references" ("AigfMitigation_item_id");
 CREATE INDEX "ix_AigfMitigation_owasp_ml_references_owasp_ml_references" ON "AigfMitigation_owasp_ml_references" (owasp_ml_references);
+CREATE INDEX "ix_AigfMitigation_owasp_ml_references_AigfMitigation_item_id" ON "AigfMitigation_owasp_ml_references" ("AigfMitigation_item_id");
 
 CREATE TABLE "AigfMitigation_sr11_7_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -896,8 +1049,8 @@ CREATE TABLE "AigfMitigation_sr11_7_references" (
 	PRIMARY KEY ("AigfMitigation_item_id", sr11_7_references),
 	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfMitigation_sr11_7_references_sr11_7_references" ON "AigfMitigation_sr11_7_references" (sr11_7_references);
 CREATE INDEX "ix_AigfMitigation_sr11_7_references_AigfMitigation_item_id" ON "AigfMitigation_sr11_7_references" ("AigfMitigation_item_id");
+CREATE INDEX "ix_AigfMitigation_sr11_7_references_sr11_7_references" ON "AigfMitigation_sr11_7_references" (sr11_7_references);
 
 CREATE TABLE "AigfMitigation_uk_regulations_references" (
 	"AigfMitigation_item_id" TEXT,
@@ -908,6 +1061,16 @@ CREATE TABLE "AigfMitigation_uk_regulations_references" (
 CREATE INDEX "ix_AigfMitigation_uk_regulations_references_uk_regulations_references" ON "AigfMitigation_uk_regulations_references" (uk_regulations_references);
 CREATE INDEX "ix_AigfMitigation_uk_regulations_references_AigfMitigation_item_id" ON "AigfMitigation_uk_regulations_references" ("AigfMitigation_item_id");
 
+CREATE TABLE "AigfMitigation_cites" (
+	"AigfMitigation_item_id" TEXT,
+	cites_entry_id TEXT,
+	PRIMARY KEY ("AigfMitigation_item_id", cites_entry_id),
+	FOREIGN KEY("AigfMitigation_item_id") REFERENCES "AigfMitigation" (item_id),
+	FOREIGN KEY(cites_entry_id) REFERENCES "AigfLinkedEntry" (entry_id)
+);
+CREATE INDEX "ix_AigfMitigation_cites_cites_entry_id" ON "AigfMitigation_cites" (cites_entry_id);
+CREATE INDEX "ix_AigfMitigation_cites_AigfMitigation_item_id" ON "AigfMitigation_cites" ("AigfMitigation_item_id");
+
 CREATE TABLE "AigfUseCase_related_risks" (
 	"AigfUseCase_item_id" TEXT,
 	related_risks_item_id TEXT,
@@ -915,8 +1078,8 @@ CREATE TABLE "AigfUseCase_related_risks" (
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id),
 	FOREIGN KEY(related_risks_item_id) REFERENCES "AigfRisk" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_related_risks_related_risks_item_id" ON "AigfUseCase_related_risks" (related_risks_item_id);
 CREATE INDEX "ix_AigfUseCase_related_risks_AigfUseCase_item_id" ON "AigfUseCase_related_risks" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_related_risks_related_risks_item_id" ON "AigfUseCase_related_risks" (related_risks_item_id);
 
 CREATE TABLE "AigfUseCase_related_mitigations" (
 	"AigfUseCase_item_id" TEXT,
@@ -925,8 +1088,8 @@ CREATE TABLE "AigfUseCase_related_mitigations" (
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id),
 	FOREIGN KEY(related_mitigations_item_id) REFERENCES "AigfMitigation" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_related_mitigations_related_mitigations_item_id" ON "AigfUseCase_related_mitigations" (related_mitigations_item_id);
 CREATE INDEX "ix_AigfUseCase_related_mitigations_AigfUseCase_item_id" ON "AigfUseCase_related_mitigations" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_related_mitigations_related_mitigations_item_id" ON "AigfUseCase_related_mitigations" (related_mitigations_item_id);
 
 CREATE TABLE "AigfUseCase_data_handling_aspects" (
 	"AigfUseCase_item_id" TEXT,
@@ -934,8 +1097,8 @@ CREATE TABLE "AigfUseCase_data_handling_aspects" (
 	PRIMARY KEY ("AigfUseCase_item_id", data_handling_aspects),
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_data_handling_aspects_data_handling_aspects" ON "AigfUseCase_data_handling_aspects" (data_handling_aspects);
 CREATE INDEX "ix_AigfUseCase_data_handling_aspects_AigfUseCase_item_id" ON "AigfUseCase_data_handling_aspects" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_data_handling_aspects_data_handling_aspects" ON "AigfUseCase_data_handling_aspects" (data_handling_aspects);
 
 CREATE TABLE "AigfUseCase_atr_references" (
 	"AigfUseCase_item_id" TEXT,
@@ -943,8 +1106,8 @@ CREATE TABLE "AigfUseCase_atr_references" (
 	PRIMARY KEY ("AigfUseCase_item_id", atr_references),
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_atr_references_AigfUseCase_item_id" ON "AigfUseCase_atr_references" ("AigfUseCase_item_id");
 CREATE INDEX "ix_AigfUseCase_atr_references_atr_references" ON "AigfUseCase_atr_references" (atr_references);
+CREATE INDEX "ix_AigfUseCase_atr_references_AigfUseCase_item_id" ON "AigfUseCase_atr_references" ("AigfUseCase_item_id");
 
 CREATE TABLE "AigfUseCase_canada_regulations_references" (
 	"AigfUseCase_item_id" TEXT,
@@ -952,8 +1115,8 @@ CREATE TABLE "AigfUseCase_canada_regulations_references" (
 	PRIMARY KEY ("AigfUseCase_item_id", canada_regulations_references),
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_canada_regulations_references_canada_regulations_references" ON "AigfUseCase_canada_regulations_references" (canada_regulations_references);
 CREATE INDEX "ix_AigfUseCase_canada_regulations_references_AigfUseCase_item_id" ON "AigfUseCase_canada_regulations_references" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_canada_regulations_references_canada_regulations_references" ON "AigfUseCase_canada_regulations_references" (canada_regulations_references);
 
 CREATE TABLE "AigfUseCase_eu_ai_act_references" (
 	"AigfUseCase_item_id" TEXT,
@@ -970,8 +1133,8 @@ CREATE TABLE "AigfUseCase_ffiec_itbooklets_references" (
 	PRIMARY KEY ("AigfUseCase_item_id", ffiec_itbooklets_references),
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_ffiec_itbooklets_references_ffiec_itbooklets_references" ON "AigfUseCase_ffiec_itbooklets_references" (ffiec_itbooklets_references);
 CREATE INDEX "ix_AigfUseCase_ffiec_itbooklets_references_AigfUseCase_item_id" ON "AigfUseCase_ffiec_itbooklets_references" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_ffiec_itbooklets_references_ffiec_itbooklets_references" ON "AigfUseCase_ffiec_itbooklets_references" (ffiec_itbooklets_references);
 
 CREATE TABLE "AigfUseCase_iosco_supervisory_toolkit_references" (
 	"AigfUseCase_item_id" TEXT,
@@ -997,8 +1160,8 @@ CREATE TABLE "AigfUseCase_nist_ai_600_1_references" (
 	PRIMARY KEY ("AigfUseCase_item_id", nist_ai_600_1_references),
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfUseCase_nist_ai_600_1_references" (nist_ai_600_1_references);
 CREATE INDEX "ix_AigfUseCase_nist_ai_600_1_references_AigfUseCase_item_id" ON "AigfUseCase_nist_ai_600_1_references" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_nist_ai_600_1_references_nist_ai_600_1_references" ON "AigfUseCase_nist_ai_600_1_references" (nist_ai_600_1_references);
 
 CREATE TABLE "AigfUseCase_nist_sp_800_53r5_references" (
 	"AigfUseCase_item_id" TEXT,
@@ -1051,8 +1214,18 @@ CREATE TABLE "AigfUseCase_uk_regulations_references" (
 	PRIMARY KEY ("AigfUseCase_item_id", uk_regulations_references),
 	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id)
 );
-CREATE INDEX "ix_AigfUseCase_uk_regulations_references_AigfUseCase_item_id" ON "AigfUseCase_uk_regulations_references" ("AigfUseCase_item_id");
 CREATE INDEX "ix_AigfUseCase_uk_regulations_references_uk_regulations_references" ON "AigfUseCase_uk_regulations_references" (uk_regulations_references);
+CREATE INDEX "ix_AigfUseCase_uk_regulations_references_AigfUseCase_item_id" ON "AigfUseCase_uk_regulations_references" ("AigfUseCase_item_id");
+
+CREATE TABLE "AigfUseCase_cites" (
+	"AigfUseCase_item_id" TEXT,
+	cites_entry_id TEXT,
+	PRIMARY KEY ("AigfUseCase_item_id", cites_entry_id),
+	FOREIGN KEY("AigfUseCase_item_id") REFERENCES "AigfUseCase" (item_id),
+	FOREIGN KEY(cites_entry_id) REFERENCES "AigfLinkedEntry" (entry_id)
+);
+CREATE INDEX "ix_AigfUseCase_cites_AigfUseCase_item_id" ON "AigfUseCase_cites" ("AigfUseCase_item_id");
+CREATE INDEX "ix_AigfUseCase_cites_cites_entry_id" ON "AigfUseCase_cites" (cites_entry_id);
 
 CREATE TABLE "AigfDataClassification_examples" (
 	"AigfDataClassification_id" INTEGER,
@@ -1060,8 +1233,8 @@ CREATE TABLE "AigfDataClassification_examples" (
 	PRIMARY KEY ("AigfDataClassification_id", examples),
 	FOREIGN KEY("AigfDataClassification_id") REFERENCES "AigfDataClassification" (id)
 );
-CREATE INDEX "ix_AigfDataClassification_examples_examples" ON "AigfDataClassification_examples" (examples);
 CREATE INDEX "ix_AigfDataClassification_examples_AigfDataClassification_id" ON "AigfDataClassification_examples" ("AigfDataClassification_id");
+CREATE INDEX "ix_AigfDataClassification_examples_examples" ON "AigfDataClassification_examples" (examples);
 
 CREATE TABLE "AigfReferenceIndex_entry_keys" (
 	"AigfReferenceIndex_id" INTEGER,
@@ -1069,8 +1242,8 @@ CREATE TABLE "AigfReferenceIndex_entry_keys" (
 	PRIMARY KEY ("AigfReferenceIndex_id", entry_keys),
 	FOREIGN KEY("AigfReferenceIndex_id") REFERENCES "AigfReferenceIndex" (id)
 );
-CREATE INDEX "ix_AigfReferenceIndex_entry_keys_AigfReferenceIndex_id" ON "AigfReferenceIndex_entry_keys" ("AigfReferenceIndex_id");
 CREATE INDEX "ix_AigfReferenceIndex_entry_keys_entry_keys" ON "AigfReferenceIndex_entry_keys" (entry_keys);
+CREATE INDEX "ix_AigfReferenceIndex_entry_keys_AigfReferenceIndex_id" ON "AigfReferenceIndex_entry_keys" ("AigfReferenceIndex_id");
 
 CREATE TABLE "AigfDataClassificationUse_data_types" (
 	"AigfDataClassificationUse_id" INTEGER,

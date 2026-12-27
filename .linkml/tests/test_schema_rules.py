@@ -99,8 +99,14 @@ SHARED_WITH_NEIGHBOURS = {name: set() for name in NEIGHBOURS} | {
 
 # The classes `just lokf-adapt` re-roots on Concept. The README lists these and the
 # classes under them for the plugins' Known LOKF types setting.
-ROOTS = {"AigfItem", "AigfDataClassification"}
-KNOWN_TYPES = {"AigfRisk", "AigfMitigation", "AigfUseCase", "AigfDataClassification"}
+ROOTS = {"AigfItem", "AigfDataClassification", "AigfLinkedEntry"}
+KNOWN_TYPES = {
+    "AigfRisk",
+    "AigfMitigation",
+    "AigfUseCase",
+    "AigfDataClassification",
+    "AigfLinkedEntry",
+}
 
 MAPPING_KEYS = (
     "mappings",

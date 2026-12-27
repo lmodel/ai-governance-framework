@@ -31,8 +31,26 @@ comments:
   that differs from FINOS's key lists that key under aliases. scripts/build_catalogue.py renames by that
   list and adds item_id and source_file, which FINOS's file name states, and tests/test_upstream_tree.py
   shows that the renaming is one to one. A reference file needs no renaming.
+- 'The catalogue has two forms. The first keeps FINOS''s keys: a page cites an entry by its key, in one
+  list for each reference file. The linked form, AigfLinkedCatalogue, gives each entry an identifier that
+  holds across the files, made of a prefix for the file and the entry''s key, and a page names those in
+  one list, cites. scripts/build_linked_catalogue.py writes it from the first form, and the SSSOM sets
+  bind the same prefixes.'
 prefixes:
   ai_governance_framework: https://w3id.org/lmodel/ai-governance-framework/
+  aigf_atr: https://w3id.org/lmodel/ai-governance-framework/references/atr/
+  aigf_canada_regulations: https://w3id.org/lmodel/ai-governance-framework/references/canada-regulations/
+  aigf_eu_ai_act: https://w3id.org/lmodel/ai-governance-framework/references/eu-ai-act/
+  aigf_ffiec_itbooklets: https://w3id.org/lmodel/ai-governance-framework/references/ffiec-itbooklets/
+  aigf_iosco_supervisory_toolkit: https://w3id.org/lmodel/ai-governance-framework/references/iosco-supervisory-toolkit/
+  aigf_iso_42001: https://w3id.org/lmodel/ai-governance-framework/references/iso-42001/
+  aigf_nist_ai_600_1: https://w3id.org/lmodel/ai-governance-framework/references/nist-ai-600-1/
+  aigf_nist_sp_800_53r5: https://w3id.org/lmodel/ai-governance-framework/references/nist-sp-800-53r5/
+  aigf_owasp_asi: https://w3id.org/lmodel/ai-governance-framework/references/owasp-asi/
+  aigf_owasp_llm: https://w3id.org/lmodel/ai-governance-framework/references/owasp-llm/
+  aigf_owasp_ml: https://w3id.org/lmodel/ai-governance-framework/references/owasp-ml/
+  aigf_sr11_7: https://w3id.org/lmodel/ai-governance-framework/references/sr11-7/
+  aigf_uk_regulations: https://w3id.org/lmodel/ai-governance-framework/references/uk-regulations/
   airo: https://w3id.org/airo#
   linkml: https://w3id.org/linkml/
   nexus: https://w3id.org/ai-atlas-nexus/
@@ -78,6 +96,56 @@ classes:
         required: true
       mitigations:
         required: true
+  AigfLinkedCatalogue:
+    is_a: AigfCatalogue
+    description: One edition of the framework in its linked form, where each page names the reference
+      entries it cites by identifier.
+    comments:
+    - A page here carries cites and none of the lists of AigfReferenceCitations, and reference_entries
+      stands in place of reference_indexes. Like the first form, it names each entry by key and leaves
+      the titles in FINOS's files.
+    slots:
+    - reference_entries
+    slot_usage:
+      reference_entries:
+        required: true
+  AigfLinkedEntry:
+    description: A citable item of a reference file, under an identifier that holds across the files.
+    slots:
+    - id
+    - reference_file
+    - lens
+    - successor
+    slot_usage:
+      lens:
+        required: true
+    is_a: Concept
+  AigfDepartureList:
+    description: The places where FINOS's files break a statement of FINOS's own, at one commit.
+    comments:
+    - tests/departures.yaml is the one record of this class. A person keeps it, and tests/test_upstream_tree.py
+      holds it to FINOS's files, so a new departure fails and a mended one must leave the list.
+    slots:
+    - category_not_listed
+    - superseded_citations
+  AigfCategoryDeparture:
+    description: A use case whose category is one that usecase_categories in docs/_config.yml does not
+      list.
+    slots:
+    - departing_page
+    - category
+    slot_usage:
+      departing_page:
+        range: AigfUseCase
+  AigfCitationDeparture:
+    description: A page that cites entries marked superseded_by, which docs/_data/references/README.md
+      says a page moves off.
+    slots:
+    - departing_page
+    - cites
+    slot_usage:
+      cites:
+        required: true
   AigfItem:
     abstract: true
     description: A page of the framework that its front matter describes and that others cite by identifier.
@@ -88,6 +156,7 @@ classes:
     - layout
     - doc_status
     - source_file
+    - cites
     slot_usage:
       title:
         required: true
@@ -182,6 +251,7 @@ classes:
     - data_types
     slot_usage:
       aigf_name:
+        required: true
         description: The name of a classification in docs/_data/data_classification.yml.
   AigfRegulatoryReference:
     description: A regulation or guideline named by its title and address, with where it applies.
@@ -189,12 +259,18 @@ classes:
     - aigf_name
     - aigf_url
     - jurisdiction
+    slot_usage:
+      aigf_name:
+        required: true
   AigfFurtherReading:
     description: A paper or article a use case points to.
     slots:
     - aigf_name
     - aigf_url
     - aigf_source
+    slot_usage:
+      aigf_name:
+        required: true
   AigfDataClassification:
     description: A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.
     slots:
@@ -206,6 +282,8 @@ classes:
     - regulations
     - aigf_references
     slot_usage:
+      aigf_name:
+        required: true
       sensitivity:
         required: true
       description:
@@ -260,7 +338,7 @@ classes:
     - description
     - issuer
     - booklet_abbrev
-    - superseded_by
+    - aigf_superseded_by
     slot_usage:
       title:
         required: true
@@ -283,22 +361,33 @@ classes:
     slots:
     - aigf_name
     - use_case_areas
+    slot_usage:
+      aigf_name:
+        required: true
   AigfUseCaseArea:
     description: A second level of the use case taxonomy, with the use cases under it.
     slots:
     - aigf_name
     - use_case_names
+    slot_usage:
+      aigf_name:
+        required: true
   AigfDeploymentAxis:
     description: One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.
     slots:
     - aigf_name
     - options
+    slot_usage:
+      aigf_name:
+        required: true
   AigfDeploymentOption:
     description: One option on an axis of the deployment model taxonomy.
     slots:
     - aigf_name
     - description
     slot_usage:
+      aigf_name:
+        required: true
       description:
         range: string
 slots:
@@ -405,15 +494,23 @@ slots:
     multivalued: true
     range: AigfRisk
     description: The risks a page relates to.
+    comments:
+    - The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask the other page to name
+      this one back, and some do not.
   related_mitigations:
     multivalued: true
     range: AigfMitigation
     description: The mitigations a page relates to.
+    comments:
+    - The link holds in the direction FINOS writes it. CONVENTIONS.md does not ask the other page to name
+      this one back, and some do not.
   mitigates:
     required: true
     multivalued: true
     range: AigfRisk
     description: The risks a mitigation addresses.
+    close_mappings:
+    - airo:mitigatesRiskConcept
   category:
     required: true
     range: AigfUseCaseCategory
@@ -479,6 +576,9 @@ slots:
     description: Keys of docs/_data/references/nist-ai-600-1.yml.
     related_mappings:
     - nist_ai_600_1:Risk
+    comments:
+    - The mapping names the class of the things the keys stand for. It does not say that this slot is
+      that class.
   nist_sp_800_53r5_references:
     aliases:
     - nist-sp-800-53r5_references
@@ -486,6 +586,9 @@ slots:
     description: Keys of docs/_data/references/nist-sp-800-53r5.yml.
     related_mappings:
     - nist_sp_800_53:Control
+    comments:
+    - The mapping names the class of the things the keys stand for. It does not say that this slot is
+      that class.
   owasp_asi_references:
     aliases:
     - owasp-asi_references
@@ -511,8 +614,33 @@ slots:
     - uk-regulations_references
     multivalued: true
     description: Keys of docs/_data/references/uk-regulations.yml.
-  aigf_name:
+  reference_entries:
+    multivalued: true
+    inlined_as_list: true
+    range: AigfLinkedEntry
+    description: Every citable item of every reference file.
+  successor:
+    range: AigfLinkedEntry
+    description: The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.
+  cites:
+    multivalued: true
+    range: AigfLinkedEntry
+    description: The reference entries a page cites, in the linked form of the catalogue.
+  category_not_listed:
+    multivalued: true
+    inlined_as_list: true
+    range: AigfCategoryDeparture
+    description: The use cases whose category FINOS's configuration does not list.
+  superseded_citations:
+    multivalued: true
+    inlined_as_list: true
+    range: AigfCitationDeparture
+    description: The pages that cite a superseded entry.
+  departing_page:
     required: true
+    range: AigfItem
+    description: The page that departs from FINOS's statement.
+  aigf_name:
     description: The name FINOS gives the element.
     slot_uri: ai_governance_framework:name
     aliases:
@@ -573,8 +701,11 @@ slots:
     description: The body that issued the entry.
   booklet_abbrev:
     description: The abbreviation of the FFIEC booklet the entry belongs to.
-  superseded_by:
+  aigf_superseded_by:
     description: The key of the entry in the same file that replaces this one in a newer edition.
+    slot_uri: ai_governance_framework:superseded_by
+    aliases:
+    - superseded_by
   reference_file:
     required: true
     description: The reference file's stem.
@@ -706,7 +837,7 @@ enums:
       Synthetic_Data: {}
       Privacy_Preserving: {}
 notes:
-- 'Adapted for LOKF by `lokf adapt`. re-rooted on lokf:Concept: AigfItem, AigfDataClassification; dropped
-  for LOKF''s: item_id; renamed, IRIs unchanged: version -> aigf_version, name -> aigf_name, url -> aigf_url,
-  source -> aigf_source, references -> aigf_references; folded into LOKF''s: title -> title, description
-  -> description.'
+- 'Adapted for LOKF by `lokf adapt`. re-rooted on lokf:Concept: AigfLinkedEntry, AigfItem, AigfDataClassification;
+  dropped for LOKF''s: item_id, entry_id; renamed, IRIs unchanged: version -> aigf_version, name -> aigf_name,
+  url -> aigf_url, source -> aigf_source, references -> aigf_references, superseded_by -> aigf_superseded_by;
+  folded into LOKF''s: title -> title, description -> description.'

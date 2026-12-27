@@ -117,3 +117,50 @@ def reference_file_faults(stem: str, reference: dict) -> list[str]:
                 f"{stem}: {key} is superseded by {successor}, which is not there"
             )
     return faults
+
+
+def linked_faults(linked: dict) -> list[str]:
+    """In the linked form, a page keeps a list of keys, cites an entry that is not
+    there or cites one twice, or an entry repeats, sits under another file's prefix,
+    or names a successor that is not there."""
+    faults = []
+    known = set()
+    for entry in linked.get("reference_entries") or []:
+        identifier = entry["entry_id"]
+        if identifier in known:
+            faults.append(f"{identifier}: repeated")
+        known.add(identifier)
+        prefix = "aigf_" + entry["reference_file"].replace("-", "_")
+        if identifier.split(":", 1)[0] != prefix:
+            faults.append(f"{identifier}: not under the prefix of its file")
+    for entry in linked.get("reference_entries") or []:
+        successor = entry.get("successor")
+        if successor is not None and successor not in known:
+            faults.append(f"{entry['entry_id']}: successor {successor} is not there")
+    for item in items(linked):
+        for key in item:
+            if key.endswith("_references"):
+                faults.append(f"{item['item_id']}: keeps the list {key}")
+        cites = item.get("cites") or []
+        if len(set(cites)) != len(cites):
+            faults.append(f"{item['item_id']}: cites repeats a value")
+        for target in cites:
+            if target not in known:
+                faults.append(f"{item['item_id']}: cites {target}")
+    return faults
+
+
+def superseded_citations(linked: dict) -> dict[str, list[str]]:
+    """Each page of the linked form that cites an entry with a successor, with
+    those entries."""
+    retired = {
+        entry["entry_id"]
+        for entry in linked.get("reference_entries") or []
+        if "successor" in entry
+    }
+    found = {}
+    for item in items(linked):
+        cited = [target for target in item.get("cites") or [] if target in retired]
+        if cited:
+            found[item["item_id"]] = cited
+    return found

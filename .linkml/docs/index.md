@@ -14,6 +14,12 @@ The catalogue:
 uv run linkml-validate -s src/ai_governance_framework/schema/ai_governance_framework.yaml -C AigfCatalogue src/ai_governance_framework/data/aigf-v3.yaml
 ```
 
+Its linked form, where a page names each reference entry by identifier:
+
+```bash
+uv run linkml-validate -s src/ai_governance_framework/schema/ai_governance_framework.yaml -C AigfLinkedCatalogue src/ai_governance_framework/data/aigf-v3.linked.yaml
+```
+
 One of FINOS's reference files, unchanged:
 
 ```bash

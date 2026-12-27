@@ -118,6 +118,49 @@
             "title": "AigfCatalogue",
             "type": "object"
         },
+        "AigfCategoryDeparture": {
+            "additionalProperties": false,
+            "description": "A use case whose category is one that usecase_categories in docs/_config.yml does not list.",
+            "properties": {
+                "category": {
+                    "$ref": "#/$defs/AigfUseCaseCategory",
+                    "description": "The category a use case is listed under."
+                },
+                "departing_page": {
+                    "description": "The page that departs from FINOS's statement.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "departing_page",
+                "category"
+            ],
+            "title": "AigfCategoryDeparture",
+            "type": "object"
+        },
+        "AigfCitationDeparture": {
+            "additionalProperties": false,
+            "description": "A page that cites entries marked superseded_by, which docs/_data/references/README.md says a page moves off.",
+            "properties": {
+                "cites": {
+                    "description": "The reference entries a page cites, in the linked form of the catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "departing_page": {
+                    "description": "The page that departs from FINOS's statement.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "departing_page",
+                "cites"
+            ],
+            "title": "AigfCitationDeparture",
+            "type": "object"
+        },
         "AigfDataClassification": {
             "additionalProperties": false,
             "description": "A class of financial data with its sensitivity and its handling, from docs/_data/data_classification.yml.",
@@ -213,6 +256,34 @@
             "title": "AigfDataHandling",
             "type": "string"
         },
+        "AigfDepartureList": {
+            "additionalProperties": false,
+            "description": "The places where FINOS's files break a statement of FINOS's own, at one commit.",
+            "properties": {
+                "category_not_listed": {
+                    "description": "The use cases whose category FINOS's configuration does not list.",
+                    "items": {
+                        "$ref": "#/$defs/AigfCategoryDeparture"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "superseded_citations": {
+                    "description": "The pages that cite a superseded entry.",
+                    "items": {
+                        "$ref": "#/$defs/AigfCitationDeparture"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "title": "AigfDepartureList",
+            "type": "object"
+        },
         "AigfDeploymentAxis": {
             "additionalProperties": false,
             "description": "One axis of the deployment model taxonomy in docs/_data/ai_deployment_model.yml.",
@@ -305,6 +376,16 @@
             "additionalProperties": false,
             "description": "A page of the framework that its front matter describes and that others cite by identifier.",
             "properties": {
+                "cites": {
+                    "description": "The reference entries a page cites, in the linked form of the catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "doc_status": {
                     "$ref": "#/$defs/AigfDocumentStatus",
                     "description": "How far the page has been approved."
@@ -352,6 +433,164 @@
             "title": "AigfLens",
             "type": "string"
         },
+        "AigfLinkedCatalogue": {
+            "additionalProperties": false,
+            "description": "One edition of the framework in its linked form, where each page names the reference entries it cites by identifier.",
+            "properties": {
+                "ai_deployment_model_taxonomy": {
+                    "description": "The axes docs/_data/ai_deployment_model.yml lists.",
+                    "items": {
+                        "$ref": "#/$defs/AigfDeploymentAxis"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "ai_use_cases": {
+                    "description": "The use case taxonomy docs/_data/ai_use_cases.yml lists.",
+                    "items": {
+                        "$ref": "#/$defs/AigfUseCaseDomain"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "cross_cutting_capabilities": {
+                    "description": "The capabilities docs/_data/ai_use_cases.yml lists apart from the taxonomy.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "financial_data_classification": {
+                    "description": "The classes of financial data docs/_data/data_classification.yml lists.",
+                    "items": {
+                        "$ref": "#/$defs/AigfDataClassification"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "mitigations": {
+                    "description": "The mitigations of the edition.",
+                    "items": {
+                        "$ref": "#/$defs/AigfMitigation"
+                    },
+                    "type": "array"
+                },
+                "reference_entries": {
+                    "description": "Every citable item of every reference file.",
+                    "items": {
+                        "$ref": "#/$defs/AigfLinkedEntry"
+                    },
+                    "type": "array"
+                },
+                "reference_indexes": {
+                    "description": "The keys of each reference file.",
+                    "items": {
+                        "$ref": "#/$defs/AigfReferenceIndex"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "reference_lenses": {
+                    "description": "The lenses docs/_config.yml configures.",
+                    "items": {
+                        "$ref": "#/$defs/AigfReferenceLens"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "release_date": {
+                    "description": "The edition's date, as docs/_config.yml writes it.",
+                    "format": "date",
+                    "type": "string"
+                },
+                "risks": {
+                    "description": "The risks of the edition.",
+                    "items": {
+                        "$ref": "#/$defs/AigfRisk"
+                    },
+                    "type": "array"
+                },
+                "source_commit": {
+                    "description": "The commit of FINOS's repository the catalogue was read from.",
+                    "pattern": "^[0-9a-f]{40}$",
+                    "type": "string"
+                },
+                "title": {
+                    "description": "The name FINOS gives the page, file or framework.",
+                    "type": "string"
+                },
+                "use_cases": {
+                    "description": "The worked use cases of the edition.",
+                    "items": {
+                        "$ref": "#/$defs/AigfUseCase"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "version": {
+                    "description": "The edition, as docs/_config.yml writes it.",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "reference_entries",
+                "title",
+                "version",
+                "release_date",
+                "source_commit",
+                "risks",
+                "mitigations"
+            ],
+            "title": "AigfLinkedCatalogue",
+            "type": "object"
+        },
+        "AigfLinkedEntry": {
+            "additionalProperties": false,
+            "description": "A citable item of a reference file, under an identifier that holds across the files.",
+            "properties": {
+                "entry_id": {
+                    "description": "The entry's identifier: the prefix of its reference file, a colon, and the key a page cites it by.",
+                    "type": "string"
+                },
+                "lens": {
+                    "$ref": "#/$defs/AigfLens",
+                    "description": "Which question a reference file answers for a page."
+                },
+                "reference_file": {
+                    "description": "The reference file's stem.",
+                    "type": "string"
+                },
+                "successor": {
+                    "description": "The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "entry_id",
+                "reference_file",
+                "lens"
+            ],
+            "title": "AigfLinkedEntry",
+            "type": "object"
+        },
         "AigfMitigation": {
             "additionalProperties": false,
             "description": "A mitigation the framework names, from a file under docs/_mitigations/.",
@@ -368,6 +607,16 @@
                 },
                 "canada_regulations_references": {
                     "description": "Keys of docs/_data/references/canada-regulations.yml.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "cites": {
+                    "description": "The reference entries a page cites, in the linked form of the catalogue.",
                     "items": {
                         "type": "string"
                     },
@@ -985,6 +1234,16 @@
                         "null"
                     ]
                 },
+                "cites": {
+                    "description": "The reference entries a page cites, in the linked form of the catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
                 "doc_status": {
                     "$ref": "#/$defs/AigfDocumentStatus",
                     "description": "How far the page has been approved."
@@ -1225,6 +1484,16 @@
                 "category": {
                     "$ref": "#/$defs/AigfUseCaseCategory",
                     "description": "The category a use case is listed under."
+                },
+                "cites": {
+                    "description": "The reference entries a page cites, in the linked form of the catalogue.",
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
                 },
                 "data_classifications": {
                     "description": "The data classifications a use case handles.",

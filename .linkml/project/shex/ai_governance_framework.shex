@@ -45,22 +45,46 @@ linkml:Jsonpath xsd:string
 
 linkml:Sparqlpath xsd:string
 
-<AigfCatalogue> CLOSED {
-    (  $<AigfCatalogue_tes> (  schema1:name @linkml:String ;
-          <version> @linkml:String ;
-          <release_date> @linkml:Date ;
-          <source_commit> @linkml:String ;
-          <reference_lenses> @<AigfReferenceLens> * ;
-          <reference_indexes> @<AigfReferenceIndex> * ;
-          <risks> @<AigfRisk> + ;
-          <mitigations> @<AigfMitigation> + ;
-          <use_cases> @<AigfUseCase> * ;
-          <financial_data_classification> @<AigfDataClassification> * ;
-          <ai_use_cases> @<AigfUseCaseDomain> * ;
-          <cross_cutting_capabilities> @linkml:String * ;
-          <ai_deployment_model_taxonomy> @<AigfDeploymentAxis> *
+<AigfCatalogue>  (
+    CLOSED {
+       (  $<AigfCatalogue_tes> (  schema1:name @linkml:String ;
+             <version> @linkml:String ;
+             <release_date> @linkml:Date ;
+             <source_commit> @linkml:String ;
+             <reference_lenses> @<AigfReferenceLens> * ;
+             <reference_indexes> @<AigfReferenceIndex> * ;
+             <risks> @<AigfRisk> + ;
+             <mitigations> @<AigfMitigation> + ;
+             <use_cases> @<AigfUseCase> * ;
+             <financial_data_classification> @<AigfDataClassification> * ;
+             <ai_use_cases> @<AigfUseCaseDomain> * ;
+             <cross_cutting_capabilities> @linkml:String * ;
+             <ai_deployment_model_taxonomy> @<AigfDeploymentAxis> *
+          ) ;
+          rdf:type [ <AigfCatalogue> ] ?
+       )
+    } OR @<AigfLinkedCatalogue>
+)
+
+<AigfCategoryDeparture> CLOSED {
+    (  $<AigfCategoryDeparture_tes> (  <departing_page> @<AigfUseCase> ;
+          <category> [ <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Customer_Experience_and_Engagement>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Risk_Management_and_Compliance>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Operations_and_Process_Optimization>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Trading_and_Investment>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Data_Intelligence_and_Analytics>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Fraud_Detection_and_Security>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfUseCaseCategory#Risk_and_Compliance> ]
        ) ;
-       rdf:type [ <AigfCatalogue> ] ?
+       rdf:type [ <AigfCategoryDeparture> ] ?
+    )
+}
+
+<AigfCitationDeparture> CLOSED {
+    (  $<AigfCitationDeparture_tes> (  <departing_page> @<AigfItem> ;
+          <cites> @<AigfLinkedEntry> +
+       ) ;
+       rdf:type [ <AigfCitationDeparture> ] ?
     )
 }
 
@@ -85,6 +109,14 @@ linkml:Sparqlpath xsd:string
           <data_types> @linkml:String *
        ) ;
        rdf:type [ <AigfDataClassificationUse> ] ?
+    )
+}
+
+<AigfDepartureList> CLOSED {
+    (  $<AigfDepartureList_tes> (  <category_not_listed> @<AigfCategoryDeparture> * ;
+          <superseded_citations> @<AigfCitationDeparture> *
+       ) ;
+       rdf:type [ <AigfDepartureList> ] ?
     )
 }
 
@@ -125,9 +157,30 @@ linkml:Sparqlpath xsd:string
              <https://w3id.org/lmodel/ai-governance-framework/AigfDocumentStatus#Draft>
              <https://w3id.org/lmodel/ai-governance-framework/AigfDocumentStatus#Working-Group-Approved>
              <https://w3id.org/lmodel/ai-governance-framework/AigfDocumentStatus#Approved-Specification> ] ;
-          <source_file> @linkml:String
+          <source_file> @linkml:String ;
+          <cites> @<AigfLinkedEntry> *
        ) ;
        rdf:type [ <AigfItem> ]
+    )
+}
+
+<AigfLinkedCatalogue> CLOSED {
+    (  $<AigfLinkedCatalogue_tes> (  &<AigfCatalogue_tes> ;
+          rdf:type [ <AigfCatalogue> ] ? ;
+          <reference_entries> @<AigfLinkedEntry> +
+       ) ;
+       rdf:type [ <AigfLinkedCatalogue> ] ?
+    )
+}
+
+<AigfLinkedEntry> CLOSED {
+    (  $<AigfLinkedEntry_tes> (  <reference_file> @linkml:String ;
+          <lens> [ <https://w3id.org/lmodel/ai-governance-framework/AigfLens#threat>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfLens#obligation>
+             <https://w3id.org/lmodel/ai-governance-framework/AigfLens#control> ] ;
+          <successor> @<AigfLinkedEntry> ?
+       ) ;
+       rdf:type [ <AigfLinkedEntry> ]
     )
 }
 

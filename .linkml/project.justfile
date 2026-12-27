@@ -16,6 +16,16 @@ build-catalogue:
 check-catalogue:
   uv run python scripts/build_catalogue.py --check
 
+# Write src/ai_governance_framework/data/aigf-v3.linked.yaml, the catalogue with each citation as an identifier
+[group('model development')]
+build-linked-catalogue:
+  uv run python scripts/build_linked_catalogue.py
+
+# Fail when the linked form differs from what FINOS's files give
+[group('model development')]
+check-linked-catalogue:
+  uv run python scripts/build_linked_catalogue.py --check
+
 # Write one SSSOM set for each of FINOS's reference files
 [group('model development')]
 build-mappings:
@@ -26,6 +36,11 @@ build-mappings:
 check-mappings:
   uv run python scripts/build_sssom_mappings.py --check
 
+# Print the catalogue as RDF Turtle, with each page under the schema's namespace (FORM=--linked for the linked form)
+[group('model development')]
+catalogue-rdf FORM="":
+  @uv run python scripts/catalogue_rdf.py {{FORM}}
+
 # ============ Knowledge bundle: the adapted domain schema ============
 
 # `../.lokf/schema/ai-governance-framework.yaml` is the copy `lokf adapt` writes from the
@@ -35,7 +50,7 @@ check-mappings:
 # another, such as a checkout:
 # LOKF_CMD="uv run --project ../../lokf lokf" just lokf-adapt
 lokf_cmd := env_var_or_default("LOKF_CMD", "uv run --project ../.lokf lokf")
-lokf_adapt_roots := "--root AigfItem --root AigfDataClassification --prefix aigf"
+lokf_adapt_roots := "--root AigfItem --root AigfDataClassification --root AigfLinkedEntry --prefix aigf"
 
 # Rewrite ../.lokf/schema/ai-governance-framework.yaml from the schema (run after every schema change)
 [group('knowledge bundle')]
