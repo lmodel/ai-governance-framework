@@ -1,0 +1,4 @@
+entry_id: aigf_owasp_llm:llm01-2025
+reference_file: owasp-llm
+lens: threat
+successor: aigf_owasp_llm:llm01-2026

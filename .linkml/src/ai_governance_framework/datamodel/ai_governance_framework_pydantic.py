@@ -83,7 +83,14 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
                   'key under aliases. scripts/build_catalogue.py renames by that '
                   "list and adds item_id and source_file, which FINOS's file name "
                   'states, and tests/test_upstream_tree.py shows that the renaming '
-                  'is one to one. A reference file needs no renaming.'],
+                  'is one to one. A reference file needs no renaming.',
+                  "The catalogue has two forms. The first keeps FINOS's keys: a "
+                  'page cites an entry by its key, in one list for each reference '
+                  'file. The linked form, AigfLinkedCatalogue, gives each entry an '
+                  'identifier that holds across the files, made of a prefix for '
+                  "the file and the entry's key, and a page names those in one "
+                  'list, cites. scripts/build_linked_catalogue.py writes it from '
+                  'the first form, and the SSSOM sets bind the same prefixes.'],
      'default_prefix': 'ai_governance_framework',
      'default_range': 'string',
      'description': 'A LinkML model of the FINOS AI Governance Framework: its '
@@ -97,6 +104,32 @@ linkml_meta = LinkMLMeta({'annotations': {'upstream_commit': {'tag': 'upstream_c
      'name': 'ai_governance_framework',
      'prefixes': {'ai_governance_framework': {'prefix_prefix': 'ai_governance_framework',
                                               'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/'},
+                  'aigf_atr': {'prefix_prefix': 'aigf_atr',
+                               'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/atr/'},
+                  'aigf_canada_regulations': {'prefix_prefix': 'aigf_canada_regulations',
+                                              'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/canada-regulations/'},
+                  'aigf_eu_ai_act': {'prefix_prefix': 'aigf_eu_ai_act',
+                                     'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/eu-ai-act/'},
+                  'aigf_ffiec_itbooklets': {'prefix_prefix': 'aigf_ffiec_itbooklets',
+                                            'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/ffiec-itbooklets/'},
+                  'aigf_iosco_supervisory_toolkit': {'prefix_prefix': 'aigf_iosco_supervisory_toolkit',
+                                                     'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/iosco-supervisory-toolkit/'},
+                  'aigf_iso_42001': {'prefix_prefix': 'aigf_iso_42001',
+                                     'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/iso-42001/'},
+                  'aigf_nist_ai_600_1': {'prefix_prefix': 'aigf_nist_ai_600_1',
+                                         'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/nist-ai-600-1/'},
+                  'aigf_nist_sp_800_53r5': {'prefix_prefix': 'aigf_nist_sp_800_53r5',
+                                            'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/nist-sp-800-53r5/'},
+                  'aigf_owasp_asi': {'prefix_prefix': 'aigf_owasp_asi',
+                                     'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/owasp-asi/'},
+                  'aigf_owasp_llm': {'prefix_prefix': 'aigf_owasp_llm',
+                                     'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/owasp-llm/'},
+                  'aigf_owasp_ml': {'prefix_prefix': 'aigf_owasp_ml',
+                                    'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/owasp-ml/'},
+                  'aigf_sr11_7': {'prefix_prefix': 'aigf_sr11_7',
+                                  'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/sr11-7/'},
+                  'aigf_uk_regulations': {'prefix_prefix': 'aigf_uk_regulations',
+                                          'prefix_reference': 'https://w3id.org/lmodel/ai-governance-framework/references/uk-regulations/'},
                   'airo': {'prefix_prefix': 'airo',
                            'prefix_reference': 'https://w3id.org/airo#'},
                   'linkml': {'prefix_prefix': 'linkml',
@@ -286,6 +319,67 @@ class AigfCatalogue(ConfiguredBaseModel):
         return v
 
 
+class AigfLinkedCatalogue(AigfCatalogue):
+    """
+    One edition of the framework in its linked form, where each page names the reference entries it cites by identifier.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'comments': ['A page here carries cites and none of the lists of '
+                      'AigfReferenceCitations, and reference_entries stands in place '
+                      'of reference_indexes. Like the first form, it names each entry '
+                      "by key and leaves the titles in FINOS's files."],
+         'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'reference_entries': {'name': 'reference_entries',
+                                              'required': True}}})
+
+    reference_entries: list[AigfLinkedEntry] = Field(default=..., description="""Every citable item of every reference file.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedCatalogue']} })
+    title: str = Field(default=..., description="""The name FINOS gives the page, file or framework.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue',
+                       'AigfItem',
+                       'AigfReferenceFile',
+                       'AigfReferenceEntry'],
+         'slot_uri': 'schema:name'} })
+    version: str = Field(default=..., description="""The edition, as docs/_config.yml writes it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    release_date: date = Field(default=..., description="""The edition's date, as docs/_config.yml writes it.""", json_schema_extra = { "linkml_meta": {'aliases': ['release-date'], 'domain_of': ['AigfCatalogue']} })
+    source_commit: str = Field(default=..., description="""The commit of FINOS's repository the catalogue was read from.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    reference_lenses: Optional[list[AigfReferenceLens]] = Field(default=None, description="""The lenses docs/_config.yml configures.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    reference_indexes: Optional[list[AigfReferenceIndex]] = Field(default=None, description="""The keys of each reference file.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    risks: list[AigfRisk] = Field(default=..., description="""The risks of the edition.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    mitigations: list[AigfMitigation] = Field(default=..., description="""The mitigations of the edition.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    use_cases: Optional[list[AigfUseCase]] = Field(default=None, description="""The worked use cases of the edition.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    financial_data_classification: Optional[list[AigfDataClassification]] = Field(default=None, description="""The classes of financial data docs/_data/data_classification.yml lists.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    ai_use_cases: Optional[list[AigfUseCaseDomain]] = Field(default=None, description="""The use case taxonomy docs/_data/ai_use_cases.yml lists.""", json_schema_extra = { "linkml_meta": {'aliases': ['AI_use_cases'], 'domain_of': ['AigfCatalogue']} })
+    cross_cutting_capabilities: Optional[list[str]] = Field(default=None, description="""The capabilities docs/_data/ai_use_cases.yml lists apart from the taxonomy.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+    ai_deployment_model_taxonomy: Optional[list[AigfDeploymentAxis]] = Field(default=None, description="""The axes docs/_data/ai_deployment_model.yml lists.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfCatalogue']} })
+
+    @field_validator('source_commit')
+    def pattern_source_commit(cls, v):
+        pattern=re.compile(r"^[0-9a-f]{40}$")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid source_commit format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid source_commit format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+
+class AigfLinkedEntry(ConfiguredBaseModel):
+    """
+    A citable item of a reference file, under an identifier that holds across the files.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
+         'slot_usage': {'lens': {'name': 'lens', 'required': True}}})
+
+    entry_id: str = Field(default=..., description="""The entry's identifier: the prefix of its reference file, a colon, and the key a page cites it by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry']} })
+    reference_file: str = Field(default=..., description="""The reference file's stem.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry', 'AigfReferenceIndex']} })
+    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry',
+                       'AigfReferenceLens',
+                       'AigfReferenceFile',
+                       'AigfReferenceIndex']} })
+    successor: Optional[str] = Field(default=None, description="""The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry']} })
+
+
 class AigfItem(ConfiguredBaseModel):
     """
     A page of the framework that its front matter describes and that others cite by identifier.
@@ -304,6 +398,7 @@ class AigfItem(ConfiguredBaseModel):
     layout: str = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
 
 
 class AigfReferenceCitations(ConfiguredBaseModel):
@@ -393,6 +488,7 @@ class AigfRisk(AigfReferenceCitations, AigfItem):
     layout: Literal["risk"] = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem'], 'equals_string': 'risk'} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
 
     @field_validator('item_id')
     def pattern_item_id(cls, v):
@@ -479,6 +575,7 @@ class AigfMitigation(AigfReferenceCitations, AigfItem):
     layout: Literal["mitigation"] = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem'], 'equals_string': 'mitigation'} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
 
     @field_validator('item_id')
     def pattern_item_id(cls, v):
@@ -575,6 +672,7 @@ class AigfUseCase(AigfReferenceCitations, AigfItem):
     layout: Literal["usecase"] = Field(default=..., description="""The Jekyll layout that renders the page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem'], 'equals_string': 'usecase'} })
     doc_status: AigfDocumentStatus = Field(default=..., description="""How far the page has been approved.""", json_schema_extra = { "linkml_meta": {'aliases': ['doc-status'], 'domain_of': ['AigfItem']} })
     source_file: str = Field(default=..., description="""The path of the page in FINOS's repository.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
+    cites: Optional[list[str]] = Field(default=None, description="""The reference entries a page cites, in the linked form of the catalogue.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfItem']} })
 
     @field_validator('item_id')
     def pattern_item_id(cls, v):
@@ -731,7 +829,10 @@ class AigfReferenceLens(ConfiguredBaseModel):
                         'lens': {'name': 'lens', 'required': True},
                         'question': {'name': 'question', 'required': True}}})
 
-    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceLens', 'AigfReferenceFile', 'AigfReferenceIndex']} })
+    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry',
+                       'AigfReferenceLens',
+                       'AigfReferenceFile',
+                       'AigfReferenceIndex']} })
     label: str = Field(default=..., description="""The lens's display name.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceLens']} })
     question: str = Field(default=..., description="""The question the lens answers.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceLens']} })
     icon: Optional[str] = Field(default=None, description="""The Bootstrap Icons class the site shows beside the lens.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceLens']} })
@@ -764,7 +865,10 @@ class AigfReferenceFile(ConfiguredBaseModel):
                        'AigfDeploymentOption'],
          'slot_uri': 'schema:description'} })
     source_url: Optional[str] = Field(default=None, description="""The address the file was generated from, or a canonical index page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceFile']} })
-    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceLens', 'AigfReferenceFile', 'AigfReferenceIndex']} })
+    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry',
+                       'AigfReferenceLens',
+                       'AigfReferenceFile',
+                       'AigfReferenceIndex']} })
     entries: dict[str, AigfReferenceEntry] = Field(default=..., description="""The file's citable items, keyed by the key a page cites them by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceFile']} })
 
 
@@ -816,8 +920,11 @@ class AigfReferenceIndex(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/lmodel/ai-governance-framework',
          'slot_usage': {'lens': {'name': 'lens', 'required': True}}})
 
-    reference_file: str = Field(default=..., description="""The reference file's stem.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceIndex']} })
-    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceLens', 'AigfReferenceFile', 'AigfReferenceIndex']} })
+    reference_file: str = Field(default=..., description="""The reference file's stem.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry', 'AigfReferenceIndex']} })
+    lens: AigfLens = Field(default=..., description="""Which question a reference file answers for a page.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfLinkedEntry',
+                       'AigfReferenceLens',
+                       'AigfReferenceFile',
+                       'AigfReferenceIndex']} })
     entry_keys: Optional[list[str]] = Field(default=None, description="""The keys the reference file holds.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AigfReferenceIndex']} })
 
 
@@ -901,6 +1008,8 @@ class AigfDeploymentOption(ConfiguredBaseModel):
 # Model rebuild
 # see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
 AigfCatalogue.model_rebuild()
+AigfLinkedCatalogue.model_rebuild()
+AigfLinkedEntry.model_rebuild()
 AigfItem.model_rebuild()
 AigfReferenceCitations.model_rebuild()
 AigfRisk.model_rebuild()

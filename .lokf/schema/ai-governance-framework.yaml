@@ -31,8 +31,26 @@ comments:
   that differs from FINOS's key lists that key under aliases. scripts/build_catalogue.py renames by that
   list and adds item_id and source_file, which FINOS's file name states, and tests/test_upstream_tree.py
   shows that the renaming is one to one. A reference file needs no renaming.
+- 'The catalogue has two forms. The first keeps FINOS''s keys: a page cites an entry by its key, in one
+  list for each reference file. The linked form, AigfLinkedCatalogue, gives each entry an identifier that
+  holds across the files, made of a prefix for the file and the entry''s key, and a page names those in
+  one list, cites. scripts/build_linked_catalogue.py writes it from the first form, and the SSSOM sets
+  bind the same prefixes.'
 prefixes:
   ai_governance_framework: https://w3id.org/lmodel/ai-governance-framework/
+  aigf_atr: https://w3id.org/lmodel/ai-governance-framework/references/atr/
+  aigf_canada_regulations: https://w3id.org/lmodel/ai-governance-framework/references/canada-regulations/
+  aigf_eu_ai_act: https://w3id.org/lmodel/ai-governance-framework/references/eu-ai-act/
+  aigf_ffiec_itbooklets: https://w3id.org/lmodel/ai-governance-framework/references/ffiec-itbooklets/
+  aigf_iosco_supervisory_toolkit: https://w3id.org/lmodel/ai-governance-framework/references/iosco-supervisory-toolkit/
+  aigf_iso_42001: https://w3id.org/lmodel/ai-governance-framework/references/iso-42001/
+  aigf_nist_ai_600_1: https://w3id.org/lmodel/ai-governance-framework/references/nist-ai-600-1/
+  aigf_nist_sp_800_53r5: https://w3id.org/lmodel/ai-governance-framework/references/nist-sp-800-53r5/
+  aigf_owasp_asi: https://w3id.org/lmodel/ai-governance-framework/references/owasp-asi/
+  aigf_owasp_llm: https://w3id.org/lmodel/ai-governance-framework/references/owasp-llm/
+  aigf_owasp_ml: https://w3id.org/lmodel/ai-governance-framework/references/owasp-ml/
+  aigf_sr11_7: https://w3id.org/lmodel/ai-governance-framework/references/sr11-7/
+  aigf_uk_regulations: https://w3id.org/lmodel/ai-governance-framework/references/uk-regulations/
   airo: https://w3id.org/airo#
   linkml: https://w3id.org/linkml/
   nexus: https://w3id.org/ai-atlas-nexus/
@@ -78,6 +96,30 @@ classes:
         required: true
       mitigations:
         required: true
+  AigfLinkedCatalogue:
+    is_a: AigfCatalogue
+    description: One edition of the framework in its linked form, where each page names the reference
+      entries it cites by identifier.
+    comments:
+    - A page here carries cites and none of the lists of AigfReferenceCitations, and reference_entries
+      stands in place of reference_indexes. Like the first form, it names each entry by key and leaves
+      the titles in FINOS's files.
+    slots:
+    - reference_entries
+    slot_usage:
+      reference_entries:
+        required: true
+  AigfLinkedEntry:
+    description: A citable item of a reference file, under an identifier that holds across the files.
+    slots:
+    - id
+    - reference_file
+    - lens
+    - successor
+    slot_usage:
+      lens:
+        required: true
+    is_a: Concept
   AigfItem:
     abstract: true
     description: A page of the framework that its front matter describes and that others cite by identifier.
@@ -88,6 +130,7 @@ classes:
     - layout
     - doc_status
     - source_file
+    - cites
     slot_usage:
       title:
         required: true
@@ -545,6 +588,18 @@ slots:
     - uk-regulations_references
     multivalued: true
     description: Keys of docs/_data/references/uk-regulations.yml.
+  reference_entries:
+    multivalued: true
+    inlined_as_list: true
+    range: AigfLinkedEntry
+    description: Every citable item of every reference file.
+  successor:
+    range: AigfLinkedEntry
+    description: The entry that replaces this one in a newer edition, which FINOS writes as superseded_by.
+  cites:
+    multivalued: true
+    range: AigfLinkedEntry
+    description: The reference entries a page cites, in the linked form of the catalogue.
   aigf_name:
     description: The name FINOS gives the element.
     slot_uri: ai_governance_framework:name
@@ -742,7 +797,7 @@ enums:
       Synthetic_Data: {}
       Privacy_Preserving: {}
 notes:
-- 'Adapted for LOKF by `lokf adapt`. re-rooted on lokf:Concept: AigfItem, AigfDataClassification; dropped
-  for LOKF''s: item_id; renamed, IRIs unchanged: version -> aigf_version, name -> aigf_name, url -> aigf_url,
-  source -> aigf_source, references -> aigf_references, superseded_by -> aigf_superseded_by; folded into
-  LOKF''s: title -> title, description -> description.'
+- 'Adapted for LOKF by `lokf adapt`. re-rooted on lokf:Concept: AigfLinkedEntry, AigfItem, AigfDataClassification;
+  dropped for LOKF''s: item_id, entry_id; renamed, IRIs unchanged: version -> aigf_version, name -> aigf_name,
+  url -> aigf_url, source -> aigf_source, references -> aigf_references, superseded_by -> aigf_superseded_by;
+  folded into LOKF''s: title -> title, description -> description.'

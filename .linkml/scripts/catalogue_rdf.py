@@ -6,13 +6,18 @@ A page's identifier, such as ri-1, is a plain key and no CURIE, so
 the schema's own namespace as the base, and ri-1 becomes
 https://w3id.org/lmodel/ai-governance-framework/ri-1.
 
+With --linked it writes the linked form, where a page's citations are nodes too:
+each is the entry's identifier under the namespace of its reference file.
+
 Usage::
 
     python scripts/catalogue_rdf.py > aigf.ttl
+    python scripts/catalogue_rdf.py --linked > aigf.linked.ttl
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -32,11 +37,13 @@ def namespace(view: SchemaView) -> str:
     return view.schema.prefixes[view.schema.default_prefix].prefix_reference
 
 
-def graph() -> Graph:
-    """The catalogue of the schema's edition as an RDF graph."""
+def graph(linked: bool = False) -> Graph:
+    """The catalogue of the schema's edition, or its linked form, as an RDF graph."""
     view = SchemaView(str(SCHEMA))
-    path = PACKAGE / "data" / f"aigf-{view.schema.version}.yaml"
-    catalogue = yaml_loader.load(str(path), target_class=model.AigfCatalogue)
+    form = ".linked" if linked else ""
+    path = PACKAGE / "data" / f"aigf-{view.schema.version}{form}.yaml"
+    root = model.AigfLinkedCatalogue if linked else model.AigfCatalogue
+    catalogue = yaml_loader.load(str(path), target_class=root)
     base = namespace(view)
     dumped = rdflib_dumper.as_rdf_graph(
         catalogue, schemaview=view, prefix_map={"@base": base}
@@ -46,13 +53,21 @@ def graph() -> Graph:
     result = Graph(base=base, bind_namespaces="none")
     result.bind("schema", "http://schema.org/")
     result.bind("xsd", "http://www.w3.org/2001/XMLSchema#")
+    for prefix, binding in view.schema.prefixes.items():
+        if prefix.startswith("aigf_"):
+            result.bind(prefix, binding.prefix_reference)
     for triple in dumped:
         result.add(triple)
     return result
 
 
-def main() -> int:
-    sys.stdout.write(graph().serialize(format="turtle"))
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument(
+        "--linked", action="store_true", help="Write the linked form of the catalogue"
+    )
+    args = parser.parse_args(argv)
+    sys.stdout.write(graph(args.linked).serialize(format="turtle"))
     return 0
 
 

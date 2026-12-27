@@ -23,6 +23,11 @@ comments:
   key under aliases. scripts/build_catalogue.py renames by that list and adds item_id
   and source_file, which FINOS's file name states, and tests/test_upstream_tree.py
   shows that the renaming is one to one. A reference file needs no renaming.
+- 'The catalogue has two forms. The first keeps FINOS''s keys: a page cites an entry
+  by its key, in one list for each reference file. The linked form, AigfLinkedCatalogue,
+  gives each entry an identifier that holds across the files, made of a prefix for
+  the file and the entry''s key, and a page names those in one list, cites. scripts/build_linked_catalogue.py
+  writes it from the first form, and the SSSOM sets bind the same prefixes.'
 source: https://github.com/finos/ai-governance-framework/tree/55234c4c9f438cd1a4f0119670ebefc19a73003f
 see_also:
 - https://lmodel.github.io/ai-governance-framework
@@ -42,6 +47,45 @@ prefixes:
   ai_governance_framework:
     prefix_prefix: ai_governance_framework
     prefix_reference: https://w3id.org/lmodel/ai-governance-framework/
+  aigf_atr:
+    prefix_prefix: aigf_atr
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/atr/
+  aigf_canada_regulations:
+    prefix_prefix: aigf_canada_regulations
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/canada-regulations/
+  aigf_eu_ai_act:
+    prefix_prefix: aigf_eu_ai_act
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/eu-ai-act/
+  aigf_ffiec_itbooklets:
+    prefix_prefix: aigf_ffiec_itbooklets
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/ffiec-itbooklets/
+  aigf_iosco_supervisory_toolkit:
+    prefix_prefix: aigf_iosco_supervisory_toolkit
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/iosco-supervisory-toolkit/
+  aigf_iso_42001:
+    prefix_prefix: aigf_iso_42001
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/iso-42001/
+  aigf_nist_ai_600_1:
+    prefix_prefix: aigf_nist_ai_600_1
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/nist-ai-600-1/
+  aigf_nist_sp_800_53r5:
+    prefix_prefix: aigf_nist_sp_800_53r5
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/nist-sp-800-53r5/
+  aigf_owasp_asi:
+    prefix_prefix: aigf_owasp_asi
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/owasp-asi/
+  aigf_owasp_llm:
+    prefix_prefix: aigf_owasp_llm
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/owasp-llm/
+  aigf_owasp_ml:
+    prefix_prefix: aigf_owasp_ml
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/owasp-ml/
+  aigf_sr11_7:
+    prefix_prefix: aigf_sr11_7
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/sr11-7/
+  aigf_uk_regulations:
+    prefix_prefix: aigf_uk_regulations
+    prefix_reference: https://w3id.org/lmodel/ai-governance-framework/references/uk-regulations/
   airo:
     prefix_prefix: airo
     prefix_reference: https://w3id.org/airo#
@@ -1124,6 +1168,54 @@ slots:
     - AigfReferenceCitations
     range: string
     multivalued: true
+  reference_entries:
+    name: reference_entries
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/reference_entries
+    description: Every citable item of every reference file.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    slot_uri: ai_governance_framework:reference_entries
+    owner: AigfLinkedCatalogue
+    domain_of:
+    - AigfLinkedCatalogue
+    range: AigfLinkedEntry
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  entry_id:
+    name: entry_id
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/entry_id
+    description: 'The entry''s identifier: the prefix of its reference file, a colon,
+      and the key a page cites it by.'
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    slot_uri: ai_governance_framework:entry_id
+    identifier: true
+    owner: AigfLinkedEntry
+    domain_of:
+    - AigfLinkedEntry
+    range: uriorcurie
+    required: true
+  successor:
+    name: successor
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/successor
+    description: The entry that replaces this one in a newer edition, which FINOS
+      writes as superseded_by.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    slot_uri: ai_governance_framework:successor
+    owner: AigfLinkedEntry
+    domain_of:
+    - AigfLinkedEntry
+    range: AigfLinkedEntry
+  cites:
+    name: cites
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/cites
+    description: The reference entries a page cites, in the linked form of the catalogue.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    slot_uri: ai_governance_framework:cites
+    owner: AigfItem
+    domain_of:
+    - AigfItem
+    range: AigfLinkedEntry
+    multivalued: true
   name:
     name: name
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/name
@@ -1237,6 +1329,7 @@ slots:
     slot_uri: ai_governance_framework:lens
     owner: AigfReferenceIndex
     domain_of:
+    - AigfLinkedEntry
     - AigfReferenceLens
     - AigfReferenceFile
     - AigfReferenceIndex
@@ -1355,6 +1448,7 @@ slots:
     slot_uri: ai_governance_framework:reference_file
     owner: AigfReferenceIndex
     domain_of:
+    - AigfLinkedEntry
     - AigfReferenceIndex
     range: string
     required: true
@@ -1513,6 +1607,41 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: true
+  AigfLinkedCatalogue_reference_entries:
+    name: AigfLinkedCatalogue_reference_entries
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/reference_entries
+    description: Every citable item of every reference file.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: reference_entries
+    domain: AigfLinkedCatalogue
+    slot_uri: ai_governance_framework:reference_entries
+    alias: reference_entries
+    owner: AigfLinkedCatalogue
+    domain_of:
+    - AigfLinkedCatalogue
+    is_usage_slot: true
+    usage_slot_name: reference_entries
+    range: AigfLinkedEntry
+    required: true
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  AigfLinkedEntry_lens:
+    name: AigfLinkedEntry_lens
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/lens
+    description: Which question a reference file answers for a page.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: lens
+    domain: AigfLinkedEntry
+    slot_uri: ai_governance_framework:lens
+    alias: lens
+    owner: AigfLinkedEntry
+    domain_of:
+    - AigfLinkedEntry
+    is_usage_slot: true
+    usage_slot_name: lens
+    range: AigfLens
+    required: true
   AigfItem_title:
     name: AigfItem_title
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/title
@@ -2086,6 +2215,53 @@ classes:
         required: true
     class_uri: ai_governance_framework:AigfCatalogue
     tree_root: true
+  AigfLinkedCatalogue:
+    name: AigfLinkedCatalogue
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/AigfLinkedCatalogue
+    description: One edition of the framework in its linked form, where each page
+      names the reference entries it cites by identifier.
+    comments:
+    - A page here carries cites and none of the lists of AigfReferenceCitations, and
+      reference_entries stands in place of reference_indexes. Like the first form,
+      it names each entry by key and leaves the titles in FINOS's files.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    is_a: AigfCatalogue
+    slots:
+    - AigfCatalogue_title
+    - AigfCatalogue_version
+    - AigfCatalogue_release_date
+    - AigfCatalogue_source_commit
+    - reference_lenses
+    - reference_indexes
+    - AigfCatalogue_risks
+    - AigfCatalogue_mitigations
+    - use_cases
+    - financial_data_classification
+    - ai_use_cases
+    - cross_cutting_capabilities
+    - ai_deployment_model_taxonomy
+    - AigfLinkedCatalogue_reference_entries
+    slot_usage:
+      reference_entries:
+        name: reference_entries
+        required: true
+    class_uri: ai_governance_framework:AigfLinkedCatalogue
+  AigfLinkedEntry:
+    name: AigfLinkedEntry
+    definition_uri: https://w3id.org/lmodel/ai-governance-framework/AigfLinkedEntry
+    description: A citable item of a reference file, under an identifier that holds
+      across the files.
+    from_schema: https://w3id.org/lmodel/ai-governance-framework
+    slots:
+    - entry_id
+    - reference_file
+    - AigfLinkedEntry_lens
+    - successor
+    slot_usage:
+      lens:
+        name: lens
+        required: true
+    class_uri: ai_governance_framework:AigfLinkedEntry
   AigfItem:
     name: AigfItem
     definition_uri: https://w3id.org/lmodel/ai-governance-framework/AigfItem
@@ -2100,6 +2276,7 @@ classes:
     - layout
     - doc_status
     - source_file
+    - cites
     slot_usage:
       title:
         name: title
@@ -2141,6 +2318,7 @@ classes:
     - sequence
     - AigfItem_title
     - doc_status
+    - cites
     - risk_type
     - risk_domain
     - related_risks
@@ -2190,6 +2368,7 @@ classes:
     - sequence
     - AigfItem_title
     - doc_status
+    - cites
     - mitigation_type
     - mitigation_domain
     - mitigates
@@ -2234,6 +2413,7 @@ classes:
     - sequence
     - AigfItem_title
     - doc_status
+    - cites
     - category
     - AigfUseCase_description
     - end_user
@@ -2488,6 +2668,6 @@ classes:
     class_uri: ai_governance_framework:AigfDeploymentOption
 metamodel_version: 1.12.0
 source_file: ai_governance_framework.yaml
-source_file_date: '2026-12-27T19:53:53'
-source_file_size: 23215
+source_file_date: '2026-12-27T20:01:55'
+source_file_size: 26395
 

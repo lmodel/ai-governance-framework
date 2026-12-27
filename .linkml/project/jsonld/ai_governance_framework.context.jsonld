@@ -2,6 +2,19 @@
    "@context": {
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "ai_governance_framework": "https://w3id.org/lmodel/ai-governance-framework/",
+      "aigf_atr": "https://w3id.org/lmodel/ai-governance-framework/references/atr/",
+      "aigf_canada_regulations": "https://w3id.org/lmodel/ai-governance-framework/references/canada-regulations/",
+      "aigf_eu_ai_act": "https://w3id.org/lmodel/ai-governance-framework/references/eu-ai-act/",
+      "aigf_ffiec_itbooklets": "https://w3id.org/lmodel/ai-governance-framework/references/ffiec-itbooklets/",
+      "aigf_iosco_supervisory_toolkit": "https://w3id.org/lmodel/ai-governance-framework/references/iosco-supervisory-toolkit/",
+      "aigf_iso_42001": "https://w3id.org/lmodel/ai-governance-framework/references/iso-42001/",
+      "aigf_nist_ai_600_1": "https://w3id.org/lmodel/ai-governance-framework/references/nist-ai-600-1/",
+      "aigf_nist_sp_800_53r5": "https://w3id.org/lmodel/ai-governance-framework/references/nist-sp-800-53r5/",
+      "aigf_owasp_asi": "https://w3id.org/lmodel/ai-governance-framework/references/owasp-asi/",
+      "aigf_owasp_llm": "https://w3id.org/lmodel/ai-governance-framework/references/owasp-llm/",
+      "aigf_owasp_ml": "https://w3id.org/lmodel/ai-governance-framework/references/owasp-ml/",
+      "aigf_sr11_7": "https://w3id.org/lmodel/ai-governance-framework/references/sr11-7/",
+      "aigf_uk_regulations": "https://w3id.org/lmodel/ai-governance-framework/references/uk-regulations/",
       "airo": "https://w3id.org/airo#",
       "linkml": "https://w3id.org/linkml/",
       "nexus": "https://w3id.org/ai-atlas-nexus/",
@@ -38,6 +51,10 @@
             "meaning": "@id"
          },
          "@id": "category"
+      },
+      "cites": {
+         "@type": "@id",
+         "@id": "cites"
       },
       "color": {
          "@id": "color"
@@ -78,6 +95,7 @@
          "@type": "@id",
          "@id": "entries"
       },
+      "entry_id": "@id",
       "entry_keys": {
          "@id": "entry_keys"
       },
@@ -176,6 +194,10 @@
       "question": {
          "@id": "question"
       },
+      "reference_entries": {
+         "@type": "@id",
+         "@id": "reference_entries"
+      },
       "reference_file": {
          "@id": "reference_file"
       },
@@ -263,6 +285,10 @@
       "storage_location": {
          "@id": "storage_location"
       },
+      "successor": {
+         "@type": "@id",
+         "@id": "successor"
+      },
       "superseded_by": {
          "@id": "superseded_by"
       },
@@ -309,6 +335,12 @@
       },
       "AigfItem": {
          "@id": "AigfItem"
+      },
+      "AigfLinkedCatalogue": {
+         "@id": "AigfLinkedCatalogue"
+      },
+      "AigfLinkedEntry": {
+         "@id": "AigfLinkedEntry"
       },
       "AigfMitigation": {
          "@id": "AigfMitigation"

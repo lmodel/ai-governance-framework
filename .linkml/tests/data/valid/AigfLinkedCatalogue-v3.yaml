@@ -1,0 +1,34 @@
+title: FINOS AI Readiness - AI Governance Framework
+version: v3
+release_date: '2026-10-26'
+source_commit: 67b8c3257695d5ede09d262798bf28a0e58d4740
+reference_entries:
+  - entry_id: aigf_owasp_llm:llm01-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm01-2026
+  - entry_id: aigf_owasp_llm:llm01-2026
+    reference_file: owasp-llm
+    lens: threat
+risks:
+  - item_id: ri-10
+    source_file: docs/_risks/ri-10_prompt-injection.md
+    sequence: 10
+    title: Prompt Injection
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: inputs
+    cites:
+      - aigf_owasp_llm:llm01-2026
+mitigations:
+  - item_id: mi-10
+    source_file: docs/_mitigations/mi-10_ai-model-version-pinning.md
+    sequence: 10
+    title: AI Model Version Pinning
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: sourcing
+    mitigates:
+      - ri-10

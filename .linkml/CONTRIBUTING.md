@@ -10,7 +10,7 @@ A LinkML schema of the AI Governance Framework that FINOS publishes, in a fork o
 | --- | --- |
 | `.linkml/src/ai_governance_framework/schema/` | The LinkML schema. Edit it. |
 | `.linkml/src/ai_governance_framework/datamodel/`, `.linkml/project/`, `.linkml/docs/schema/` | Artefacts generated from the schema. |
-| `.linkml/src/ai_governance_framework/data/` | The catalogue, which `.linkml/scripts/build_catalogue.py` writes from FINOS's files. |
+| `.linkml/src/ai_governance_framework/data/` | The catalogue, which `.linkml/scripts/build_catalogue.py` writes from FINOS's files, and its linked form, which `.linkml/scripts/build_linked_catalogue.py` writes. |
 | `.linkml/src/ai_governance_framework/mappings/` | One SSSOM set of FINOS's citations per reference file, which `.linkml/scripts/build_sssom_mappings.py` writes. |
 | `.linkml/scripts/check_upstream_release.py` | The weekly comparison with FINOS's main. |
 | `.linkml/docs/` | The website's own pages. |
@@ -41,7 +41,7 @@ uvx ktl skills install --scope user --skill ktl-librarian --skill ktl-curator   
 ## Before opening a pull request
 
 - **Leave FINOS's files alone.** A change to one goes to [FINOS](https://github.com/finos/ai-governance-framework). `.linkml/tests/test_upstream_tree.py` holds every file `.linkml/tests/upstream_tree.tsv` lists to its hash.
-- **Edit the schema, then regenerate.** From `.linkml/`, run `just gen-project`, `just gen-doc`, `just build-catalogue`, `just build-mappings` and `just lokf-adapt`, and commit the output.
+- **Edit the schema, then regenerate.** From `.linkml/`, run `just gen-project`, `just gen-doc`, `just build-catalogue`, `just build-linked-catalogue`, `just build-mappings` and `just lokf-adapt`, and commit the output.
 - **Follow FINOS's keys and lists.** A key FINOS writes differently goes under the slot's `aliases`, and `.linkml/tests/test_upstream_tree.py` holds the renaming one to one and each enum to `docs/_config.yml`. Add no rule of your own.
 - **A departure is reported, not hidden.** `.linkml/tests/departures.yaml` lists where FINOS's files break a statement of FINOS's own. Add to it only with a report to FINOS.
 - **A row of an SSSOM set is a citation FINOS wrote.** It is not an equivalence, and no row is written by hand.

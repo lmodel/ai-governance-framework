@@ -1,3 +1,4 @@
+export type AigfLinkedEntryEntryId = string;
 export type AigfItemItemId = string;
 export type AigfRiskItemId = string;
 export type AigfMitigationItemId = string;
@@ -143,6 +144,30 @@ export interface AigfCatalogue {
 
 
 /**
+ * One edition of the framework in its linked form, where each page names the reference entries it cites by identifier.
+ */
+export interface AigfLinkedCatalogue extends AigfCatalogue {
+    /** Every citable item of every reference file. */
+    reference_entries: AigfLinkedEntry[],
+}
+
+
+/**
+ * A citable item of a reference file, under an identifier that holds across the files.
+ */
+export interface AigfLinkedEntry {
+    /** The entry's identifier: the prefix of its reference file, a colon, and the key a page cites it by. */
+    entry_id: string,
+    /** The reference file's stem. */
+    reference_file: string,
+    /** Which question a reference file answers for a page. */
+    lens: string,
+    /** The entry that replaces this one in a newer edition, which FINOS writes as superseded_by. */
+    successor?: AigfLinkedEntryEntryId,
+}
+
+
+/**
  * A page of the framework that its front matter describes and that others cite by identifier.
  */
 export interface AigfItem {
@@ -158,6 +183,8 @@ export interface AigfItem {
     doc_status: string,
     /** The path of the page in FINOS's repository. */
     source_file: string,
+    /** The reference entries a page cites, in the linked form of the catalogue. */
+    cites?: AigfLinkedEntryEntryId[],
 }
 
 

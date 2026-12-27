@@ -8,7 +8,9 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 ### Added
 
-- **`just catalogue-rdf` prints the catalogue as RDF Turtle, with each page under the schema's namespace**, and a test holds the conversion.
+- **The catalogue has a linked form, `aigf-v3.linked.yaml`, where each reference entry has an identifier such as `aigf_owasp_llm:llm01-2026` and a page names them in one list, `cites`.** `just build-linked-catalogue` writes it, and the generated SHACL shapes resolve every citation in its RDF graph.
+- **`AigfLinkedEntry` is a new class a knowledge concept may use as its type.** Add it to the *Known LOKF types* setting of the KTL plugins.
+- **`just catalogue-rdf` prints the catalogue as RDF Turtle, with each page under the schema's namespace**, and `just catalogue-rdf --linked` its linked form. Tests hold both conversions.
 - **`mitigates` maps closely to `airo:mitigatesRiskConcept`.**
 
 ### Changed

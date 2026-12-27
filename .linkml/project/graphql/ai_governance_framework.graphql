@@ -139,6 +139,33 @@ interface AigfItem
     layout: String!
     docStatus: AigfDocumentStatus!
     sourceFile: String!
+    cites: [AigfLinkedEntry]
+  }
+
+type AigfLinkedCatalogue
+  {
+    title: String!
+    version: String!
+    releaseDate: String!
+    sourceCommit: String!
+    referenceLenses: [AigfReferenceLens]
+    referenceIndexes: [AigfReferenceIndex]
+    risks: [AigfRisk]!
+    mitigations: [AigfMitigation]!
+    useCases: [AigfUseCase]
+    financialDataClassification: [AigfDataClassification]
+    aiUseCases: [AigfUseCaseDomain]
+    crossCuttingCapabilities: [String]
+    aiDeploymentModelTaxonomy: [AigfDeploymentAxis]
+    referenceEntries: [AigfLinkedEntry]!
+  }
+
+type AigfLinkedEntry
+  {
+    entryId: String!
+    referenceFile: String!
+    lens: AigfLens!
+    successor: AigfLinkedEntry
   }
 
 type AigfMitigation implements AigfReferenceCitations
@@ -146,6 +173,7 @@ type AigfMitigation implements AigfReferenceCitations
     sequence: Int!
     title: String!
     docStatus: AigfDocumentStatus!
+    cites: [AigfLinkedEntry]
     mitigationType: AigfMitigationType!
     mitigationDomain: AigfMitigationDomain!
     mitigates: [AigfRisk]!
@@ -233,6 +261,7 @@ type AigfRisk implements AigfReferenceCitations
     sequence: Int!
     title: String!
     docStatus: AigfDocumentStatus!
+    cites: [AigfLinkedEntry]
     riskType: AigfRiskType!
     riskDomain: AigfRiskDomain!
     relatedRisks: [AigfRisk]
@@ -259,6 +288,7 @@ type AigfUseCase implements AigfReferenceCitations
     sequence: Int!
     title: String!
     docStatus: AigfDocumentStatus!
+    cites: [AigfLinkedEntry]
     category: AigfUseCaseCategory!
     description: String!
     endUser: String

@@ -1,0 +1,5206 @@
+# Written by scripts/build_linked_catalogue.py from FINOS's files. Do not edit it.
+title: FINOS AI Readiness - AI Governance Framework
+version: v3
+release_date: '2026-10-26'
+source_commit: 55234c4c9f438cd1a4f0119670ebefc19a73003f
+reference_lenses:
+  - lens: threat
+    label: Threat
+    question: What is this called elsewhere?
+    icon: bi-exclamation-triangle
+    color: primary
+  - lens: obligation
+    label: Obligation
+    question: Which rule requires me to address it?
+    icon: bi-bank
+    color: dark
+  - lens: control
+    label: Control
+    question: How do I implement and evidence it?
+    icon: bi-shield-check
+    color: success
+reference_entries:
+  - entry_id: aigf_atr:ATR-2026-00010
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00011
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00012
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00013
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00030
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00040
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00075
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00076
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00095
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00098
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00113
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_atr:ATR-2026-00118
+    reference_file: atr
+    lens: threat
+  - entry_id: aigf_canada_regulations:csa-sn-11-348
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-sn-11-348-pdf
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-acr-2026
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s11-1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s11-5
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s13-2
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s13-2-1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s13-3
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s13-4
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103-s14-2
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-31-103cp
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-ciro-sn-31-363
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-ciro-sn-31-368
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-33-109-f5
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-sn-11-326
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-sn-11-332
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-sn-33-321
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-idpc-rules
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-idpc-rule-1500
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-idpc-rule-3100-3600
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-idpc-rule-3800
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-idpc-rule-3900
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-dealer-member-rules
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-rules-consolidation-project
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-rules-proposed
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-rules-phase-4
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-rules-phase-5
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-81-102
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-81-106
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ni-81-107
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:csa-sn-31-342
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:ciro-gn-2300-21-003
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p1-1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p1-2
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p1-3
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p2-1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p2-2
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p2-3
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p3-1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p3-2
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p3-3
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p3-4
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p3-5
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-e23-2027-p3-6
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-b13
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-b13-d1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-b13-d2
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-b13-d3
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:iosco-fr-02-2026
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:osfi-b-10
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:qc-amf-ai-guideline
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:pipeda
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:pipeda-schedule1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:fcac-ai
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:qc-p39-s12-1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:qc-p39-s3-3-s17
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:chra-s3-s5
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_canada_regulations:on-hrc-s1
+    reference_file: canada-regulations
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c1-a1
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c1-a2
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c1-a3
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c1-a4
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c2-a5
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s1-a6
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s1-a7
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a8
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a9
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a10
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a11
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a12
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a13
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a14
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s2-a15
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a16
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a17
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a18
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a19
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a20
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a21
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a22
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a23
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a24
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a25
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a26
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s3-a27
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a28
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a29
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a30
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a31
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a32
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a33
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a34
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a35
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a36
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a37
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a38
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s4-a39
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a40
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a41
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a42
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a43
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a44
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a45
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a46
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a47
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a48
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c3-s5-a49
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c4-a50
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c5-s1-a51
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c5-s1-a52
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c5-s2-a53
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c5-s2-a54
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c5-s3-a55
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c5-s4-a56
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a57
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a58
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a59
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a60
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a61
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a62
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c6-a63
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s1-a64
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s1-a65
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s1-a66
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s1-a67
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s1-a68
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s1-a69
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c7-s2-a70
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c8-a71
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s1-a72
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s2-a73
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a74
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a75
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a76
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a77
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a78
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a79
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a80
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a81
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a82
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a83
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s3-a84
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s4-a85
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s4-a86
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s4-a87
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a88
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a89
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a90
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a91
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a92
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a93
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c9-s5-a94
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c10-a95
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c10-a96
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c11-a97
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c11-a98
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c12-a99
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c12-a100
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c12-a101
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a102
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a103
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a104
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a105
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a106
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a107
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a108
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a109
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a110
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a111
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a112
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:c13-a113
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-1
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-2
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-3
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-4
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-5
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-6
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-7
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-8
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-9
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-10
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-11
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-12
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:annex-13
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-1
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-2
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-3
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-4
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-5
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-6
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-7
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-8
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-9
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-10
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-11
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-12
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-13
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-14
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-15
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-16
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-17
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-18
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-19
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-20
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-21
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-22
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-23
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-24
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-25
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-26
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-27
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-28
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-29
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-30
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-31
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-32
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-33
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-34
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-35
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-36
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-37
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-38
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-39
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-40
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-41
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-42
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-43
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-44
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-45
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-46
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-47
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-48
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-49
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-50
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-51
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-52
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-53
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-54
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-55
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-56
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-57
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-58
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-59
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-60
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-61
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-62
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-63
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-64
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-65
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-66
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-67
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-68
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-69
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-70
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-71
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-72
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-73
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-74
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-75
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-76
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-77
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-78
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-79
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-80
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-81
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-82
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-83
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-84
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-85
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-86
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-87
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-88
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-89
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-90
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-91
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-92
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-93
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-94
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-95
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-96
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-97
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-98
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-99
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-100
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-101
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-102
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-103
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-104
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-105
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-106
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-107
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-108
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-109
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-110
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-111
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-112
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-113
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-114
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-115
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-116
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-117
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-118
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-119
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-120
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-121
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-122
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-123
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-124
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-125
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-126
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-127
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-128
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-129
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-130
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-131
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-132
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-133
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-134
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-135
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-136
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-137
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-138
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-139
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-140
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-141
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-142
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-143
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-144
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-145
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-146
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-147
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-148
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-149
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-150
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-151
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-152
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-153
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-154
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-155
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-156
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-157
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-158
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-159
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-160
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-161
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-162
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-163
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-164
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-165
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-166
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-167
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-168
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-169
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-170
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-171
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-172
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-173
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-174
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-175
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-176
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-177
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-178
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-179
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_eu_ai_act:recital-180
+    reference_file: eu-ai-act
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-5
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-6
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-7
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aio-d
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:arc
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-5
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-6
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-7
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:aud-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-5
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-6
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-7
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-8
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-9
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:bcm-d
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-5
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-6
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-7
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:dam-d
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:mgt-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:ots-d
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-d
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:rps-e
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:sec-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:tsp-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-0
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-1
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-2
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-3
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-4
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-a
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-b
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-c
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-d
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-e
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_ffiec_itbooklets:wps-f
+    reference_file: ffiec-itbooklets
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:box-3
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-governance
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-model-risk
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-advice
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-market-risks
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-reliability
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-cybersecurity
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-outsourcing
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-disclosure
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t2-recordkeeping
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-1
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-2
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-3
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-4
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-5
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-6
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-7
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t3-8
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-1
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-2
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-3
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-4
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-5
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-6
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-7
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-8
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t4-9
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t5-1
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t5-2
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t5-3
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t5-4
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:box-4
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t6-1
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t6-2
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t6-3
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t6-4
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t6-5
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t6-6
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-adoption
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-nature
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-third-party
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-performance
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-sector-broker-dealer
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-sector-asset-manager
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:t7-sector-exchanges
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iosco_supervisory_toolkit:annex-1
+    reference_file: iosco-supervisory-toolkit
+    lens: obligation
+  - entry_id: aigf_iso_42001:A-2-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-3-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-3-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-4-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-4-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-4-4
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-4-5
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-5-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-1-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-1-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-4
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-5
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-6
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-7
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-6-2-8
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-7-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-7-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-7-4
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-7-6
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-8-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-8-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-8-5
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-9-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-10-2
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_iso_42001:A-10-3
+    reference_file: iso-42001
+    lens: control
+  - entry_id: aigf_nist_ai_600_1:2-1
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-2
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-3
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-4
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-5
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-6
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-7
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-8
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-9
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-10
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-11
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_ai_600_1:2-12
+    reference_file: nist-ai-600-1
+    lens: threat
+  - entry_id: aigf_nist_sp_800_53r5:ac-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-17
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-18
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-19
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-20
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-21
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-22
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-23
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-24
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ac-25
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:at-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:at-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:at-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:at-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:at-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:at-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:au-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ca-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cm-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:cp-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ia-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ir-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ma-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:mp-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-17
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-18
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-19
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-20
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-21
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-22
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pe-23
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pl-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-17
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-18
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-19
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-20
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-21
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-22
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-23
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-24
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-25
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-26
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-27
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-28
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-29
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-30
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-31
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pm-32
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ps-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:pt-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:ra-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-17
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-18
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-19
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-20
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-21
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-22
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sa-23
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-17
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-18
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-19
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-20
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-21
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-22
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-23
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-24
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-25
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-26
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-27
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-28
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-29
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-30
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-31
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-32
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-33
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-34
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-35
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-36
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-37
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-38
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-39
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-40
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-41
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-42
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-43
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-44
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-45
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-46
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-47
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-48
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-49
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-50
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sc-51
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-13
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-14
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-15
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-16
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-17
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-18
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-19
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-20
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-21
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-22
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:si-23
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-1
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-2
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-3
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-4
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-5
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-6
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-7
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-8
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-9
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-10
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-11
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_nist_sp_800_53r5:sr-12
+    reference_file: nist-sp-800-53r5
+    lens: control
+  - entry_id: aigf_owasp_asi:asi01-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi02-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi03-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi04-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi05-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi06-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi07-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi08-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi09-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_asi:asi10-2026
+    reference_file: owasp-asi
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm01-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm02-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm03-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm04-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm05-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm06-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm07-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm08-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm09-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm10-2026
+    reference_file: owasp-llm
+    lens: threat
+  - entry_id: aigf_owasp_llm:llm01-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm01-2026
+  - entry_id: aigf_owasp_llm:llm02-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm02-2026
+  - entry_id: aigf_owasp_llm:llm03-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm04-2026
+  - entry_id: aigf_owasp_llm:llm04-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm05-2026
+  - entry_id: aigf_owasp_llm:llm05-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm10-2026
+  - entry_id: aigf_owasp_llm:llm06-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm03-2026
+  - entry_id: aigf_owasp_llm:llm07-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm08-2026
+  - entry_id: aigf_owasp_llm:llm08-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm09-2026
+  - entry_id: aigf_owasp_llm:llm09-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm07-2026
+  - entry_id: aigf_owasp_llm:llm10-2025
+    reference_file: owasp-llm
+    lens: threat
+    successor: aigf_owasp_llm:llm06-2026
+  - entry_id: aigf_owasp_ml:ml01-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml02-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml03-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml04-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml05-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml06-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml07-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml08-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml09-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_owasp_ml:ml10-2023
+    reference_file: owasp-ml
+    lens: threat
+  - entry_id: aigf_sr11_7:overview
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s2
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s2-dev
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s2-impl
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s2-use
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s3
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s3-conceptual
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s3-monitoring
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s3-outcomes
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s4
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s4-board
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s4-policies
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s4-inventory
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s4-audit
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_sr11_7:s4-incentives
+    reference_file: sr11-7
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-ai-approach-2024
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:boe-fca-ai-survey-2024
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:pra-ss1-23-mrm
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:pra-ai-mrm-roundtable-2025
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-prin
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-prin-2a
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-sysc
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-smcr
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-cobs-4
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-cobs-9
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-cobs-9a
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-mifidpru
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:fca-fg16-5-cloud
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:pra-ss2-21-outsourcing
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:boe-fca-pra-critical-third-parties-2024
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:uk-gdpr-dpa-2018
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:ico-ai-data-protection-toolkit
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:ico-guidance-ai-data-protection
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:equality-act-2010
+    reference_file: uk-regulations
+    lens: obligation
+  - entry_id: aigf_uk_regulations:consumer-credit-act-1974
+    reference_file: uk-regulations
+    lens: obligation
+risks:
+  - item_id: ri-1
+    source_file: docs/_risks/ri-1_information-leaked-to-hosted-model.md
+    sequence: 1
+    title: Information Leaked To Hosted Model
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: RC
+    risk_domain: leakage
+    related_risks:
+      - ri-2
+      - ri-23
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:csa-sn-11-326
+      - aigf_canada_regulations:csa-sn-11-332
+      - aigf_canada_regulations:csa-sn-33-321
+      - aigf_canada_regulations:ni-31-103-s11-1
+      - aigf_canada_regulations:ni-31-103-s11-5
+      - aigf_canada_regulations:ni-31-103cp
+      - aigf_canada_regulations:ciro-idpc-rule-3800
+      - aigf_canada_regulations:ciro-gn-2300-21-003
+      - aigf_canada_regulations:osfi-b13-d3
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_canada_regulations:pipeda
+      - aigf_canada_regulations:qc-p39-s12-1
+      - aigf_canada_regulations:qc-p39-s3-3-s17
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_eu_ai_act:c5-s2-a53
+      - aigf_ffiec_itbooklets:sec-2
+      - aigf_ffiec_itbooklets:sec-3
+      - aigf_ffiec_itbooklets:ots-2
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_nist_ai_600_1:2-4
+      - aigf_nist_ai_600_1:2-9
+      - aigf_owasp_llm:llm02-2026
+      - aigf_uk_regulations:fca-sysc
+      - aigf_uk_regulations:fca-fg16-5-cloud
+      - aigf_uk_regulations:pra-ss2-21-outsourcing
+      - aigf_uk_regulations:boe-fca-pra-critical-third-parties-2024
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+      - aigf_uk_regulations:ico-guidance-ai-data-protection
+      - aigf_uk_regulations:ico-ai-data-protection-toolkit
+  - item_id: ri-2
+    source_file: docs/_risks/ri-2_information-leaked-to-vector-store.md
+    sequence: 2
+    title: Information Leaked to Vector Store
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: leakage
+    related_risks:
+      - ri-1
+      - ri-9
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:csa-sn-11-326
+      - aigf_canada_regulations:csa-sn-11-332
+      - aigf_canada_regulations:csa-sn-33-321
+      - aigf_canada_regulations:ni-31-103-s11-1
+      - aigf_canada_regulations:ni-31-103-s11-5
+      - aigf_canada_regulations:ni-31-103cp
+      - aigf_canada_regulations:ciro-idpc-rule-3800
+      - aigf_canada_regulations:ciro-gn-2300-21-003
+      - aigf_canada_regulations:osfi-b13-d3
+      - aigf_canada_regulations:osfi-b-10
+      - aigf_canada_regulations:osfi-e23-2027
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_canada_regulations:pipeda
+      - aigf_canada_regulations:qc-p39-s3-3-s17
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s3-a16
+      - aigf_ffiec_itbooklets:sec-3
+      - aigf_ffiec_itbooklets:sec-4
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_nist_ai_600_1:2-4
+      - aigf_nist_ai_600_1:2-9
+      - aigf_owasp_llm:llm02-2026
+      - aigf_owasp_llm:llm09-2026
+      - aigf_uk_regulations:fca-sysc
+      - aigf_uk_regulations:fca-fg16-5-cloud
+      - aigf_uk_regulations:pra-ss2-21-outsourcing
+      - aigf_uk_regulations:boe-fca-pra-critical-third-parties-2024
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+      - aigf_uk_regulations:ico-guidance-ai-data-protection
+      - aigf_uk_regulations:ico-ai-data-protection-toolkit
+  - item_id: ri-4
+    source_file: docs/_risks/ri-4_hallucination-and-inaccurate-outputs.md
+    sequence: 4
+    title: Hallucination and Inaccurate Outputs
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: accuracy
+    related_risks:
+      - ri-14
+      - ri-6
+      - ri-19
+    cites:
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_iosco_supervisory_toolkit:t2-model-risk
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_nist_ai_600_1:2-2
+      - aigf_nist_ai_600_1:2-8
+      - aigf_owasp_llm:llm07-2026
+      - aigf_owasp_ml:ml09-2023
+  - item_id: ri-5
+    source_file: docs/_risks/ri-5_foundation-model-versioning.md
+    sequence: 5
+    title: Foundation Model Versioning
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: vendor
+    related_risks:
+      - ri-7
+      - ri-8
+    cites:
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c5-s2-a53
+      - aigf_ffiec_itbooklets:ots-2
+      - aigf_ffiec_itbooklets:dam-7
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-model-risk
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_nist_ai_600_1:2-8
+      - aigf_owasp_llm:llm07-2026
+      - aigf_owasp_ml:ml07-2023
+  - item_id: ri-6
+    source_file: docs/_risks/ri-6_non-deterministic-behaviour.md
+    sequence: 6
+    title: Non-Deterministic Behaviour
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: accuracy
+    related_risks:
+      - ri-4
+      - ri-14
+    cites:
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-model-risk
+      - aigf_iosco_supervisory_toolkit:t2-market-risks
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_owasp_llm:llm07-2026
+  - item_id: ri-7
+    source_file: docs/_risks/ri-7_availability-of-foundational-model.md
+    sequence: 7
+    title: Availability of Foundational Model
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: vendor
+    related_risks:
+      - ri-5
+      - ri-8
+    cites:
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s3-a26
+      - aigf_eu_ai_act:c5-s2-a53
+      - aigf_ffiec_itbooklets:bcm-4
+      - aigf_ffiec_itbooklets:bcm-5
+      - aigf_ffiec_itbooklets:ots-2
+      - aigf_ffiec_itbooklets:aio-6
+      - aigf_iosco_supervisory_toolkit:t2-reliability
+      - aigf_iosco_supervisory_toolkit:t4-5
+      - aigf_iosco_supervisory_toolkit:t4-6
+      - aigf_iosco_supervisory_toolkit:t2-outsourcing
+      - aigf_owasp_llm:llm06-2026
+  - item_id: ri-8
+    source_file: docs/_risks/ri-8_tampering-with-the-foundational-model.md
+    sequence: 8
+    title: Tampering With the Foundational Model
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: components
+    related_risks:
+      - ri-9
+      - ri-7
+    cites:
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s3-a16
+      - aigf_eu_ai_act:c5-s2-a53
+      - aigf_ffiec_itbooklets:sec-3
+      - aigf_ffiec_itbooklets:ots-2
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:dam-6
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_nist_ai_600_1:2-12
+      - aigf_owasp_llm:llm04-2026
+      - aigf_owasp_ml:ml05-2023
+      - aigf_owasp_ml:ml06-2023
+      - aigf_owasp_ml:ml10-2023
+  - item_id: ri-9
+    source_file: docs/_risks/ri-9_data-poisoning.md
+    sequence: 9
+    title: Data Poisoning
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: inputs
+    related_risks:
+      - ri-8
+      - ri-19
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c5-s2-a53
+      - aigf_ffiec_itbooklets:sec-3
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_nist_ai_600_1:2-8
+      - aigf_nist_ai_600_1:2-12
+      - aigf_owasp_llm:llm04-2026
+      - aigf_owasp_llm:llm05-2026
+      - aigf_owasp_llm:llm10-2026
+      - aigf_owasp_ml:ml02-2023
+      - aigf_owasp_ml:ml10-2023
+  - item_id: ri-10
+    source_file: docs/_risks/ri-10_prompt-injection.md
+    sequence: 10
+    title: Prompt Injection
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: inputs
+    related_risks:
+      - ri-18
+      - ri-20
+    cites:
+      - aigf_atr:ATR-2026-00010
+      - aigf_atr:ATR-2026-00011
+      - aigf_eu_ai_act:c2-a5
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_ffiec_itbooklets:sec-3
+      - aigf_ffiec_itbooklets:dam-4
+      - aigf_ffiec_itbooklets:dam-5
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_owasp_asi:asi01-2026
+      - aigf_owasp_llm:llm01-2026
+      - aigf_owasp_llm:llm03-2026
+      - aigf_owasp_llm:llm05-2026
+      - aigf_owasp_llm:llm06-2026
+  - item_id: ri-14
+    source_file: docs/_risks/ri-14_inadequate-system-alignment.md
+    sequence: 14
+    title: Inadequate System Alignment
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: alignment
+    related_risks:
+      - ri-4
+      - ri-6
+    cites:
+      - aigf_eu_ai_act:c2-a5
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:dam-5
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-advice
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_nist_sp_800_53r5:sa-11
+      - aigf_nist_sp_800_53r5:ra-3
+      - aigf_nist_sp_800_53r5:ca-6
+      - aigf_owasp_asi:asi10-2026
+      - aigf_owasp_llm:llm08-2026
+      - aigf_owasp_ml:ml08-2023
+  - item_id: ri-16
+    source_file: docs/_risks/ri-16_bias-and-discrimination.md
+    sequence: 16
+    title: Bias and Discrimination
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: alignment
+    related_risks:
+      - ri-19
+      - ri-22
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:ni-81-107
+      - aigf_canada_regulations:osfi-e23-2027-p3-2
+      - aigf_canada_regulations:qc-amf-ai-guideline
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_canada_regulations:on-hrc-s1
+      - aigf_canada_regulations:chra-s3-s5
+      - aigf_eu_ai_act:c2-a5
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_eu_ai_act:c3-s3-a27
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-advice
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_iosco_supervisory_toolkit:t4-3
+      - aigf_nist_ai_600_1:2-6
+      - aigf_uk_regulations:fca-ai-approach-2024
+      - aigf_uk_regulations:fca-prin
+      - aigf_uk_regulations:fca-prin-2a
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+      - aigf_uk_regulations:ico-guidance-ai-data-protection
+      - aigf_uk_regulations:ico-ai-data-protection-toolkit
+      - aigf_uk_regulations:equality-act-2010
+      - aigf_uk_regulations:consumer-credit-act-1974
+  - item_id: ri-17
+    source_file: docs/_risks/ri-17_lack-of-explainability.md
+    sequence: 17
+    title: Lack of Explainability
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: alignment
+    related_risks:
+      - ri-22
+      - ri-16
+      - ri-18
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:ni-31-103-s13-3
+      - aigf_canada_regulations:ni-31-103-s13-2-1
+      - aigf_canada_regulations:ni-31-103-s14-2
+      - aigf_canada_regulations:csa-ciro-sn-31-368
+      - aigf_canada_regulations:csa-sn-31-342
+      - aigf_canada_regulations:ciro-rules-phase-4
+      - aigf_canada_regulations:ciro-idpc-rule-3900
+      - aigf_canada_regulations:ni-81-102
+      - aigf_canada_regulations:qc-p39-s12-1
+      - aigf_canada_regulations:osfi-e23-2027
+      - aigf_canada_regulations:qc-amf-ai-guideline
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_eu_ai_act:c4-a50
+      - aigf_eu_ai_act:c9-s4-a86
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_iosco_supervisory_toolkit:t2-disclosure
+      - aigf_iosco_supervisory_toolkit:t5-1
+      - aigf_iosco_supervisory_toolkit:t6-4
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iosco_supervisory_toolkit:t4-2
+      - aigf_owasp_asi:asi09-2026
+      - aigf_uk_regulations:fca-ai-approach-2024
+      - aigf_uk_regulations:fca-prin-2a
+      - aigf_uk_regulations:fca-cobs-9
+      - aigf_uk_regulations:fca-cobs-9a
+      - aigf_uk_regulations:pra-ss1-23-mrm
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+      - aigf_uk_regulations:ico-guidance-ai-data-protection
+      - aigf_uk_regulations:ico-ai-data-protection-toolkit
+  - item_id: ri-18
+    source_file: docs/_risks/ri-18_model-overreach-expanded-use.md
+    sequence: 18
+    title: Model Overreach / Expanded Use
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: agency
+    related_risks:
+      - ri-10
+      - ri-17
+      - ri-22
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:ni-33-109-f5
+      - aigf_canada_regulations:ni-81-102
+      - aigf_canada_regulations:ni-81-106
+      - aigf_canada_regulations:ciro-rules-phase-4
+      - aigf_canada_regulations:ciro-acr-2026
+      - aigf_canada_regulations:csa-sn-31-342
+      - aigf_canada_regulations:ni-31-103-s11-1
+      - aigf_canada_regulations:ni-31-103cp
+      - aigf_canada_regulations:ciro-gn-2300-21-003
+      - aigf_canada_regulations:osfi-e23-2027-p3-6
+      - aigf_canada_regulations:osfi-b-10
+      - aigf_eu_ai_act:c3-s1-a6
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_eu_ai_act:c3-s3-a26
+      - aigf_ffiec_itbooklets:mgt-1
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-advice
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iosco_supervisory_toolkit:t4-9
+      - aigf_owasp_llm:llm03-2026
+      - aigf_uk_regulations:fca-ai-approach-2024
+      - aigf_uk_regulations:fca-prin
+      - aigf_uk_regulations:fca-prin-2a
+      - aigf_uk_regulations:fca-sysc
+      - aigf_uk_regulations:fca-smcr
+      - aigf_uk_regulations:fca-cobs-9
+      - aigf_uk_regulations:fca-cobs-9a
+      - aigf_uk_regulations:pra-ss1-23-mrm
+      - aigf_uk_regulations:pra-ai-mrm-roundtable-2025
+  - item_id: ri-19
+    source_file: docs/_risks/ri-19_data-quality-and-drift.md
+    sequence: 19
+    title: Data Quality and Drift
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: accuracy
+    related_risks:
+      - ri-4
+      - ri-16
+      - ri-9
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:ni-31-103-s11-5
+      - aigf_canada_regulations:ciro-idpc-rule-3800
+      - aigf_canada_regulations:ciro-acr-2026
+      - aigf_canada_regulations:ni-31-103cp
+      - aigf_canada_regulations:ciro-gn-2300-21-003
+      - aigf_canada_regulations:osfi-b13-d2
+      - aigf_canada_regulations:osfi-e23-2027-p3-2
+      - aigf_canada_regulations:osfi-e23-2027-p3-6
+      - aigf_canada_regulations:qc-amf-ai-guideline
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_canada_regulations:pipeda-schedule1
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:dam-7
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-model-risk
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_nist_ai_600_1:2-8
+      - aigf_uk_regulations:fca-ai-approach-2024
+      - aigf_uk_regulations:boe-fca-ai-survey-2024
+      - aigf_uk_regulations:fca-prin-2a
+      - aigf_uk_regulations:fca-sysc
+      - aigf_uk_regulations:pra-ss1-23-mrm
+      - aigf_uk_regulations:pra-ai-mrm-roundtable-2025
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+      - aigf_uk_regulations:ico-guidance-ai-data-protection
+      - aigf_uk_regulations:ico-ai-data-protection-toolkit
+  - item_id: ri-20
+    source_file: docs/_risks/ri-20_reputational-risk.md
+    sequence: 20
+    title: Reputational Risk
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: liability
+    related_risks:
+      - ri-10
+      - ri-16
+      - ri-4
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:ni-81-102
+      - aigf_canada_regulations:ni-31-103-s13-4
+      - aigf_canada_regulations:csa-ciro-sn-31-363
+      - aigf_canada_regulations:ni-81-107
+      - aigf_canada_regulations:ciro-acr-2026
+      - aigf_canada_regulations:osfi-e23-2027
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_eu_ai_act:c2-a5
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_ffiec_itbooklets:bcm-3
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-disclosure
+      - aigf_iosco_supervisory_toolkit:t5-4
+      - aigf_owasp_llm:llm07-2026
+      - aigf_uk_regulations:fca-ai-approach-2024
+      - aigf_uk_regulations:boe-fca-ai-survey-2024
+      - aigf_uk_regulations:fca-prin
+      - aigf_uk_regulations:fca-prin-2a
+      - aigf_uk_regulations:fca-cobs-4
+      - aigf_uk_regulations:fca-smcr
+      - aigf_uk_regulations:equality-act-2010
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+  - item_id: ri-22
+    source_file: docs/_risks/ri-22_regulatory-compliance-and-oversight.md
+    sequence: 22
+    title: Regulatory Compliance and Oversight
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: RC
+    risk_domain: liability
+    related_risks:
+      - ri-16
+      - ri-17
+      - ri-18
+    cites:
+      - aigf_canada_regulations:csa-sn-11-348
+      - aigf_canada_regulations:ciro-acr-2026
+      - aigf_canada_regulations:ni-31-103-s11-1
+      - aigf_canada_regulations:ni-31-103-s13-2
+      - aigf_canada_regulations:ni-31-103-s13-2-1
+      - aigf_canada_regulations:ni-31-103-s13-3
+      - aigf_canada_regulations:ni-31-103-s13-4
+      - aigf_canada_regulations:ni-31-103cp
+      - aigf_canada_regulations:csa-ciro-sn-31-363
+      - aigf_canada_regulations:csa-ciro-sn-31-368
+      - aigf_canada_regulations:csa-sn-31-342
+      - aigf_canada_regulations:ni-33-109-f5
+      - aigf_canada_regulations:ni-81-102
+      - aigf_canada_regulations:ni-81-107
+      - aigf_canada_regulations:ni-81-106
+      - aigf_canada_regulations:ciro-idpc-rule-3100-3600
+      - aigf_canada_regulations:ciro-idpc-rule-3800
+      - aigf_canada_regulations:ciro-idpc-rule-3900
+      - aigf_canada_regulations:ciro-rules-phase-4
+      - aigf_canada_regulations:ciro-gn-2300-21-003
+      - aigf_canada_regulations:osfi-e23-2027
+      - aigf_canada_regulations:osfi-b-10
+      - aigf_canada_regulations:qc-amf-ai-guideline
+      - aigf_canada_regulations:iosco-fr-02-2026
+      - aigf_canada_regulations:pipeda
+      - aigf_canada_regulations:qc-p39-s12-1
+      - aigf_canada_regulations:qc-p39-s3-3-s17
+      - aigf_eu_ai_act:c3-s2-a8
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s3-a16
+      - aigf_eu_ai_act:c3-s3-a21
+      - aigf_eu_ai_act:c3-s3-a27
+      - aigf_ffiec_itbooklets:mgt-1
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_ffiec_itbooklets:aud-3
+      - aigf_ffiec_itbooklets:aud-4
+      - aigf_iosco_supervisory_toolkit:t2-governance
+      - aigf_iosco_supervisory_toolkit:t3-1
+      - aigf_iosco_supervisory_toolkit:t3-2
+      - aigf_iosco_supervisory_toolkit:t3-3
+      - aigf_iosco_supervisory_toolkit:t6-6
+      - aigf_iosco_supervisory_toolkit:t4-7
+      - aigf_iosco_supervisory_toolkit:t5-2
+      - aigf_nist_ai_600_1:2-9
+      - aigf_uk_regulations:fca-ai-approach-2024
+      - aigf_uk_regulations:boe-fca-ai-survey-2024
+      - aigf_uk_regulations:pra-ai-mrm-roundtable-2025
+      - aigf_uk_regulations:pra-ss1-23-mrm
+      - aigf_uk_regulations:fca-prin
+      - aigf_uk_regulations:fca-prin-2a
+      - aigf_uk_regulations:fca-sysc
+      - aigf_uk_regulations:fca-smcr
+      - aigf_uk_regulations:fca-cobs-4
+      - aigf_uk_regulations:fca-cobs-9
+      - aigf_uk_regulations:fca-cobs-9a
+      - aigf_uk_regulations:fca-mifidpru
+      - aigf_uk_regulations:fca-fg16-5-cloud
+      - aigf_uk_regulations:pra-ss2-21-outsourcing
+      - aigf_uk_regulations:boe-fca-pra-critical-third-parties-2024
+      - aigf_uk_regulations:uk-gdpr-dpa-2018
+      - aigf_uk_regulations:ico-guidance-ai-data-protection
+      - aigf_uk_regulations:ico-ai-data-protection-toolkit
+      - aigf_uk_regulations:equality-act-2010
+      - aigf_uk_regulations:consumer-credit-act-1974
+  - item_id: ri-23
+    source_file: docs/_risks/ri-23_intellectual-property-ip-and-copyright.md
+    sequence: 23
+    title: Intellectual Property (IP) and Copyright
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: RC
+    risk_domain: liability
+    related_risks:
+      - ri-1
+      - ri-22
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a11
+      - aigf_eu_ai_act:c5-s2-a53
+      - aigf_ffiec_itbooklets:mgt-1
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_ffiec_itbooklets:ots-2
+      - aigf_ffiec_itbooklets:dam-6
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_nist_ai_600_1:2-10
+  - item_id: ri-24
+    source_file: docs/_risks/ri-24_agent-action-authorization-bypass.md
+    sequence: 24
+    title: Agent Action Authorization Bypass
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: agency
+    related_risks:
+      - ri-10
+      - ri-18
+      - ri-22
+    cites:
+      - aigf_atr:ATR-2026-00012
+      - aigf_atr:ATR-2026-00040
+      - aigf_atr:ATR-2026-00098
+      - aigf_atr:ATR-2026-00118
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_owasp_asi:asi02-2026
+      - aigf_owasp_asi:asi03-2026
+      - aigf_owasp_llm:llm03-2026
+  - item_id: ri-25
+    source_file: docs/_risks/ri-25_tool-chain-manipulation-and-injection.md
+    sequence: 25
+    title: Tool Chain Manipulation and Injection
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: inputs
+    related_risks:
+      - ri-10
+      - ri-24
+      - ri-4
+    cites:
+      - aigf_atr:ATR-2026-00010
+      - aigf_atr:ATR-2026-00011
+      - aigf_atr:ATR-2026-00012
+      - aigf_atr:ATR-2026-00013
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_owasp_asi:asi02-2026
+      - aigf_owasp_asi:asi05-2026
+      - aigf_owasp_llm:llm01-2026
+  - item_id: ri-26
+    source_file: docs/_risks/ri-26_mcp-server-supply-chain-compromise.md
+    sequence: 26
+    title: MCP Server Supply Chain Compromise
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: components
+    related_risks:
+      - ri-8
+      - ri-9
+      - ri-1
+    cites:
+      - aigf_atr:ATR-2026-00010
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_owasp_asi:asi04-2026
+  - item_id: ri-27
+    source_file: docs/_risks/ri-27_agent-state-persistence-poisoning.md
+    sequence: 27
+    title: Agent State Persistence Poisoning
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: inputs
+    related_risks:
+      - ri-10
+      - ri-24
+      - ri-9
+    cites:
+      - aigf_atr:ATR-2026-00075
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t6-5
+      - aigf_owasp_asi:asi06-2026
+  - item_id: ri-28
+    source_file: docs/_risks/ri-28_multi-agent-trust-boundary-violations.md
+    sequence: 28
+    title: Multi-Agent Trust Boundary Violations
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: OP
+    risk_domain: agency
+    related_risks:
+      - ri-24
+      - ri-27
+      - ri-20
+    cites:
+      - aigf_atr:ATR-2026-00030
+      - aigf_atr:ATR-2026-00076
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iosco_supervisory_toolkit:t6-5
+      - aigf_owasp_asi:asi07-2026
+      - aigf_owasp_asi:asi08-2026
+      - aigf_owasp_asi:asi10-2026
+  - item_id: ri-29
+    source_file: docs/_risks/ri-29_agent-mediated-credential-discovery-and-harvesting.md
+    sequence: 29
+    title: Agent-Mediated Credential Discovery and Harvesting
+    layout: risk
+    doc_status: Approved-Specification
+    risk_type: SEC
+    risk_domain: leakage
+    related_risks:
+      - ri-10
+      - ri-24
+      - ri-25
+      - ri-26
+    cites:
+      - aigf_atr:ATR-2026-00113
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t6-5
+      - aigf_owasp_asi:asi03-2026
+      - aigf_owasp_llm:llm01-2026
+      - aigf_owasp_llm:llm03-2026
+  - item_id: ri-30
+    source_file: docs/_risks/ri-30_skill-plugin-supply-chain-compromise.md
+    sequence: 30
+    title: Skill/Plugin Supply Chain Compromise
+    layout: risk
+    doc_status: Draft
+    risk_type: SEC
+    risk_domain: components
+    related_risks:
+      - ri-8
+      - ri-9
+      - ri-10
+      - ri-25
+      - ri-26
+      - ri-27
+      - ri-29
+    cites:
+      - aigf_owasp_asi:asi04-2026
+      - aigf_owasp_llm:llm03-2025
+      - aigf_owasp_llm:llm06-2025
+mitigations:
+  - item_id: mi-1
+    source_file: docs/_mitigations/mi-1_ai-data-leakage-prevention-and-detection.md
+    sequence: 1
+    title: AI Data Leakage Prevention and Detection
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: monitoring
+    mitigates:
+      - ri-1
+    related_mitigations:
+      - mi-2
+      - mi-4
+      - mi-14
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iso_42001:A-7-2
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-5-2
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:ac-20
+      - aigf_nist_sp_800_53r5:au-13
+      - aigf_nist_sp_800_53r5:ca-3
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:ir-4
+      - aigf_nist_sp_800_53r5:ir-9
+      - aigf_nist_sp_800_53r5:mp-6
+      - aigf_nist_sp_800_53r5:sa-9
+      - aigf_nist_sp_800_53r5:sc-7
+      - aigf_nist_sp_800_53r5:sc-8
+      - aigf_nist_sp_800_53r5:sc-28
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-20
+  - item_id: mi-2
+    source_file: docs/_mitigations/mi-2_data-filtering-from-external-knowledge-bases.md
+    sequence: 2
+    title: Data Filtering From External Knowledge Bases
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: filtering
+    mitigates:
+      - ri-1
+      - ri-9
+    related_mitigations:
+      - mi-1
+      - mi-6
+      - mi-16
+    cites:
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iso_42001:A-7-2
+      - aigf_iso_42001:A-7-3
+      - aigf_iso_42001:A-7-4
+      - aigf_iso_42001:A-7-6
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:ac-22
+      - aigf_nist_sp_800_53r5:mp-6
+      - aigf_nist_sp_800_53r5:pt-2
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-12
+      - aigf_nist_sp_800_53r5:si-15
+      - aigf_nist_sp_800_53r5:si-19
+  - item_id: mi-3
+    source_file: docs/_mitigations/mi-3_user-app-model-firewalling-filtering.md
+    sequence: 3
+    title: User/App/Model Firewalling/Filtering
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: filtering
+    mitigates:
+      - ri-7
+      - ri-10
+      - ri-18
+      - ri-20
+    related_mitigations:
+      - mi-17
+      - mi-8
+      - mi-15
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iso_42001:A-6-1-3
+      - aigf_iso_42001:A-6-2-2
+      - aigf_iso_42001:A-9-2
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:sc-5
+      - aigf_nist_sp_800_53r5:sc-7
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-10
+      - aigf_nist_sp_800_53r5:si-15
+  - item_id: mi-4
+    source_file: docs/_mitigations/mi-4_ai-system-observability.md
+    sequence: 4
+    title: AI System Observability
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: monitoring
+    mitigates:
+      - ri-1
+      - ri-5
+      - ri-6
+      - ri-7
+      - ri-14
+      - ri-18
+      - ri-19
+      - ri-24
+      - ri-25
+      - ri-26
+      - ri-27
+      - ri-28
+      - ri-29
+    related_mitigations:
+      - mi-9
+      - mi-11
+      - mi-1
+      - mi-21
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-recordkeeping
+      - aigf_iosco_supervisory_toolkit:t6-1
+      - aigf_iosco_supervisory_toolkit:t6-3
+      - aigf_iosco_supervisory_toolkit:t6-5
+      - aigf_iosco_supervisory_toolkit:t7-adoption
+      - aigf_iosco_supervisory_toolkit:t7-nature
+      - aigf_iosco_supervisory_toolkit:t7-performance
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-6-2-8
+      - aigf_nist_sp_800_53r5:ac-2
+      - aigf_nist_sp_800_53r5:au-2
+      - aigf_nist_sp_800_53r5:au-3
+      - aigf_nist_sp_800_53r5:au-6
+      - aigf_nist_sp_800_53r5:au-11
+      - aigf_nist_sp_800_53r5:au-12
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:ir-4
+      - aigf_nist_sp_800_53r5:ir-5
+      - aigf_nist_sp_800_53r5:ra-10
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-7
+  - item_id: mi-5
+    source_file: docs/_mitigations/mi-5_system-acceptance-testing.md
+    sequence: 5
+    title: System Acceptance Testing
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: evaluation
+    mitigates:
+      - ri-4
+      - ri-5
+      - ri-6
+      - ri-14
+      - ri-16
+      - ri-22
+    related_mitigations:
+      - mi-15
+      - mi-11
+      - mi-10
+    cites:
+      - aigf_eu_ai_act:c3-s2-a9
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_iosco_supervisory_toolkit:t4-1
+      - aigf_iso_42001:A-6-2-4
+      - aigf_iso_42001:A-6-2-5
+      - aigf_nist_sp_800_53r5:ca-2
+      - aigf_nist_sp_800_53r5:ca-6
+      - aigf_nist_sp_800_53r5:cm-4
+      - aigf_nist_sp_800_53r5:sa-4
+      - aigf_nist_sp_800_53r5:sa-11
+      - aigf_nist_sp_800_53r5:si-2
+      - aigf_nist_sp_800_53r5:si-6
+  - item_id: mi-6
+    source_file: docs/_mitigations/mi-6_data-quality-classification-sensitivity.md
+    sequence: 6
+    title: Data Quality & Classification/Sensitivity
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: data
+    mitigates:
+      - ri-1
+      - ri-2
+      - ri-4
+      - ri-9
+      - ri-16
+      - ri-19
+      - ri-22
+      - ri-23
+    related_mitigations:
+      - mi-2
+      - mi-12
+      - mi-14
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_iso_42001:A-7-4
+      - aigf_iso_42001:A-7-2
+      - aigf_iso_42001:A-4-3
+      - aigf_nist_sp_800_53r5:ac-1
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:ac-16
+      - aigf_nist_sp_800_53r5:at-2
+      - aigf_nist_sp_800_53r5:at-3
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:cm-13
+      - aigf_nist_sp_800_53r5:pm-11
+      - aigf_nist_sp_800_53r5:pm-22
+      - aigf_nist_sp_800_53r5:pm-23
+      - aigf_nist_sp_800_53r5:ra-2
+      - aigf_nist_sp_800_53r5:si-7
+      - aigf_nist_sp_800_53r5:si-10
+      - aigf_nist_sp_800_53r5:si-12
+      - aigf_nist_sp_800_53r5:si-18
+  - item_id: mi-7
+    source_file: docs/_mitigations/mi-7_legal-and-contractual-frameworks-for-ai-systems.md
+    sequence: 7
+    title: Legal and Contractual Frameworks for AI Systems
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: sourcing
+    mitigates:
+      - ri-1
+      - ri-8
+      - ri-20
+      - ri-22
+      - ri-23
+    related_mitigations:
+      - mi-1
+      - mi-10
+      - mi-6
+    cites:
+      - aigf_iosco_supervisory_toolkit:t4-1
+      - aigf_iosco_supervisory_toolkit:t4-7
+      - aigf_iosco_supervisory_toolkit:t7-third-party
+      - aigf_iso_42001:A-2-3
+      - aigf_iso_42001:A-10-2
+      - aigf_iso_42001:A-10-3
+      - aigf_iso_42001:A-8-5
+      - aigf_nist_sp_800_53r5:ac-20
+      - aigf_nist_sp_800_53r5:ca-3
+      - aigf_nist_sp_800_53r5:ir-6
+      - aigf_nist_sp_800_53r5:pm-30
+      - aigf_nist_sp_800_53r5:ps-7
+      - aigf_nist_sp_800_53r5:sa-4
+      - aigf_nist_sp_800_53r5:sa-9
+      - aigf_nist_sp_800_53r5:sr-2
+      - aigf_nist_sp_800_53r5:sr-3
+      - aigf_nist_sp_800_53r5:sr-5
+      - aigf_nist_sp_800_53r5:sr-8
+  - item_id: mi-8
+    source_file: docs/_mitigations/mi-8_quality-of-service-qos-and-ddos-prevention-for-ai-systems.md
+    sequence: 8
+    title: Quality of Service (QoS) and DDoS Prevention for AI Systems
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: filtering
+    mitigates:
+      - ri-7
+    related_mitigations:
+      - mi-9
+      - mi-17
+      - mi-4
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-reliability
+      - aigf_iosco_supervisory_toolkit:t4-6
+      - aigf_iosco_supervisory_toolkit:t7-performance
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-4-5
+      - aigf_nist_sp_800_53r5:sc-5
+      - aigf_nist_sp_800_53r5:sc-6
+      - aigf_nist_sp_800_53r5:sc-7
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-10
+      - aigf_nist_sp_800_53r5:si-13
+      - aigf_nist_sp_800_53r5:ir-4
+      - aigf_nist_sp_800_53r5:ca-7
+  - item_id: mi-9
+    source_file: docs/_mitigations/mi-9_ai-system-alerting-and-denial-of-wallet-dow-spend-monitoring.md
+    sequence: 9
+    title: AI System Alerting and Denial of Wallet (DoW) / Spend Monitoring
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: monitoring
+    mitigates:
+      - ri-7
+    related_mitigations:
+      - mi-8
+      - mi-4
+      - mi-3
+    cites:
+      - aigf_iosco_supervisory_toolkit:t7-performance
+      - aigf_iosco_supervisory_toolkit:t2-reliability
+      - aigf_iosco_supervisory_toolkit:t6-5
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-4-2
+      - aigf_nist_sp_800_53r5:ac-2
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:ir-4
+      - aigf_nist_sp_800_53r5:sc-5
+      - aigf_nist_sp_800_53r5:sc-6
+      - aigf_nist_sp_800_53r5:si-4
+  - item_id: mi-10
+    source_file: docs/_mitigations/mi-10_ai-model-version-pinning.md
+    sequence: 10
+    title: AI Model Version Pinning
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: sourcing
+    mitigates:
+      - ri-5
+      - ri-6
+    related_mitigations:
+      - mi-5
+      - mi-4
+    cites:
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_iso_42001:A-6-2-3
+      - aigf_iso_42001:A-6-2-5
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-4-4
+      - aigf_nist_sp_800_53r5:cm-2
+      - aigf_nist_sp_800_53r5:cm-3
+      - aigf_nist_sp_800_53r5:cm-4
+      - aigf_nist_sp_800_53r5:cm-8
+      - aigf_nist_sp_800_53r5:au-2
+      - aigf_nist_sp_800_53r5:sa-4
+      - aigf_nist_sp_800_53r5:sa-10
+      - aigf_nist_sp_800_53r5:sa-22
+      - aigf_nist_sp_800_53r5:sr-4
+      - aigf_nist_sp_800_53r5:sr-8
+  - item_id: mi-11
+    source_file: docs/_mitigations/mi-11_human-feedback-loop-for-ai-systems.md
+    sequence: 11
+    title: Human Feedback Loop for AI Systems
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: oversight
+    mitigates:
+      - ri-5
+      - ri-6
+      - ri-14
+      - ri-16
+      - ri-18
+      - ri-20
+    related_mitigations:
+      - mi-15
+      - mi-4
+      - mi-5
+    cites:
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_eu_ai_act:c9-s1-a72
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_iosco_supervisory_toolkit:t6-3
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-8-2
+      - aigf_iso_42001:A-8-3
+      - aigf_iso_42001:A-3-3
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:ir-6
+      - aigf_nist_sp_800_53r5:pm-26
+      - aigf_nist_sp_800_53r5:ra-5
+      - aigf_nist_sp_800_53r5:si-2
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:at-2
+      - aigf_nist_sp_800_53r5:ca-2
+  - item_id: mi-12
+    source_file: docs/_mitigations/mi-12_role-based-access-control-for-ai-data.md
+    sequence: 12
+    title: Role-Based Access Control for AI Data
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: access
+    mitigates:
+      - ri-1
+      - ri-8
+      - ri-9
+    related_mitigations:
+      - mi-16
+      - mi-6
+      - mi-14
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iso_42001:A-3-2
+      - aigf_iso_42001:A-7-2
+      - aigf_nist_sp_800_53r5:ac-1
+      - aigf_nist_sp_800_53r5:ac-2
+      - aigf_nist_sp_800_53r5:ac-3
+      - aigf_nist_sp_800_53r5:ac-5
+      - aigf_nist_sp_800_53r5:ac-6
+      - aigf_nist_sp_800_53r5:ac-16
+      - aigf_nist_sp_800_53r5:au-2
+      - aigf_nist_sp_800_53r5:au-6
+      - aigf_nist_sp_800_53r5:ia-2
+      - aigf_nist_sp_800_53r5:ia-4
+      - aigf_nist_sp_800_53r5:ia-5
+      - aigf_nist_sp_800_53r5:cm-12
+  - item_id: mi-13
+    source_file: docs/_mitigations/mi-13_providing-citations-and-source-traceability-for-ai-generated-information.md
+    sequence: 13
+    title: Providing Citations and Source Traceability for AI-Generated Information
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: oversight
+    mitigates:
+      - ri-4
+      - ri-17
+      - ri-20
+      - ri-22
+    related_mitigations:
+      - mi-4
+      - mi-6
+      - mi-16
+    cites:
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_eu_ai_act:c9-s4-a86
+      - aigf_iosco_supervisory_toolkit:t2-recordkeeping
+      - aigf_iosco_supervisory_toolkit:t5-1
+      - aigf_iosco_supervisory_toolkit:t6-4
+      - aigf_iosco_supervisory_toolkit:t6-3
+      - aigf_iso_42001:A-8-2
+      - aigf_iso_42001:A-6-1-2
+      - aigf_iso_42001:A-6-2-7
+      - aigf_nist_sp_800_53r5:au-10
+      - aigf_nist_sp_800_53r5:sa-8
+      - aigf_nist_sp_800_53r5:ac-16
+      - aigf_nist_sp_800_53r5:si-7
+      - aigf_nist_sp_800_53r5:at-2
+  - item_id: mi-14
+    source_file: docs/_mitigations/mi-14_encryption-of-ai-data-at-rest.md
+    sequence: 14
+    title: Encryption of AI Data at Rest
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: data
+    mitigates:
+      - ri-2
+      - ri-22
+    related_mitigations:
+      - mi-6
+      - mi-12
+      - mi-1
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iso_42001:A-7-2
+      - aigf_nist_sp_800_53r5:sc-28
+      - aigf_nist_sp_800_53r5:sc-12
+      - aigf_nist_sp_800_53r5:sc-13
+      - aigf_nist_sp_800_53r5:cp-9
+      - aigf_nist_sp_800_53r5:ac-19
+      - aigf_nist_sp_800_53r5:sa-9
+      - aigf_nist_sp_800_53r5:cm-3
+  - item_id: mi-15
+    source_file: docs/_mitigations/mi-15_using-large-language-models-for-automated-evaluation-llm-as-a-judge-.md
+    sequence: 15
+    title: Using Large Language Models for Automated Evaluation (LLM-as-a-Judge)
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: evaluation
+    mitigates:
+      - ri-1
+      - ri-4
+      - ri-5
+      - ri-6
+      - ri-14
+      - ri-16
+      - ri-19
+    related_mitigations:
+      - mi-11
+      - mi-5
+      - mi-3
+    cites:
+      - aigf_iosco_supervisory_toolkit:t3-6
+      - aigf_iso_42001:A-6-2-4
+      - aigf_iso_42001:A-6-2-6
+      - aigf_nist_sp_800_53r5:ca-2
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:au-6
+      - aigf_nist_sp_800_53r5:ra-10
+      - aigf_nist_sp_800_53r5:sa-11
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-7
+      - aigf_nist_sp_800_53r5:si-15
+  - item_id: mi-16
+    source_file: docs/_mitigations/mi-16_preserving-source-data-access-controls-in-ai-systems.md
+    sequence: 16
+    title: Preserving Source Data Access Controls in AI Systems
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: data
+    mitigates:
+      - ri-2
+      - ri-22
+    related_mitigations:
+      - mi-12
+      - mi-2
+      - mi-4
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-4
+      - aigf_iso_42001:A-7-2
+      - aigf_iso_42001:A-7-3
+      - aigf_iso_42001:A-9-2
+      - aigf_nist_sp_800_53r5:ac-3
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:ac-6
+      - aigf_nist_sp_800_53r5:ac-16
+      - aigf_nist_sp_800_53r5:ac-21
+      - aigf_nist_sp_800_53r5:au-2
+      - aigf_nist_sp_800_53r5:au-6
+      - aigf_nist_sp_800_53r5:ca-7
+      - aigf_nist_sp_800_53r5:ca-8
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-7
+  - item_id: mi-17
+    source_file: docs/_mitigations/mi-17_ai-firewall-implementation-and-management.md
+    sequence: 17
+    title: AI Firewall Implementation and Management
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: filtering
+    mitigates:
+      - ri-7
+      - ri-10
+      - ri-18
+      - ri-20
+    related_mitigations:
+      - mi-3
+      - mi-8
+      - mi-15
+    cites:
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iso_42001:A-6-1-3
+      - aigf_iso_42001:A-6-2-2
+      - aigf_iso_42001:A-9-2
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:sc-5
+      - aigf_nist_sp_800_53r5:sc-7
+      - aigf_nist_sp_800_53r5:si-3
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:si-10
+      - aigf_nist_sp_800_53r5:si-15
+  - item_id: mi-18
+    source_file: docs/_mitigations/mi-18_agent-authority-least-privilege-framework.md
+    sequence: 18
+    title: Agent Authority Least Privilege Framework
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: access
+    mitigates:
+      - ri-24
+      - ri-18
+    related_mitigations:
+      - mi-12
+      - mi-3
+      - mi-1
+      - mi-19
+      - mi-20
+      - mi-22
+    cites:
+      - aigf_atr:ATR-2026-00012
+      - aigf_atr:ATR-2026-00040
+      - aigf_atr:ATR-2026-00098
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iso_42001:A-9-2
+      - aigf_iso_42001:A-6-2-6
+      - aigf_nist_sp_800_53r5:ac-6
+      - aigf_nist_sp_800_53r5:ac-2
+      - aigf_nist_sp_800_53r5:ac-3
+      - aigf_nist_sp_800_53r5:ac-5
+      - aigf_nist_sp_800_53r5:cm-7
+  - item_id: mi-19
+    source_file: docs/_mitigations/mi-19_tool-chain-validation-and-sanitization.md
+    sequence: 19
+    title: Tool Chain Validation and Sanitization
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: filtering
+    mitigates:
+      - ri-25
+      - ri-10
+      - ri-24
+    related_mitigations:
+      - mi-3
+      - mi-18
+    cites:
+      - aigf_atr:ATR-2026-00011
+      - aigf_atr:ATR-2026-00012
+      - aigf_atr:ATR-2026-00013
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_nist_sp_800_53r5:si-10
+      - aigf_nist_sp_800_53r5:si-15
+      - aigf_nist_sp_800_53r5:sc-4
+  - item_id: mi-20
+    source_file: docs/_mitigations/mi-20_mcp-server-security-governance.md
+    sequence: 20
+    title: MCP Server Security Governance
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: sourcing
+    mitigates:
+      - ri-26
+      - ri-8
+      - ri-1
+    related_mitigations:
+      - mi-7
+      - mi-4
+    cites:
+      - aigf_atr:ATR-2026-00010
+      - aigf_iosco_supervisory_toolkit:t4-4
+      - aigf_nist_sp_800_53r5:sa-9
+      - aigf_nist_sp_800_53r5:sc-8
+      - aigf_nist_sp_800_53r5:si-4
+      - aigf_nist_sp_800_53r5:sr-3
+      - aigf_nist_sp_800_53r5:sr-4
+      - aigf_nist_sp_800_53r5:sr-5
+  - item_id: mi-21
+    source_file: docs/_mitigations/mi-21_agent-decision-audit-and-explainability.md
+    sequence: 21
+    title: Agent Decision Audit and Explainability
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: DET
+    mitigation_domain: monitoring
+    mitigates:
+      - ri-24
+      - ri-25
+      - ri-22
+    related_mitigations:
+      - mi-4
+      - mi-11
+    cites:
+      - aigf_eu_ai_act:c3-s2-a12
+      - aigf_eu_ai_act:c3-s3-a26
+      - aigf_eu_ai_act:c9-s1-a72
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_eu_ai_act:c9-s4-a86
+      - aigf_iosco_supervisory_toolkit:t2-recordkeeping
+      - aigf_iosco_supervisory_toolkit:t3-7
+      - aigf_iosco_supervisory_toolkit:t6-1
+      - aigf_iosco_supervisory_toolkit:t6-3
+      - aigf_iosco_supervisory_toolkit:t6-4
+      - aigf_iosco_supervisory_toolkit:t6-5
+      - aigf_iso_42001:A-8-3
+      - aigf_iso_42001:A-6-2-6
+      - aigf_nist_sp_800_53r5:au-2
+      - aigf_nist_sp_800_53r5:au-3
+      - aigf_nist_sp_800_53r5:au-6
+      - aigf_nist_sp_800_53r5:ca-7
+  - item_id: mi-22
+    source_file: docs/_mitigations/mi-22_multi-agent-isolation-and-segmentation.md
+    sequence: 22
+    title: Multi-Agent Isolation and Segmentation
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: access
+    mitigates:
+      - ri-28
+      - ri-24
+      - ri-27
+    related_mitigations:
+      - mi-18
+      - mi-12
+    cites:
+      - aigf_atr:ATR-2026-00030
+      - aigf_atr:ATR-2026-00076
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_nist_sp_800_53r5:sc-7
+      - aigf_nist_sp_800_53r5:sc-32
+      - aigf_nist_sp_800_53r5:ac-4
+      - aigf_nist_sp_800_53r5:sc-3
+  - item_id: mi-23
+    source_file: docs/_mitigations/mi-23_agentic-system-credential-protection-framework.md
+    sequence: 23
+    title: Agentic System Credential Protection Framework
+    layout: mitigation
+    doc_status: Approved-Specification
+    mitigation_type: PREV
+    mitigation_domain: access
+    mitigates:
+      - ri-29
+      - ri-24
+      - ri-26
+    related_mitigations:
+      - mi-18
+      - mi-14
+      - mi-12
+    cites:
+      - aigf_atr:ATR-2026-00113
+      - aigf_iosco_supervisory_toolkit:t2-cybersecurity
+      - aigf_iosco_supervisory_toolkit:t3-5
+      - aigf_nist_sp_800_53r5:ia-5
+      - aigf_nist_sp_800_53r5:sc-28
+      - aigf_nist_sp_800_53r5:ac-3
+      - aigf_nist_sp_800_53r5:au-6
+  - item_id: mi-24
+    source_file: docs/_mitigations/mi-24_human-in-the-loop-action-approval-gate.md
+    sequence: 24
+    title: Human-in-the-Loop Action Approval Gate
+    layout: mitigation
+    doc_status: Draft
+    mitigation_type: PREV
+    mitigation_domain: oversight
+    mitigates:
+      - ri-24
+      - ri-18
+      - ri-22
+    related_mitigations:
+      - mi-18
+      - mi-11
+      - mi-21
+    cites:
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_iso_42001:A-6-2-6
+      - aigf_iso_42001:A-9-2
+      - aigf_nist_sp_800_53r5:ac-3
+      - aigf_nist_sp_800_53r5:ac-5
+      - aigf_nist_sp_800_53r5:ac-6
+      - aigf_nist_sp_800_53r5:au-10
+      - aigf_nist_sp_800_53r5:si-4
+  - item_id: mi-25
+    source_file: docs/_mitigations/mi-25_skill-plugin-integrity-and-governance.md
+    sequence: 25
+    title: Skill/Plugin Integrity and Governance
+    layout: mitigation
+    doc_status: Draft
+    mitigation_type: PREV
+    mitigation_domain: sourcing
+    mitigates:
+      - ri-30
+      - ri-8
+      - ri-9
+    related_mitigations:
+      - mi-20
+      - mi-19
+      - mi-18
+      - mi-15
+    cites:
+      - aigf_nist_sp_800_53r5:sr-3
+      - aigf_nist_sp_800_53r5:sr-4
+      - aigf_nist_sp_800_53r5:sr-5
+      - aigf_nist_sp_800_53r5:si-7
+      - aigf_nist_sp_800_53r5:cm-7
+use_cases:
+  - item_id: uc-1
+    source_file: docs/_usecases/uc-1_credit-risk-analysis.md
+    sequence: 1
+    title: Credit Risk Analysis
+    layout: usecase
+    doc_status: Draft
+    category: Risk_Management_and_Compliance
+    description: An agent that performs credit risk analysis for small business loan applications
+    end_user: Risk analyst, loan officer
+    business_value: Reduces loan approval times from days to hours while standardizing risk
+      assessment
+    related_risks:
+      - ri-1
+      - ri-4
+      - ri-17
+      - ri-19
+    related_mitigations:
+      - mi-1
+      - mi-4
+      - mi-5
+    data_classifications:
+      - name: Customer_PII_Data
+        data_types:
+          - Credit applicant identity and contact information
+          - Business ownership and structure details
+      - name: Sensitive_Financial_Data
+        data_types:
+          - Individual credit application records and financial statements
+          - Account balances, income, and liability data
+          - Credit scores (input and agent-generated)
+      - name: Internal_Proprietary_Data
+        data_types:
+          - Proprietary internal lending policies
+          - Risk assessment models and scoring thresholds
+    data_handling_aspects:
+      - Centralized
+      - Privacy_Preserving
+    regulatory_concerns:
+      - name: ECOA / Fair Lending
+        url: https://www.consumerfinance.gov/compliance/compliance-resources/other-applicable-requirements/equal-credit-opportunity-act/
+        jurisdiction: US
+    further_reading:
+      - name: Machine Learning in Credit Risk (Working Paper No. 1019)
+        url: https://www.bis.org/publ/work1019.htm
+        source: BIS
+      - name: AI in Credit Underwriting
+        url: https://www.accenture.com/us-en/insights/banking/credit-risk-ai
+        source: Accenture
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_sr11_7:overview
+      - aigf_sr11_7:s2-dev
+      - aigf_sr11_7:s3
+      - aigf_sr11_7:s4-inventory
+  - item_id: uc-2
+    source_file: docs/_usecases/uc-2_autonomous-wealth-management.md
+    sequence: 2
+    title: Autonomous Wealth Management
+    layout: usecase
+    doc_status: Draft
+    category: Trading_and_Investment
+    description: An autonomous agent that manages client portfolios over long time horizons,
+      balancing market volatility with rigid adherence to client risk profiles
+    end_user: Wealth advisor, financial planner, retail wealth client
+    business_value: Solves fiduciary inconsistency by maintaining long-term constraint adherence
+      while adapting to market conditions
+    related_risks:
+      - ri-1
+      - ri-4
+      - ri-6
+      - ri-14
+      - ri-17
+      - ri-19
+    related_mitigations:
+      - mi-1
+      - mi-4
+      - mi-5
+      - mi-11
+    data_classifications:
+      - name: PHI_Other_Personal_Data
+        data_types:
+          - Health and life events linked to financial decisions (illness, disability)
+          - Personal circumstances affecting risk tolerance (marriage, retirement, bereavement)
+      - name: Customer_PII_Data
+        data_types:
+          - Client identity and contact information
+          - Long-term risk tolerance profiles (versioned over multi-year relationship)
+      - name: Sensitive_Financial_Data
+        data_types:
+          - Client portfolio holdings and balances
+          - Investment Policy Statement constraints and ethical restrictions
+          - Proprietary compliance and regulatory rule sets
+    data_handling_aspects:
+      - Centralized
+      - Privacy_Preserving
+    regulatory_concerns:
+      - name: MiFID II
+        url: https://www.esma.europa.eu/regulation/post-trading/mifid-ii-and-mifir
+        jurisdiction: EU
+      - name: SEC Regulation Best Interest
+        url: https://www.sec.gov/info/edgar/regsbi-overview
+        jurisdiction: US
+      - name: GDPR Article 22
+        url: https://gdpr-info.eu/art-22-gdpr/
+        jurisdiction: EU
+    further_reading:
+      - name: AI and Machine Learning in Capital Markets (2021)
+        url: https://www.iosco.org/library/pubdocs/pdf/IOSCOPD658.pdf
+        source: IOSCO
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a15
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_ffiec_itbooklets:dam-3
+      - aigf_ffiec_itbooklets:mgt-2
+      - aigf_nist_ai_600_1:2-2
+      - aigf_nist_ai_600_1:2-4
+      - aigf_nist_ai_600_1:2-8
+      - aigf_sr11_7:overview
+      - aigf_sr11_7:s2-dev
+      - aigf_sr11_7:s2-use
+      - aigf_sr11_7:s3
+      - aigf_sr11_7:s3-conceptual
+      - aigf_sr11_7:s4-board
+      - aigf_sr11_7:s4-inventory
+  - item_id: uc-3
+    source_file: docs/_usecases/uc-3_loan-approval.md
+    sequence: 3
+    title: Loan Approval
+    layout: usecase
+    doc_status: Draft
+    category: Risk_and_Compliance
+    description: A multi-agent loan approval workflow that automates document intake, fraud
+      detection, credit risk assessment, decisioning, pricing, human review, agreement generation,
+      e-signature, and disbursement.
+    end_user: Loan officer, credit risk analyst, compliance officer, applicant
+    business_value: Reduces loan approval cycle time while improving consistency, auditability,
+      fraud detection, and risk-based pricing.
+    related_risks:
+      - ri-1
+      - ri-4
+      - ri-6
+      - ri-14
+      - ri-17
+      - ri-19
+    related_mitigations:
+      - mi-1
+      - mi-4
+      - mi-5
+      - mi-11
+    data_classifications:
+      - name: Customer_PII_Data
+        data_types:
+          - Applicant identity and contact information
+          - Government-issued identity documents
+          - Employment and address history
+      - name: Sensitive_Financial_Data
+        data_types:
+          - Loan applications and supporting financial documents
+          - Income, liabilities, assets, bank statements, and credit score data
+          - AI-generated risk scores, pricing recommendations, and decision rationale
+      - name: Internal_Proprietary_Data
+        data_types:
+          - Lending policies and underwriting thresholds
+          - Fraud detection rules and typologies
+          - Pricing models and risk appetite parameters
+    data_handling_aspects:
+      - Centralized
+      - Privacy_Preserving
+    regulatory_concerns:
+      - name: ECOA / Fair Lending
+        url: https://www.consumerfinance.gov/compliance/compliance-resources/other-applicable-requirements/equal-credit-opportunity-act/
+        jurisdiction: US
+      - name: GDPR Article 22
+        url: https://gdpr-info.eu/art-22-gdpr/
+        jurisdiction: EU
+    further_reading:
+      - name: Machine Learning in Credit Risk (Working Paper No. 1019)
+        url: https://www.bis.org/publ/work1019.htm
+        source: BIS
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+  - item_id: uc-4
+    source_file: docs/_usecases/uc-4_anti-financial-crime-investigation.md
+    sequence: 4
+    title: Anti-Financial Crime Investigation
+    layout: usecase
+    doc_status: Draft
+    category: Risk_and_Compliance
+    description: A GenAI assistant that supports L2 anti-financial-crime investigators across
+      the AML investigation workflow, from alert triage and case enrichment through disposition
+      to drafting the STR/SAR for MLRO/BSA officer review and filing.
+    end_user: L2 AML investigator, financial crime analyst, MLRO/BSA officer
+    business_value: Reduces investigation handling time and alert backlog while improving
+      narrative consistency, evidence traceability, and the defensibility of dispositions
+      and STR/SAR filings.
+    related_risks:
+      - ri-1
+      - ri-2
+      - ri-4
+      - ri-10
+      - ri-17
+      - ri-18
+      - ri-19
+      - ri-22
+    related_mitigations:
+      - mi-1
+      - mi-4
+      - mi-5
+      - mi-11
+      - mi-13
+      - mi-14
+      - mi-16
+      - mi-17
+      - mi-21
+    data_classifications:
+      - name: Customer_PII_Data
+        data_types:
+          - KYC/CDD identity records and beneficial ownership information
+          - Politically exposed person (PEP) status and sanctions/name-screening match details
+          - Customer risk ratings and relationship history
+      - name: Sensitive_Financial_Data
+        data_types:
+          - Individual transaction records and payment history for subjects and counterparties
+          - Account balances and cross-border funds-flow data
+          - AI-generated risk indicators and disposition recommendations
+      - name: Confidential_Financial_Data
+        data_types:
+          - Draft and filed STR/SAR narratives and supporting case files
+          - Internal watchlists and prior investigation outcomes
+          - Law enforcement requests and regulator correspondence
+      - name: Internal_Proprietary_Data
+        data_types:
+          - Transaction monitoring scenarios, thresholds, and alert logic
+          - Money laundering typology libraries and red-flag indicators
+          - Investigation procedures and disposition criteria
+    data_handling_aspects:
+      - Centralized
+      - Privacy_Preserving
+    regulatory_concerns:
+      - name: BSA / FinCEN Suspicious Activity Reporting (31 CFR § 1020.320)
+        url: https://www.ecfr.gov/current/title-31/subtitle-B/chapter-X/part-1020/subpart-C/section-1020.320
+        jurisdiction: US
+      - name: EU Anti-Money Laundering Regulation (Regulation (EU) 2024/1624)
+        url: https://eur-lex.europa.eu/eli/reg/2024/1624/oj
+        jurisdiction: EU
+      - name: Tipping-Off Prohibition (Directive (EU) 2015/849 Art. 39; Regulation (EU) 2024/1624
+          Art. 73)
+        url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015L0849
+        jurisdiction: EU
+      - name: FATF Recommendations (R.20 Suspicious Transaction Reporting, R.21 Tipping-Off
+          and Confidentiality)
+        url: https://www.fatf-gafi.org/en/publications/Fatfrecommendations/Fatf-recommendations.html
+        jurisdiction: International
+    further_reading:
+      - name: Opportunities and Challenges of New Technologies for AML/CFT
+        url: https://www.fatf-gafi.org/en/publications/Digitaltransformation/Opportunities-challenges-new-technologies-for-aml-cft.html
+        source: FATF
+      - name: Principles for Using Artificial Intelligence and Machine Learning in Financial
+          Crime Compliance
+        url: https://www.wolfsberg-group.org/resources/innovation/93
+        source: Wolfsberg Group
+      - name: 'Project Aurora: The Power of Data, Technology and Collaboration to Combat Money
+          Laundering Across Institutions and Borders'
+        url: https://www.bis.org/publ/othp66.htm
+        source: BIS
+    cites:
+      - aigf_eu_ai_act:c3-s2-a10
+      - aigf_eu_ai_act:c3-s2-a12
+      - aigf_eu_ai_act:c3-s2-a13
+      - aigf_eu_ai_act:c3-s2-a14
+      - aigf_sr11_7:overview
+      - aigf_sr11_7:s2-use
+      - aigf_sr11_7:s3
+      - aigf_sr11_7:s3-monitoring
+      - aigf_sr11_7:s4-inventory
+financial_data_classification:
+  - name: Public_Financial_Data
+    sensitivity: Low
+    description: Data that is publicly available and poses minimal risk if disclosed.
+    examples:
+      - Published financial statements and annual reports
+      - Public market prices and exchange rates
+      - Regulatory filings and public disclosures
+    storage_location: Public cloud, CDN
+    regulations: None specific
+    references:
+      - name: 'BCBS 239 P3: Accuracy and Integrity'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+  - name: Internal_Proprietary_Data
+    sensitivity: Medium
+    description: Data generated or held within the organization, not intended for public release.
+      Includes aggregated risk data, models, and internal policies. That provide an advantatage
+      to AI model training and development,  but do not contain sensitive customer information.
+    examples:
+      - Aggregated transaction data and internal metrics
+      - Risk model parameters and lending policies
+      - Stress test assumptions and scenario data
+      - Internal performance and financial reporting
+    storage_location: Private cloud, internal servers
+    regulations: SOX
+    references:
+      - name: SOX Section 302/404
+        url: https://www.sec.gov/spotlight/sarbanes-oxley.htm
+        jurisdiction: US
+      - name: 'BCBS 239 P1: Governance'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P3: Accuracy and Integrity'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P4: Completeness'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+  - name: Confidential_Financial_Data
+    sensitivity: High
+    description: Data that contains sensitive financial information about the firm or its
+      customers. Subject to strict access controls and regulatory protections.
+    examples:
+      - Customer account details and transaction history
+      - Credit risk profiles and internal ratings
+      - Proprietary trading strategies and model outputs
+      - Internal audit findings and compliance reports
+    storage_location: Encrypted storage, access-controlled systems
+    regulations: GLBA, GDPR, CCPA, BCBS 239
+    references:
+      - name: 'GLBA: Safeguards Rule'
+        url: https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act
+        jurisdiction: US
+      - name: 'GDPR Article 5: Data Quality Principles'
+        url: https://gdpr-info.eu/art-5-gdpr/
+        jurisdiction: EU
+      - name: 'CCPA: Consumer Privacy Rights'
+        url: https://oag.ca.gov/privacy/ccpa
+        jurisdiction: US
+      - name: 'BCBS 239 P1: Governance'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P3: Accuracy and Integrity'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+  - name: Customer_PII_Data
+    sensitivity: High
+    description: Non-public personal information (NPI) about consumers obtained in the course
+      of providing financial services. Covers identity, contact, and account-level information
+      as defined under GLBA.
+    examples:
+      - Customer names, addresses, and contact details
+      - Account numbers and financial history
+      - Credit application data and income declarations
+      - Long-term relationship and preference profiles
+    storage_location: Encrypted storage, access-controlled systems
+    regulations: GLBA, GDPR, CCPA
+    references:
+      - name: 'GLBA: Safeguards Rule (NPI)'
+        url: https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act
+        jurisdiction: US
+      - name: 'GDPR Article 4: Definition of Personal Data'
+        url: https://gdpr-info.eu/art-4-gdpr/
+        jurisdiction: EU
+      - name: 'CCPA: Consumer Personal Information'
+        url: https://oag.ca.gov/privacy/ccpa
+        jurisdiction: US
+      - name: 'BCBS 239 P2: Data Architecture and IT Infrastructure'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+  - name: Sensitive_Financial_Data
+    sensitivity: High
+    description: Detailed financial data about individuals or entities that reveals sensitive
+      business operations, transaction behaviour, or financial position. Subject to multiple
+      financial privacy regulations. Data that should be handle with care and only used for
+      specific purposes,  such as model training or risk assessment, with appropriate safeguards
+      in place.
+    examples:
+      - Individual transaction records and payment history
+      - Account balances and investment holdings
+      - Credit scores (input and model-generated)
+      - Investment Policy Statements and portfolio constraints
+    storage_location: Encrypted storage, access-controlled systems
+    regulations: GLBA, PSD2, GDPR, CCPA, MiFID II
+    references:
+      - name: 'GLBA: Safeguards Rule'
+        url: https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act
+        jurisdiction: US
+      - name: 'PSD2: Payment Services Directive'
+        url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32015L2366
+        jurisdiction: EU
+      - name: 'GDPR Article 5: Data Quality Principles'
+        url: https://gdpr-info.eu/art-5-gdpr/
+        jurisdiction: EU
+      - name: 'CCPA: Consumer Privacy Rights'
+        url: https://oag.ca.gov/privacy/ccpa
+        jurisdiction: US
+      - name: 'BCBS 239 P3: Accuracy and Integrity'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P5: Timeliness'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'NIST SP 800-60: Information Type Categorization'
+        url: https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final
+        jurisdiction: US
+  - name: Restricted_Financial_Data
+    sensitivity: Critical
+    description: Data that is highly sensitive and whose compromise could lead to severe financial,
+      operational, or reputational damage. Subject to the most stringent access controls and
+      regulatory protections. Ment only for a small group of people in the organization, such
+      as senior management, risk officers, and model developers.
+    examples:
+      - Payment card data (PAN) and cardholder information
+      - Credentials and access tokens for financial systems
+      - Proprietary trading algorithms and model IP
+      - Encryption keys and cryptographic material
+    storage_location: High-security encrypted storage, isolated systems, HSM for keys
+    regulations: PCI DSS, GLBA, Basel III/IV, SR 11-7
+    references:
+      - name: 'PCI DSS v4.0: Cardholder Data Environment'
+        url: https://www.pcisecuritystandards.org/document_library/
+        jurisdiction: International
+      - name: 'GLBA: Safeguards Rule'
+        url: https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act
+        jurisdiction: US
+      - name: 'BCBS 239 P1: Governance'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'NIST SP 800-60: Information Type Categorization'
+        url: https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final
+        jurisdiction: US
+  - name: MNPI_Data
+    sensitivity: High
+    description: Material Non-Public Information (MNPI) about publicly traded companies or
+      financial instruments. Subject to insider trading laws and strict confidentiality requirements
+      under securities regulations.
+    examples:
+      - Unreleased earnings reports and financial forecasts
+      - M&A activity and strategic initiatives
+      - Significant contract wins or losses
+      - Regulatory investigations or legal proceedings
+    storage_location: Encrypted storage, access-controlled systems, strict need-to-know basis
+    regulations: SEC Insider Trading Rules, EU Market Abuse Regulation (MAR)
+    references:
+      - name: SEC Insider Trading Rules
+        url: https://www.sec.gov/fast-answers/answersinsiderhtm.html
+        jurisdiction: US
+      - name: EU Market Abuse Regulation (MAR)
+        url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32014R0598
+        jurisdiction: EU
+  - name: PHI_Other_Personal_Data
+    sensitivity: Critical
+    description: Personal data revealing health, biometric, racial or ethnic origin, genetic,
+      or other highly sensitive characteristics linked to financial decisions. Subject to
+      the most restrictive processing conditions under GDPR Art 9 and CCPA Sensitive PI —
+      explicit consent or specific legal basis required.
+    examples:
+      - Health events and medical conditions linked to financial decisions
+      - Biometric identifiers used for authentication
+      - Personal life events affecting risk profiles (disability, chronic illness)
+      - Racial or ethnic origin data arising in credit or insurance contexts
+    storage_location: Isolated encrypted systems, TEE recommended, strict access controls
+    regulations: GDPR Art 9, CCPA Sensitive PI, HIPAA (if health-adjacent)
+    references:
+      - name: 'GDPR Article 9: Special Categories of Personal Data'
+        url: https://gdpr-info.eu/art-9-gdpr/
+        jurisdiction: EU
+      - name: 'CCPA: Sensitive Personal Information'
+        url: https://oag.ca.gov/privacy/ccpa
+        jurisdiction: US
+      - name: 'NIST SP 800-60: Information Type Categorization'
+        url: https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final
+        jurisdiction: US
+      - name: HIPAA Privacy Rule
+        url: https://www.hhs.gov/hipaa/for-professionals/privacy/index.html
+        jurisdiction: US
+  - name: Risk_Aggregation_Data
+    sensitivity: High
+    description: Aggregated risk exposures and positions across the firm, subject to BCBS
+      239 principles for accuracy, completeness, timeliness, and adaptability. Distinct from
+      individual customer data — this is firm-level risk intelligence requiring specific data
+      lineage and governance controls.
+    examples:
+      - Aggregated credit exposures and concentration data
+      - Trading book positions and market risk metrics
+      - Liquidity gaps and funding profiles
+      - Stress test outputs and capital adequacy data
+    storage_location: Secure internal systems with full data lineage and audit trail
+    regulations: BCBS 239, Basel III/IV, SR 11-7
+    references:
+      - name: 'BCBS 239 P3: Accuracy and Integrity'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P4: Completeness'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P5: Timeliness'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'BCBS 239 P6: Adaptability'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'SR 11-7: Model Risk Management'
+        url: https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm
+        jurisdiction: US
+  - name: Critical_Financial_Data
+    sensitivity: Critical
+    description: Data whose compromise could cause severe financial, operational, or reputational
+      damage. Includes payment card data (PAN), credentials, and proprietary IP such as trading
+      algorithms. Excludes Sensitive Authentication Data which must never be stored.
+    examples:
+      - Payment card numbers (PAN) and cardholder data
+      - Banking credentials and access tokens
+      - Proprietary trading algorithms and model IP
+      - Encryption keys and cryptographic material
+    storage_location: High-security encrypted storage, isolated systems, HSM for keys
+    regulations: PCI DSS (CHD), GLBA, Basel III
+    references:
+      - name: 'PCI DSS v4.0: Cardholder Data Environment'
+        url: https://www.pcisecuritystandards.org/document_library/
+        jurisdiction: International
+      - name: 'GLBA: Safeguards Rule'
+        url: https://www.ftc.gov/business-guidance/privacy-security/gramm-leach-bliley-act
+        jurisdiction: US
+      - name: 'BCBS 239 P1: Governance'
+        url: https://www.bis.org/publ/bcbs239.htm
+        jurisdiction: International
+      - name: 'NIST SP 800-60: Information Type Categorization'
+        url: https://csrc.nist.gov/publications/detail/sp/800-60/vol-1-rev-1/final
+        jurisdiction: US
+  - name: Payment_Authentication_Data
+    sensitivity: Critical
+    description: Sensitive Authentication Data (SAD) as defined by PCI DSS. Must never be
+      stored after payment authorisation is complete, without exception. Distinct from Cardholder
+      Data — no compensating controls exist; post-authorisation storage is prohibited regardless
+      of encryption.
+    examples:
+      - Full magnetic stripe data or chip equivalent
+      - CVV2/CVC2/CID card verification values
+      - PIN blocks and encrypted PINs
+      - Full card credentials used in authorisation
+    storage_location: Never stored post-authorisation — processing only, in-memory
+    regulations: PCI DSS (SAD — never store rule)
+    references:
+      - name: 'PCI DSS v4.0: Sensitive Authentication Data (Req 3.2)'
+        url: https://www.pcisecuritystandards.org/document_library/
+        jurisdiction: International
+ai_use_cases:
+  - name: Customer_and_Relationship_Management
+    use_case_areas:
+      - name: Personalized_Financial_Services
+        use_case_names:
+          - Adaptive_Product_Recommendations
+          - Dynamic_Pricing_and_Offers
+      - name: Customer_Service_and_Support
+        use_case_names:
+          - Conversational_Agents_and_Chatbots
+          - Voice_Assistants
+          - AI_Onboarding_and_KYC
+      - name: Retention_and_Churn
+        use_case_names:
+          - Behavioral_Segmentation
+          - Churn_Prediction
+  - name: Risk_and_Compliance
+    use_case_areas:
+      - name: Fraud_Detection_and_Prevention
+        use_case_names:
+          - Transaction_Anomaly_Detection
+          - Identity_Verification_Document_Face_Behavioral
+          - Synthetic_Identity_Detection
+      - name: Credit_Risk_and_Scoring
+        use_case_names:
+          - Alternative_Data_Credit_Models
+          - Continuous_Credit_Monitoring
+          - Loan_Approval_and_Underwriting
+      - name: Regulatory_Compliance_RegTech
+        use_case_names:
+          - AML_Surveillance_and_Sanctions_Screening
+          - Transaction_Monitoring
+          - Automated_Regulatory_Reporting
+          - Explainable_AI_Model_Transparency
+  - name: Investment_and_Portfolio_Management
+    use_case_areas:
+      - name: Algorithmic_and_Quant_Trading
+        use_case_names:
+          - Market_Forecasting_Models
+          - Reinforcement_Learning_Strategies
+          - News_and_Sentiment_Signals
+      - name: Wealth_and_Robo_Advisory
+        use_case_names:
+          - Personalized_Portfolio_Construction
+          - Continuous_Rebalancing
+          - Goal_Based_Investing
+      - name: Asset_Analytics
+        use_case_names:
+          - ESG_Scoring
+          - Market_Anomaly_Detection
+          - Risk_Factor_Modeling
+  - name: Operations_and_Process_Optimization
+    use_case_areas:
+      - name: Process_Automation
+        use_case_names:
+          - Document_Intake_and_Extraction
+          - Reconciliation_Automation
+          - Claims_Processing
+      - name: Back_Office_Optimization
+        use_case_names:
+          - Liquidity_and_Cashflow_Forecasting
+          - Treasury_Operations_Automation
+          - IT_Observability_and_Predictive_Maintenance
+      - name: HR_and_Talent
+        use_case_names:
+          - Workforce_Analytics
+          - Capacity_Planning
+  - name: Strategic_Insights_and_Decision_Support
+    use_case_areas:
+      - name: Financial_Forecasting
+        use_case_names:
+          - Revenue_and_Expense_Prediction
+          - Balance_Sheet_and_Capital_Planning
+          - Scenario_and_Stress_Testing
+      - name: Market_and_Competitive_Intelligence
+        use_case_names:
+          - NLP_Market_Scanning
+          - Competitor_Trend_Analysis
+      - name: Product_and_Pricing_Optimization
+        use_case_names:
+          - Demand_Modeling
+          - Dynamic_Rate_Setting
+      - name: AI_Governance_and_Ethics
+        use_case_names:
+          - Bias_Detection_and_Mitigation
+          - Model_Risk_Management
+          - Auditability_and_Lineage
+cross_cutting_capabilities:
+  - Data_Engineering_and_Feature_Stores
+  - MLOps_and_Model_Lifecycle
+  - Privacy_Preserving_AI_Federated_Learning_Synthetic_Data
+  - Security_and_Adversarial_Robustness
+  - Monitoring_Drift_and_Performance
+ai_deployment_model_taxonomy:
+  - name: ai_type
+    options:
+      - name: Static_AI
+        description: Traditional AI/ML models with fixed logic and parameters after training
+          (e.g., classical ML, rule-based systems).
+      - name: Dynamic_AI
+        description: AI/ML models that adapt or retrain over time based on new data (e.g.,
+          online learning, adaptive models).
+      - name: Generative_AI
+        description: Models that generate new content, data, or predictions (e.g., LLMs, diffusion
+          models, GenAI).
+      - name: Agentic_AI
+        description: AI systems capable of autonomous decision-making and actions, often with
+          feedback loops (e.g., AI agents, RPA bots).
+      - name: Composite_AI
+        description: Solutions combining multiple AI paradigms (e.g., ensemble models, hybrid
+          AI, multi-modal AI).
+  - name: architecture_pattern
+    options:
+      - name: Classical_ML
+        description: Supervised, unsupervised, or reinforcement learning models using structured
+          data.
+      - name: Deep_Learning
+        description: Neural network-based architectures (CNNs, RNNs, Transformers, etc.).
+      - name: Generative_AI
+        description: LLMs, diffusion models, GANs, and other generative architectures.
+      - name: Agentic/Autonomous_AI
+        description: Multi-agent systems, autonomous agents, and agent-based modeling.
+      - name: Hybrid/Composite
+        description: Architectures combining ML, GenAI, rules, and/or agentic components.
+      - name: Federated_Learning
+        description: Distributed learning across multiple data sources without centralizing
+          data.
+  - name: workflow_pattern
+    options:
+      - name: Prompt_Chaining
+        description: LLM-enabled steps execute in a fixed sequence where each step processes
+          the output of the previous one, with optional programmatic gates between steps.
+          Control flow is defined in code.
+      - name: Routing
+        description: An input is classified and directed to a specialized follow-up task or
+          handler, allowing prompts and tools to be optimized per category.
+      - name: Parallelization
+        description: Multiple LLM-enabled tasks run concurrently and their outputs are aggregated,
+          either by sectioning a task into independent subtasks or by voting across runs for
+          higher confidence.
+      - name: Orchestrator_Workers
+        description: A central LLM decomposes a task, delegates subtasks to worker LLMs, and
+          synthesizes their results, while the orchestration logic remains in predefined code
+          paths.
+      - name: Evaluator_Optimizer
+        description: One LLM generates a response while another evaluates it against defined
+          criteria and provides feedback in an iterative refinement loop.
+  - name: agent_pattern
+    options:
+      - name: Autonomous_Agent
+        description: A single LLM dynamically directs its own processes and tool usage in
+          a loop, planning and acting on environmental feedback until a stopping condition
+          is met.
+      - name: Multi_Agent
+        description: Multiple autonomous agents coordinate to accomplish a task, including
+          agent-to-agent delegation and communication, where control flow emerges from agent
+          decisions rather than predefined code.
+  - name: deployment_type
+    options:
+      - name: On_Premises
+        description: Deployed within the organization's own infrastructure/data centers.
+      - name: Private_Cloud
+        description: Hosted in a dedicated cloud environment for a single organization.
+      - name: Public_Cloud
+        description: Hosted in a shared cloud environment (AWS, Azure, GCP, etc.).
+      - name: Hybrid_Cloud
+        description: Combination of on-premises and cloud resources.
+      - name: Hosted_SaaS
+        description: AI/ML/GenAI provided as a managed service by a third party.
+      - name: Edge/On_Device
+        description: Deployed on local devices or edge infrastructure for low-latency or privacy.
+  - name: data_handling
+    options:
+      - name: Centralized
+        description: All data is aggregated and processed in a central location.
+      - name: Federated
+        description: Data remains distributed; only model updates or insights are shared.
+      - name: Synthetic_Data
+        description: Use of artificially generated data for training, testing, or privacy.
+      - name: Privacy_Preserving
+        description: Techniques such as differential privacy, encryption, or secure enclaves.
+  - name: regulatory_alignment
+    options:
+      - name: RegTech_Compliant
+        description: Designed to meet regulatory requirements (e.g., explainability, auditability,
+          traceability).
+      - name: Cross_Border
+        description: Supports data residency and sovereignty requirements for multi-jurisdictional
+          deployments.
+      - name: Sector_Specific
+        description: Tailored for financial industry standards (e.g., PCI DSS, GLBA, Basel
+          III).
+  - name: operational_model
+    options:
+      - name: Batch
+        description: Processes data in scheduled batches (e.g., overnight risk calculations).
+      - name: Real_Time
+        description: Processes data and produces outputs in real time (e.g., fraud detection).
+      - name: Human_in_the_Loop
+        description: Requires human validation or intervention at key steps.
+      - name: Fully_Autonomous
+        description: Operates end-to-end without human intervention.
+  - name: integration_pattern
+    options:
+      - name: API_Based
+        description: Exposed via REST/gRPC APIs for integration with other systems.
+      - name: Embedded
+        description: Integrated directly into business applications or workflows.
+      - name: Event_Driven
+        description: Triggered by events or message queues (e.g., Kafka, RabbitMQ).
+      - name: Batch_File
+        description: Consumes or produces files for integration (e.g., CSV, XML).

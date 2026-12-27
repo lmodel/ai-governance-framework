@@ -22,6 +22,7 @@ public abstract class AigfItem  {
   private String layout;
   private String docStatus;
   private String sourceFile;
+  private List<AigfLinkedEntry> cites;
 
 
 }
