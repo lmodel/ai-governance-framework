@@ -9,6 +9,8 @@ import jsonschema
 import yaml
 from linkml.generators.jsonschemagen import JsonSchemaGenerator
 from linkml_runtime.loaders import yaml_loader
+from linkml_runtime.utils.schemaview import SchemaView
+from rdflib import RDF, Graph, URIRef
 
 import ai_governance_framework.datamodel.ai_governance_framework as dataclasses_model
 import ai_governance_framework.datamodel.ai_governance_framework_pydantic as pydantic_model
@@ -19,6 +21,7 @@ CATALOGUE = PACKAGE / "data" / "aigf-v3.yaml"
 SCHEMA = PACKAGE / "schema" / "ai_governance_framework.yaml"
 JSON_SCHEMA = ROOT / "project" / "jsonschema" / "ai_governance_framework.schema.json"
 BUILDER = ROOT / "scripts" / "build_catalogue.py"
+RDF_WRITER = ROOT / "scripts" / "catalogue_rdf.py"
 
 # FINOS's counts at the pinned commit, which the site's own pages list.
 COUNTS = {
@@ -39,11 +42,15 @@ def _catalogue():
     return yaml.safe_load(CATALOGUE.read_text(encoding="utf-8"))
 
 
-def _builder():
-    spec = importlib.util.spec_from_file_location("build_catalogue_check", BUILDER)
+def _script(path):
+    spec = importlib.util.spec_from_file_location(f"{path.stem}_check", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def _builder():
+    return _script(BUILDER)
 
 
 def test_the_catalogue_is_what_the_builder_writes():
@@ -86,3 +93,26 @@ def test_the_dataclasses_load_the_catalogue():
 def test_the_pydantic_models_load_the_catalogue():
     loaded = pydantic_model.AigfCatalogue.model_validate(_catalogue())
     assert len(loaded.mitigations) == COUNTS["mitigations"]
+
+
+def test_the_catalogue_converts_to_rdf():
+    """Every page becomes a node under the schema's namespace, and each risk a
+    mitigation names is one of those nodes."""
+    writer = _script(RDF_WRITER)
+    graph = writer.graph()
+    base = writer.namespace(SchemaView(str(SCHEMA)))
+    pages = {
+        section: set(graph.subjects(RDF.type, URIRef(base + name)))
+        for section, name in (
+            ("risks", "AigfRisk"),
+            ("mitigations", "AigfMitigation"),
+            ("use_cases", "AigfUseCase"),
+        )
+    }
+    for section, nodes in pages.items():
+        assert len(nodes) == COUNTS[section], section
+        assert all(str(node).startswith(base) for node in nodes), section
+    mitigated = set(graph.objects(None, URIRef(base + "mitigates")))
+    assert mitigated and mitigated <= pages["risks"]
+    turtle = graph.serialize(format="turtle")
+    assert len(Graph().parse(data=turtle, format="turtle")) == len(graph)

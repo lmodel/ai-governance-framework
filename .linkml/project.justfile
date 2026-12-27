@@ -26,6 +26,11 @@ build-mappings:
 check-mappings:
   uv run python scripts/build_sssom_mappings.py --check
 
+# Print the catalogue as RDF Turtle, with each page under the schema's namespace
+[group('model development')]
+catalogue-rdf:
+  @uv run python scripts/catalogue_rdf.py
+
 # ============ Knowledge bundle: the adapted domain schema ============
 
 # `../.lokf/schema/ai-governance-framework.yaml` is the copy `lokf adapt` writes from the
