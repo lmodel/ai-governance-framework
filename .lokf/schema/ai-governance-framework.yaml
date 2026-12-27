@@ -260,7 +260,7 @@ classes:
     - description
     - issuer
     - booklet_abbrev
-    - superseded_by
+    - aigf_superseded_by
     slot_usage:
       title:
         required: true
@@ -573,8 +573,11 @@ slots:
     description: The body that issued the entry.
   booklet_abbrev:
     description: The abbreviation of the FFIEC booklet the entry belongs to.
-  superseded_by:
+  aigf_superseded_by:
     description: The key of the entry in the same file that replaces this one in a newer edition.
+    slot_uri: ai_governance_framework:superseded_by
+    aliases:
+    - superseded_by
   reference_file:
     required: true
     description: The reference file's stem.
@@ -708,5 +711,5 @@ enums:
 notes:
 - 'Adapted for LOKF by `lokf adapt`. re-rooted on lokf:Concept: AigfItem, AigfDataClassification; dropped
   for LOKF''s: item_id; renamed, IRIs unchanged: version -> aigf_version, name -> aigf_name, url -> aigf_url,
-  source -> aigf_source, references -> aigf_references; folded into LOKF''s: title -> title, description
-  -> description.'
+  source -> aigf_source, references -> aigf_references, superseded_by -> aigf_superseded_by; folded into
+  LOKF''s: title -> title, description -> description.'
