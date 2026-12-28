@@ -5,6 +5,7 @@ finos/ai-governance-framework. These tests replace its one network call, `_get`,
 a table of answers, so they run offline.
 """
 
+import http.client
 import importlib.util
 import json
 import urllib.error
@@ -97,10 +98,10 @@ def test_a_drifted_copy(watch, monkeypatch, capsys):
 
 def test_a_failed_fetch_is_reported(watch, monkeypatch, capsys):
     def fail(url):
-        raise urllib.error.URLError("no route")
+        raise urllib.error.URLError(OSError("no route"))
 
     monkeypatch.setattr(watch, "_get", fail)
-    assert watch.main([]) == 1
+    assert watch.main([]) == 2
     assert "could not finish" in capsys.readouterr().out
 
 
@@ -143,3 +144,24 @@ def test_a_manifest_path_outside_the_tree_is_refused(
     monkeypatch.setattr(watch, "MANIFEST", manifest)
     with pytest.raises(ValueError):
         watch.pins()
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered
