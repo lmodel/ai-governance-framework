@@ -101,7 +101,7 @@ def test_a_failed_fetch_is_reported(watch, monkeypatch, capsys):
         raise urllib.error.URLError(OSError("no route"))
 
     monkeypatch.setattr(watch, "_get", fail)
-    assert watch.main([]) == 1
+    assert watch.main([]) == 2
     assert "could not finish" in capsys.readouterr().out
 
 
