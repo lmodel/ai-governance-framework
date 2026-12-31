@@ -1,5 +1,18 @@
 # Change Log
 
+## 2026-12-31
+
+* **Changed**: the adapt copy's description now names `AigfLinkedEntry`, the third root class, and `superseded_by`, the sixth renamed field; `.lokf/schema/ai-governance-framework.yaml`'s own generator note lists both, added with the catalogue's linked form.
+* **Changed**: names the `linkml_schema` symlink at the repository root, which `.linkml/CHANGELOG.md`'s 0.1.1 entry says links to this folder; the coverage sweep found the symlink cited nowhere.
+* **Changed**: added `just build-linked-catalogue`, the third builder `.linkml/CONTRIBUTING.md` now lists beside `just build-catalogue` and `just build-mappings`.
+* **Changed**: the pinned FINOS commit moved to `55234c4c`; `.linkml/scripts/check_upstream_release.py`'s `PINNED_COMMIT` now names it, and `.linkml/CHANGELOG.md`'s 0.4.0 entry says the merge only adds body text to mi-24 and changes no front matter.
+* **Changed**: the skills pin moved from v0.61.0 to v0.80.0; `.lokf/pyproject.toml` now pins `ktl==0.80.0`, which `.lokf/uv.lock` locks.
+* **Changed**: `.linkml/**` joined the workflow's path filter, so `.linkml/README.md` no longer waits for the weekly rebuild.
+* **Changed**: the description now says daily; the workflow's own schedule is `cron: "10 4 * * *"`, each day, not weekly.
+* **Changed**: the map now lists `.linkml/src/ai_governance_framework/queries` as a source and `linkml_schema` as an exclusion, the two tracked paths `knowledge-report.sh coverage` found under no named path, and names what `.lokf/` and `.release` yield, which the body's four buckets had left out.
+* **Added**: The linked catalogue, `aigf-v3.linked.yaml`; `.linkml/CHANGELOG.md`'s 0.4.0 entry adds it, and `knowledge-report.sh coverage` named its neighbour file, the query over it, uncovered.
+* **Added**: Find superseded citations, the how-to for the new `queries/superseded_citations.rq`; `knowledge-report.sh coverage` found the file under no concept's `resource` or `sources`.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

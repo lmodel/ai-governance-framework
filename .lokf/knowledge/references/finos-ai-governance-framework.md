@@ -18,8 +18,7 @@ sources:
     resource: LICENSE.spdx
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T21:48:14Z"
-  revision: cde50310ebeec25edc8ec55b83e4402e9f6b2ac4
+  at: "2026-12-31T13:26:23Z"
 status: draft
 ---
 
@@ -27,7 +26,7 @@ status: draft
 
 FINOS publishes the AI Governance Framework as a Jekyll site, built from the Markdown and YAML files of its repository.[^readme.md] `docs/_config.yml` names the edition `v3` and its release date 2026-10-26.[^config.yml]
 
-FINOS has no `v3` tag, so this project pins the commit that merged it, `67b8c3257695d5ede09d262798bf28a0e58d4740`.[^check_upstream_release.py] FINOS's tags are `v1` and `v2`.[^check_upstream_release.py]
+FINOS has no `v3` tag, so this project pins the commit that merged it, `55234c4c9f438cd1a4f0119670ebefc19a73003f`.[^check_upstream_release.py] FINOS's tags are `v1` and `v2`.[^check_upstream_release.py]
 
 FINOS declares CC-BY-4.0.[^license.spdx]
 

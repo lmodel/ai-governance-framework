@@ -12,6 +12,7 @@ sources:
   - resource: .linkml/src/ai_governance_framework/schema/ai_governance_framework.yaml
   - resource: .linkml/src/ai_governance_framework/data
   - resource: .linkml/src/ai_governance_framework/mappings
+  - resource: .linkml/src/ai_governance_framework/queries
   - resource: .linkml/src/ai_governance_framework/datamodel
   - resource: .linkml/scripts
   - resource: .linkml/tests
@@ -63,6 +64,8 @@ exclusions:
     reason: The Copilot skill builder, copies of the KTL templates that the weekly sync replaces.
   - resource: knowledge_bundle
     reason: A link to the bundle under an ordinary name.
+  - resource: linkml_schema
+    reason: A symlink to .linkml/src/ai_governance_framework/schema, which .linkml/CHANGELOG.md's 0.1.1 entry says links to that folder; datasets/ai-governance-framework-linkml-schema.md already names the folder's file.
   - resource: llms.txt
     reason: The pointer for agents, from the KTL template.
   - resource: .linkml/.copier-answers.yml
@@ -103,7 +106,7 @@ exclusions:
     reason: The test package marker.
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T20:55:33Z"
+  at: "2026-12-31T13:26:23Z"
 status: draft
 ---
 
@@ -112,8 +115,10 @@ status: draft
 Each source below yields the concepts that name it. Re-check a source with `bash .lokf/scripts/knowledge-report.sh worklist`, which lists the concepts whose sources moved.
 
 - **FINOS's tree** yields `datasets/finos-tree` and the typed concepts under `framework/`. Read it only through the pinned commit, and report a fault in it rather than editing it.
-- **`.linkml/`** yields the schema, the catalogue, the mappings, the examples and the playbooks.
+- **`.linkml/`** yields the schema, the catalogue, its linked form and the query beside it, the mappings, the examples and the playbooks.
 - **`.github/`** yields the workflows and the security policy.
 - **`website/`** yields the documentation site.
+- **`.lokf/justfile`, `.lokf/pyproject.toml` and `.lokf/schema/`** yield the adapt copy.
+- **`.release/`** yields how a release is cut.
 
 `bash .lokf/scripts/knowledge-report.sh coverage` counts the tracked files under no listed path.

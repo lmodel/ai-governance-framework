@@ -3,7 +3,7 @@ type: Dataset
 id: https://w3id.org/lmodel/ai-governance-framework/knowledge/datasets/adapt-copy
 genre: reference
 title: The adapt copy
-description: "`.lokf/schema/ai-governance-framework.yaml`, the copy `lokf adapt` writes from the schema: it re-roots `AigfItem` and `AigfDataClassification` on `Concept`, and renames `version`, `name`, `url`, `source` and `references` with an `aigf_` prefix."
+description: "`.lokf/schema/ai-governance-framework.yaml`, the copy `lokf adapt` writes from the schema: it re-roots `AigfItem`, `AigfDataClassification` and `AigfLinkedEntry` on `Concept`, and renames `version`, `name`, `url`, `source`, `references` and `superseded_by` with an `aigf_` prefix."
 resource: .lokf/schema/ai-governance-framework.yaml
 derivedFrom:
   - https://w3id.org/lmodel/ai-governance-framework/knowledge/datasets/ai-governance-framework-linkml-schema
@@ -21,7 +21,7 @@ sources:
   - resource: .lokf/schema/lokf.yaml
 generated:
   by: process:ktl-librarian
-  at: "2026-11-06T21:16:22Z"
+  at: "2026-12-31T13:26:23Z"
 status: draft
 ---
 
