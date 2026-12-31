@@ -12,13 +12,12 @@ about:
   - https://w3id.org/lmodel/ai-governance-framework/knowledge/services/documentation-site
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T21:48:14Z"
-  revision: cde50310ebeec25edc8ec55b83e4402e9f6b2ac4
+  at: "2026-12-31T13:26:23Z"
 status: draft
 ---
 
 # Knowledge website (knowledge-website.yaml)
 
-The workflow is a copy of the KTL template. Its path filter names the root `README.md` and `docs/`, which are FINOS's, and `.linkml/README.md` is not among them, so a change there reaches the site on the weekly rebuild or a manual run.[^knowledge-website.yaml]
+The workflow is a copy of the KTL template. Its path filter names `website/`, `.lokf/`, the root `README.md`, `docs/`, `.linkml/` and more, so a change to `.linkml/README.md` reaches the site on the same push or pull request build, and only a path the filter does not name waits for the weekly rebuild or a manual run.[^knowledge-website.yaml]
 
 [^knowledge-website.yaml]: .github/workflows/knowledge-website.yaml

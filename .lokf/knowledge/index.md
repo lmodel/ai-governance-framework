@@ -30,12 +30,13 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for ai-governance-framew
 * [ai-governance-framework LinkML schema](datasets/ai-governance-framework-linkml-schema.md) - The LinkML model of FINOS's framework, `.linkml/src/ai_governance_framework/schema/ai_governance_framework.yaml`: `Aigf` classes for the risks, mitigations and use cases, the reference files and the other data files, at FINOS's v3.
 * [The catalogue](datasets/catalogue.md) - `.linkml/src/ai_governance_framework/data/aigf-v3.yaml`, FINOS's v3 as one `AigfCatalogue` record: 24 risks, 25 mitigations, 4 use cases, the keys of 13 reference files, 11 classes of data and the two taxonomies.
 * [SSSOM sets of citations](datasets/sssom-sets.md) - `.linkml/src/ai_governance_framework/mappings/`: one SSSOM set per reference file, 13 sets and 793 rows. Each row says that a page cites an entry, as FINOS's front matter states; it is a citation, not an equivalence.
-* [The adapt copy](datasets/adapt-copy.md) - `.lokf/schema/ai-governance-framework.yaml`, the copy `lokf adapt` writes from the schema: it re-roots `AigfItem` and `AigfDataClassification` on `Concept`, and renames `version`, `name`, `url`, `source` and `references` with an `aigf_` prefix.
+* [The adapt copy](datasets/adapt-copy.md) - `.lokf/schema/ai-governance-framework.yaml`, the copy `lokf adapt` writes from the schema: it re-roots `AigfItem`, `AigfDataClassification` and `AigfLinkedEntry` on `Concept`, and renames `version`, `name`, `url`, `source`, `references` and `superseded_by` with an `aigf_` prefix.
 * [Neighbours' adapt copies](datasets/neighbour-copies.md) - `.linkml/tests/neighbours/`: the adapt copies of 27 released lmodel repositories, each the schema asset of a release and pinned by its checksum, so that tests can hold this schema's names and mappings to them.
 * [Example data](datasets/example-data.md) - `.linkml/tests/data/`: a valid example of each class that is not abstract, and a counter-example of each constraint, each naming the place it fails on its first line, which `.linkml/tests/test_data.py` checks.
 * [Generated artefacts](datasets/generated-artefacts.md) - What `just gen-project` and `just gen-doc` generate from the schema: the projections in `.linkml/project/`, the Python models in `.linkml/src/ai_governance_framework/datamodel/` and the schema's copy in `.linkml/docs/schema/`.
 * [List of FINOS's files](datasets/upstream-tree-list.md) - `.linkml/tests/upstream_tree.tsv`: each of the 153 files of FINOS's pinned commit, with its git object hash, which the tests and the weekly watch compare.
 * [Departures from FINOS's own statements](datasets/departures.md) - `.linkml/tests/departures.yaml`: where FINOS's files break a statement of FINOS's own: a use case category `docs/_config.yml` does not list, and a citation of a superseded entry. A new departure fails a test.
+* [The linked catalogue](datasets/linked-catalogue.md) - `.linkml/src/ai_governance_framework/data/aigf-v3.linked.yaml`, the catalogue's linked form: each reference entry gets an identifier that holds across the files, and a page names its citations in one list, `cites`, so an entry's `successor` names another entry rather than a bare key.
 
 # Explanations
 
@@ -57,10 +58,11 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for ai-governance-framew
 # Playbooks
 
 * [Knowledge sources map](playbooks/knowledge-sources.md) - The librarian's scrape map: every repository location and external source this bundle derives concepts from, how to re-check each, and the tracked paths left out with their reasons.
-* [Regenerate and test the schema](playbooks/regenerate-and-test.md) - How to change the schema: edit it, run `just gen-project`, `just gen-doc`, the two builders and `just lokf-adapt` from `.linkml/`, then `just lint` and `just test`, and commit the output.
+* [Regenerate and test the schema](playbooks/regenerate-and-test.md) - How to change the schema: edit it, run `just gen-project`, `just gen-doc`, the three builders and `just lokf-adapt` from `.linkml/`, then `just lint` and `just test`, and commit the output.
 * [Rebuild the catalogue and the SSSOM sets](playbooks/rebuild-the-catalogue.md) - How to rewrite the catalogue and the SSSOM sets from FINOS's files, with `just build-catalogue` and `just build-mappings`, and how to check them with `just check-catalogue` and `just check-mappings`.
 * [Take a new edition from FINOS](playbooks/take-a-new-finos-edition.md) - How to follow FINOS's main when the watch opens an issue: merge `upstream/main` on a branch, rewrite the list of files, move the pins, follow the changes, regenerate, and merge with a merge commit.
 * [Release the schema](playbooks/release.md) - How a release is cut: a typed commit reaches `main`, `semantic-release.yml` promotes `.linkml/CHANGELOG.md` and tags it, and `knowledge-release.yaml` attaches the schema's adapt copy, the bundle zip and a docent bundle.
+* [Find superseded citations](playbooks/find-superseded-citations.md) - How to list every page that cites a reference entry with a successor, with `just catalogue-rdf --linked` and the query beside the linked catalogue, `.linkml/src/ai_governance_framework/queries/superseded_citations.rq`.
 
 # Policies
 
@@ -78,7 +80,7 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for ai-governance-framew
 * [Knowledge librarian (knowledge-librarian.yaml)](workflows/knowledge-librarian.md) - The sidecar's scheduled agent run that keeps the bundle in step with its sources and opens a pull request. It stays inert until the repository variable `KNOWLEDGE_LIBRARIAN_ENABLED` is `true`.
 * [Knowledge registrar (knowledge-registrar.yaml)](workflows/knowledge-registrar.md) - The gate on the bundle: it validates the bundle and runs the conventions script on each pull request that touches `.lokf/`, and checks the provenance of a person's confirmation.
 * [Knowledge release (knowledge-release.yaml)](workflows/knowledge-release.md) - The workflow that attaches the schema's adapt copy, the bundle zip and a Copilot skill zip to a release, each with a checksum and an attestation, when the bundle or the schema has changed.
-* [Knowledge sync (knowledge-sync.yaml)](workflows/knowledge-sync.md) - The weekly workflow that keeps the sidecar's copies and the skills pin at the newest release of the KTL skills repository, and opens one pull request when the pin is behind.
+* [Knowledge sync (knowledge-sync.yaml)](workflows/knowledge-sync.md) - The daily workflow that keeps the sidecar's copies and the skills pin at the newest release of the KTL skills repository, and opens one pull request when the pin is behind.
 * [Knowledge website (knowledge-website.yaml)](workflows/knowledge-website.md) - The workflow that builds `website/` on each pull request that touches its inputs and weekly, and deploys to GitHub Pages once `KNOWLEDGE_WEBSITE_ENABLED` is `true`.
 
 # Framework

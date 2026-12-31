@@ -12,13 +12,12 @@ about:
   - https://w3id.org/lmodel/ai-governance-framework/knowledge/playbooks/knowledge-sources
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T14:34:20Z"
-  revision: b30eac9ec59ac9014a65797446cf255b647e647c
+  at: "2026-12-31T13:26:23Z"
 status: draft
 ---
 
 # Knowledge librarian (knowledge-librarian.yaml)
 
-The workflow is a copy of the KTL template, with the skills pin at v0.61.0.[^knowledge-librarian.yaml]
+The workflow is a copy of the KTL template, with the skills pin at v0.80.0.[^knowledge-librarian.yaml]
 
 [^knowledge-librarian.yaml]: .github/workflows/knowledge-librarian.yaml

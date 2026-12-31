@@ -16,10 +16,13 @@ sources:
     title: How the classes fit together
   - resource: .linkml/src/ai_governance_framework/schema/README.md
   - resource: .linkml/.linkmllint.yaml
+  - id: changelog.md
+    resource: .linkml/CHANGELOG.md
+    title: the 0.1.1 entry
+    excerpt: "`linkml_schema` at the root links to the schema's folder."
 generated:
   by: process:ktl-librarian
-  at: "2026-11-05T21:48:14Z"
-  revision: cde50310ebeec25edc8ec55b83e4402e9f6b2ac4
+  at: "2026-12-31T13:26:23Z"
 status: draft
 ---
 
@@ -30,6 +33,9 @@ The schema is one file that imports only `linkml:types`. Its header carries FINO
 `AigfCatalogue` holds one edition. `AigfRisk`, `AigfMitigation` and `AigfUseCase` are the three kinds of page, under the abstract `AigfItem`. `AigfReferenceCitations` is a mixin of thirteen lists, one per reference file.[^about.md]
 
 Each class keeps FINOS's keys and values. A slot that spells a key otherwise lists FINOS's key under `aliases`.[^ai_governance_framework.yaml]
+`linkml_schema` at the repository root is a symlink to this folder.[^changelog.md]
 
 [^ai_governance_framework.yaml]: .linkml/src/ai_governance_framework/schema/ai_governance_framework.yaml, the header comments
 [^about.md]: .linkml/docs/about.md, How the classes fit together
+
+[^changelog.md]: .linkml/CHANGELOG.md, the 0.1.1 entry
