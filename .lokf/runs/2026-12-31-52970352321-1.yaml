@@ -1,0 +1,30 @@
+id: 52970352321-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-31T13:09:21Z'
+ended_at: '2026-12-31T13:27:14Z'
+commit: 23767a5503457831296901d832d00522560f1ad3
+work_list: sha256:be8a462e638250544f1e55d9619042f73ef1d0e2cfd6e42f1b2d58b86cab7258
+patch_file: sha256:6efb84638b43653674760c689afe07d6c9688053d4cf13dad9b9424b180e5379
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.80.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 0
+checks:
+- name: write-scope
+  result: success
+- name: pen
+  result: success
+- name: lokf-validate
+  result: success
+- name: conventions
+  result: success
+- name: provenance
+  result: success
+outcome: changed
+pull_request: 39
+url: https://github.com/lmodel/ai-governance-framework/actions/runs/52970352321/attempts/1
